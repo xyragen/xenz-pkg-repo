@@ -1,0 +1,83 @@
+diff --git a/etc/rc.conf b/etc/rc.conf
+index 810dd48ae879fde6bd421e31de5600cc83c4d92d..8a908bf711428c4588c17a3dc3325cb228d14282 100644
+--- a/etc/rc.conf
++++ b/etc/rc.conf
+@@ -7,7 +7,7 @@
+ # WARNING: whilst we have improved parallel, it can still potentially lock
+ # the boot process. Don't file bugs about this unless you can supply
+ # patches that fix it without breaking other things!
+-#rc_parallel="NO"
++rc_parallel="YES"
+ 
+ # Set rc_interactive to "YES" and you'll be able to press the I key during
+ # boot so you can choose to start specific services. Set to "NO" to disable
+@@ -24,7 +24,7 @@
+ # If not specified we use $SHELL, otherwise the one specified in /etc/passwd,
+ # otherwise /bin/sh
+ # Linux users could specify /sbin/sulogin
+-#rc_shell=/bin/sh
++rc_shell=/bin/dash
+ 
+ # Do we allow any started service in the runlevel to satisfy the dependency
+ # or do we want all of them regardless of state? For example, if net.eth0
+diff --git a/src/openrc-run/openrc-run.c b/src/openrc-run/openrc-run.c
+index 97272e24f5cad419c7de06cd344b0f240c3d1253..7a262a0aa0da52aa2285ea09f751d4c3d8ac7195 100644
+--- a/src/openrc-run/openrc-run.c
++++ b/src/openrc-run/openrc-run.c
+@@ -1188,6 +1188,19 @@ cmd_stop(void)
+ static int
+ cmd_zap(void)
+ {
++	char answer[16];
++
++	if (!isatty(STDIN_FILENO)) {
++		eerror("%s: zap requires an interactive terminal", applet);
++		return EXIT_FAILURE;
++	}
++	fprintf(stderr, "%s: reset service state to stopped? [y/N] ", applet);
++	fflush(stderr);
++	if (!fgets(answer, sizeof(answer), stdin) ||
++	    (answer[0] != 'y' && answer[0] != 'Y')) {
++		ewarn("%s: zap cancelled", applet);
++		return EXIT_FAILURE;
++	}
+ 	einfo("Manually resetting %s to stopped state", applet);
+ 	if (!rc_service_mark(applet, RC_SERVICE_STOPPED))
+ 		eerrorx("rc_service_mark: %s", strerror(errno));
+diff --git a/src/start-stop-daemon/start-stop-daemon.c b/src/start-stop-daemon/start-stop-daemon.c
+index 9502c993c1d945151144fc233c5dcd6722303e64..9b7312e0b50cb84a27f28c9d8b0d02e37f8cdceb 100644
+--- a/src/start-stop-daemon/start-stop-daemon.c
++++ b/src/start-stop-daemon/start-stop-daemon.c
+@@ -77,6 +77,22 @@ static struct pam_conv conv = { NULL, NULL};
+ #include "_usage.h"
+ #include "helpers.h"
+ 
++static bool
++confirm_stale_pidfile(const char *pidfile)
++{
++	char answer[16];
++
++	if (!isatty(STDIN_FILENO)) {
++		eerror("%s: stale pidfile `%s' requires interactive recovery",
++		    applet, pidfile);
++		return false;
++	}
++	fprintf(stderr, "%s: remove stale pidfile `%s'? [y/N] ", applet, pidfile);
++	fflush(stderr);
++	return fgets(answer, sizeof(answer), stdin) &&
++	    (answer[0] == 'y' || answer[0] == 'Y');
++}
++
+ /* Use long option value that is out of range for 8 bit getopt values.
+  * The exact enum value is internal and can freely change, so we keep the
+  * options sorted.
+@@ -875,6 +891,9 @@ int main(int argc, char **argv)
+ 		eoutdent();
+ 		exit(EXIT_SUCCESS);
+ 	}
++	if (pidfile && access(pidfile, F_OK) == 0 &&
++	    !confirm_stale_pidfile(pidfile))
++		eerrorx("%s: stale pidfile recovery cancelled", applet);
+ 
+ 	ebeginv("Detaching to start `%s'", exec);
+ 	eindentv();
