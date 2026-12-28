@@ -1,0 +1,23 @@
+name: openrc
+version: "0.64.4"
+release: "1"
+description: Dependency based init system and service manager
+upstream:
+  url: https://github.com/OpenRC/openrc.git
+  type: git
+  tag: "0.64.4"
+  commit: c9831d29ac1796375192ee4b9dddcc3c09ef1e44
+  submodules: false
+overlay:
+  target_version: "0.64.4"
+  target_commit: c9831d29ac1796375192ee4b9dddcc3c09ef1e44
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --bindir=bin --sbindir=sbin --libdir=lib --libexecdir=lib --sysconfdir=/etc --localstatedir=/var --buildtype=release
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
