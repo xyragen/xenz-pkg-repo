@@ -1,0 +1,11 @@
+build_dependencies:
+  - sys-devel/binutils
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-libs/gdbm
+  - sys-libs/glibc
+  - sys-libs/libxcrypt
+runtime_dependencies:
+  - sys-libs/gdbm
+  - sys-libs/glibc
+  - sys-libs/libxcrypt
