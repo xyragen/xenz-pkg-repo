@@ -14,6 +14,6 @@ upstream already caches the service dependency tree and checks its source and
 configuration files for changes before reusing that cache.
 
 The package installs into the merged `/usr` layout and relies on Xenz to set
-`DESTDIR` during installation. Build dependency metadata is not part of the
-current packagepatch manifest format; the recipe still needs Meson, Ninja, and
-its compile dependencies available in the selected build root.
+`DESTDIR` during installation. `dependencies.yml` declares its build and
+runtime dependencies for the Xenz index and resolver; it does not extend
+packagepatch's source manifest.

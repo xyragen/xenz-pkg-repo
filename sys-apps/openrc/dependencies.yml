@@ -1,0 +1,14 @@
+build_dependencies:
+  - sys-devel/binutils
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - sys-libs/glibc
+  - sys-libs/libcap
+  - sys-libs/pam
+runtime_dependencies:
+  - sys-apps/dash
+  - sys-libs/glibc
+  - sys-libs/libcap
+  - sys-libs/pam
