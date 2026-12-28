@@ -1,0 +1,25 @@
+name: coreutils
+version: "9.13"
+release: "1"
+description: GNU core userland utilities
+upstream:
+  url: https://github.com/coreutils/coreutils.git
+  type: git
+  tag: v9.13
+  commit: ccc5a8f55e876f7e07c2af1cdbcb2417fc6a6dc9
+  submodules: true
+overlay:
+  target_version: "9.13"
+  target_commit: ccc5a8f55e876f7e07c2af1cdbcb2417fc6a6dc9
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./bootstrap --no-git --gnulib-srcdir=gnulib --skip-po
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls --enable-acl --enable-xattr --enable-libcap --with-openssl --without-libgmp
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
