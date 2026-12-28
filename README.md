@@ -32,7 +32,67 @@ The package installs into the merged `/usr` layout and relies on Xenz to set
 runtime dependencies for the Xenz index and resolver; it does not extend
 packagepatch's source manifest.
 
+The newer base system recipes cover compression, core libraries, build
+utilities, and the standard userland. All of them stage into the merged `/usr`
+layout with Xenz's `DESTDIR`; Autotools and Make recipes pass it to their
+install targets, while Meson recipes rely on the environment value that Meson
+reads during install.
+
+`sys-libs/zlib` pins 1.4, `sys-libs/xz` pins 5.8.5, and `sys-libs/bzip2` pins
+1.0.8. bzip2 uses an overlay patch so `make install` honors `DESTDIR`, installs
+manual pages under `share/man`, and creates relative helper symlinks; its
+recipe also installs the shared library and soname links from
+`Makefile-libbz2_so`.
+
+`sys-libs/expat` pins 2.8.0 and builds from the `expat` subdirectory after
+`buildconf.sh`. `sys-libs/libffi` pins 3.8.3. `sys-libs/libuuid` pins
+util-linux 2.42.4 and enables only the Meson `libuuid` target. `sys-libs/libcap`
+pins 2.78 from the upstream `v1.2.78` tag and builds the shared capability
+libraries and tools without Go, PAM, or gperf. `sys-libs/ncurses` pins 6.4,
+builds wide-character libraries with `--with-termlib`, installs the terminfo
+database, pkg-config files, and the `/usr/lib/terminfo` compatibility symlink.
+`sys-libs/readline` pins 8.3 and is configured to link the shared wide
+`ncursesw` termcap library.
+
+`sys-libs/sqlite` pins 3.55.0, builds a shared library and the `sqlite3` shell
+against readline and zlib, disables Tcl, and installs `sqlite3.pc`.
+`sys-libs/openssl` pins 4.1.1, configures shared libraries with `/etc/ssl` as
+`OPENSSLDIR`, and installs software, SSL configuration directories, and man
+pages. `sys-libs/libxcrypt` pins 4.5.2 and provides `libcrypt.so.2` for PAM and
+Perl. `sys-libs/gdbm` pins 1.26, builds the compatibility library, and omits
+readline support. `sys-libs/attr` pins 2.6.0 and installs `xattr.conf` under
+`/etc`; `sys-libs/acl` pins 2.4.0 and requires the attr headers at configure
+time. `sys-libs/pam` pins 1.7.4, builds with Meson with optional features
+disabled except `pam_unix`, links libxcrypt, and keeps upstream's
+`/usr/share/pam` vendor configuration layout.
+
+`sys-devel/make` pins 4.4.1; the recipe disables maintainer mode through
+`MAKE_MAINTAINER_MODE= MAKE_CFLAGS=` because the Git checkout otherwise enables
+`-Werror` and fails under GCC 16 C23 warnings. `sys-apps/bash` pins 5.3, links
+the installed readline and `ncursesw` libraries, disables NLS, and builds its
+Texinfo manual. `sys-apps/coreutils` pins 9.13, initializes its gnulib
+submodule for bootstrap, enables ACL, xattr, libcap, and OpenSSL hash support,
+and disables GMP. `dev-lang/perl` pins 5.44.0, builds a threaded shared
+`libperl`, and links the GDBM and libcrypt interfaces against gdbm and
+libxcrypt.
+
+The dependency manifests list the direct shared libraries observed in staged
+ELF files, including sqlite's readline and zlib, bash's readline and ncurses,
+PAM's libxcrypt, Perl's gdbm and libxcrypt, and coreutils' acl, attr, libcap,
+and openssl libraries. Recipes that install GNU info files remove the shared
+`usr/share/info/dir` index generated in the staging root so each package owns
+only its own documentation files.
+
+`sys-libs/libxcrypt` runs Perl scripts to generate headers and symbol maps, and
+`dev-lang/perl` links libxcrypt for its crypt support. The resulting bootstrap
+cycle is broken by the base system's Perl, as with other distributions that
+build libxcrypt before the packaged Perl. OpenSSL and coreutils also rely on
+that base Perl for their builds.
+
 System recipes are being added before desktop and application packages. The
-current bootstrap set contains `sys-apps/dash` (needed by the OpenRC recipe),
-`dev-lang/python`, `sys-devel/ninja`, and `sys-devel/pkgconf` (build toolchain
-components), and `sys-apps/openrc`.
+repository currently contains `sys-apps/dash`, `sys-apps/bash`,
+`sys-apps/coreutils`, `sys-apps/openrc`, `sys-devel/make`, `sys-devel/ninja`,
+`sys-devel/pkgconf`, `dev-lang/python`, `dev-lang/perl`, and the `sys-libs`
+library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`, `libffi`,
+`libuuid`, `libxcrypt`, `ncurses`, `openssl`, `pam`, `readline`, `sqlite`,
+`xz`, and `zlib`).
