@@ -1,0 +1,25 @@
+name: bash
+version: "5.3"
+release: "1"
+description: GNU Bourne Again shell
+upstream:
+  url: https://git.savannah.gnu.org/git/bash.git
+  type: git
+  tag: bash-5.3
+  commit: b8c60bc9ca365f8261fa97900b6fa939f6ebc303
+  submodules: false
+overlay:
+  target_version: "5.3"
+  target_commit: b8c60bc9ca365f8261fa97900b6fa939f6ebc303
+  patches: []
+  strip_paths: []
+build:
+  env:
+    bash_cv_termcap_lib: libncursesw
+  workdir: .
+  steps:
+    - ./configure --prefix=/usr --without-bash-malloc --with-installed-readline=/usr --disable-nls
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
