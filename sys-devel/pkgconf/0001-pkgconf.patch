@@ -1,0 +1,11 @@
+diff --git a/meson.build b/meson.build
+index 7b4c373597b94f7d7d16aac6d10976b3696a5683..2670c941fc258db79c0d07ba374c0efb77680d9f 100644
+--- a/meson.build
++++ b/meson.build
+@@ -1,5 +1,5 @@
+ project('pkgconf', 'c',
+-  version : '3.0.8',
++  version : '3.0.9',
+   license : 'ISC',
+   default_options : [
+     'c_std=c99',

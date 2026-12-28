@@ -1,0 +1,26 @@
+build:
+  env: {}
+  install_steps:
+    - meson install -C build
+    - ln -s pkgconf "$DESTDIR/usr/bin/pkg-config"
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release
+    - meson compile -C build
+  workdir: .
+description: Compiler and linker metadata toolkit
+name: pkgconf
+overlay:
+  patches:
+    - file: 0001-pkgconf.patch
+      sha256: a234ad4fdb44120b1222bb41220bf4af7f281b0206983c96b5ffc5f58345ab53
+  strip_paths: []
+  target_commit: de4aff448030f98a5cb06292234bc14e07bacc83
+  target_version: 3.0.9
+release: "1"
+upstream:
+  commit: de4aff448030f98a5cb06292234bc14e07bacc83
+  submodules: false
+  tag: pkgconf-3.0.9
+  type: git
+  url: https://github.com/pkgconf/pkgconf.git
+version: 3.0.9

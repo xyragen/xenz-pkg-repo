@@ -17,6 +17,11 @@ configuration files for changes before reusing that cache.
 build its standalone executable. Its unit suite is built through the
 upstream-supported CMake route and passes in the package development checks.
 
+`sys-devel/pkgconf` pins upstream 3.0.9, builds and tests with Meson, and
+installs `pkg-config` as a symlink to `pkgconf`. Its overlay corrects the
+upstream Meson project version metadata, which otherwise reports 3.0.8 for the
+3.0.9 release.
+
 The package installs into the merged `/usr` layout and relies on Xenz to set
 `DESTDIR` during installation. `dependencies.yml` declares its build and
 runtime dependencies for the Xenz index and resolver; it does not extend
@@ -24,4 +29,5 @@ packagepatch's source manifest.
 
 System recipes are being added before desktop and application packages. The
 current bootstrap set contains `sys-apps/dash` (needed by the OpenRC recipe),
-`sys-devel/ninja` (needed by Meson based builds), and `sys-apps/openrc`.
+`sys-devel/ninja` and `sys-devel/pkgconf` (needed by Meson based builds), and
+`sys-apps/openrc`.
