@@ -1,0 +1,9 @@
+build_dependencies:
+  - sys-devel/binutils
+  - sys-devel/autoconf
+  - sys-devel/automake
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-libs/glibc
+runtime_dependencies:
+  - sys-libs/glibc

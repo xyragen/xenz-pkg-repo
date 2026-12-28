@@ -1,0 +1,24 @@
+name: dash
+version: "0.5.13.6"
+release: "1"
+description: POSIX compatible system shell
+upstream:
+  url: https://git.kernel.org/pub/scm/utils/dash/dash.git
+  type: git
+  tag: v0.5.13.6
+  commit: 0a896bfccbefdd5e79ae8ef6061f7e17e20c03f4
+  submodules: false
+overlay:
+  target_version: "0.5.13.6"
+  target_commit: 0a896bfccbefdd5e79ae8ef6061f7e17e20c03f4
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./autogen.sh
+    - ./configure --prefix=/usr
+    - make
+  install_steps:
+    - make install

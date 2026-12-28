@@ -17,3 +17,7 @@ The package installs into the merged `/usr` layout and relies on Xenz to set
 `DESTDIR` during installation. `dependencies.yml` declares its build and
 runtime dependencies for the Xenz index and resolver; it does not extend
 packagepatch's source manifest.
+
+System recipes are being added before desktop and application packages. The
+current bootstrap set contains `sys-apps/dash` (needed by the OpenRC recipe)
+and `sys-apps/openrc`.
