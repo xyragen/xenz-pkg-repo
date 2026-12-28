@@ -1,0 +1,22 @@
+name: ninja
+version: "1.13.2"
+release: "1"
+description: Small fast build system
+upstream:
+  url: https://github.com/ninja-build/ninja.git
+  type: git
+  tag: v1.13.2
+  commit: 3441b633c2fe2c494e958780ba0f4227b1327634
+  submodules: false
+overlay:
+  target_version: "1.13.2"
+  target_commit: 3441b633c2fe2c494e958780ba0f4227b1327634
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./configure.py --bootstrap
+  install_steps:
+    - install -Dm755 ninja "$DESTDIR/usr/bin/ninja"

@@ -1,0 +1,7 @@
+build_dependencies:
+  - dev-lang/python
+  - sys-devel/gcc
+  - sys-libs/glibc
+runtime_dependencies:
+  - sys-libs/glibc
+  - sys-libs/libstdc++

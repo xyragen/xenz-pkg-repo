@@ -13,11 +13,15 @@ a stale PID file or resetting a service to stopped with `zap`. The pinned
 upstream already caches the service dependency tree and checks its source and
 configuration files for changes before reusing that cache.
 
+`sys-devel/ninja` pins upstream 1.13.2 and uses Ninja's Python bootstrap to
+build its standalone executable. Its unit suite is built through the
+upstream-supported CMake route and passes in the package development checks.
+
 The package installs into the merged `/usr` layout and relies on Xenz to set
 `DESTDIR` during installation. `dependencies.yml` declares its build and
 runtime dependencies for the Xenz index and resolver; it does not extend
 packagepatch's source manifest.
 
 System recipes are being added before desktop and application packages. The
-current bootstrap set contains `sys-apps/dash` (needed by the OpenRC recipe)
-and `sys-apps/openrc`.
+current bootstrap set contains `sys-apps/dash` (needed by the OpenRC recipe),
+`sys-devel/ninja` (needed by Meson based builds), and `sys-apps/openrc`.
