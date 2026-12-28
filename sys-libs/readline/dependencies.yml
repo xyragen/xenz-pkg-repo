@@ -1,0 +1,9 @@
+build_dependencies:
+  - sys-devel/binutils
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-libs/glibc
+  - sys-libs/ncurses
+runtime_dependencies:
+  - sys-libs/glibc
+  - sys-libs/ncurses

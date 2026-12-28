@@ -1,0 +1,23 @@
+name: ncurses
+version: "6.4"
+release: "1"
+description: Terminal screen handling and optimization library
+upstream:
+  url: https://github.com/mirror/ncurses.git
+  type: git
+  tag: v6.4
+  commit: 79b9071f2be20a24c7be031655a5638f6032f29f
+  submodules: false
+overlay:
+  target_version: "6.4"
+  target_commit: 79b9071f2be20a24c7be031655a5638f6032f29f
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./configure --prefix=/usr --libdir=/usr/lib --with-shared --without-normal --without-debug --without-ada --without-cxx --without-cxx-binding --enable-widec --with-termlib --enable-pc-files --with-pkg-config-libdir=/usr/lib/pkgconfig
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install

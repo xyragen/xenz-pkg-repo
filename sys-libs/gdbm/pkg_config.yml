@@ -1,0 +1,25 @@
+name: gdbm
+version: "1.26"
+release: "1"
+description: GNU database library
+upstream:
+  url: https://git.savannah.gnu.org/git/gdbm.git
+  type: git
+  tag: v1.26
+  commit: 8ca8f03ab6cc125139a395ec2d522aebb15f8060
+  submodules: false
+overlay:
+  target_version: "1.26"
+  target_commit: 8ca8f03ab6cc125139a395ec2d522aebb15f8060
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./bootstrap --no-po
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static --enable-libgdbm-compat --without-readline
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"

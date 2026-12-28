@@ -1,0 +1,24 @@
+name: libxcrypt
+version: "4.5.2"
+release: "1"
+description: Extended crypt library for password hashing
+upstream:
+  url: https://github.com/besser82/libxcrypt.git
+  type: git
+  tag: v4.5.2
+  commit: db70b42bd7b2a5b00a8580c8dec0aa66791c950a
+  submodules: false
+overlay:
+  target_version: "4.5.2"
+  target_commit: db70b42bd7b2a5b00a8580c8dec0aa66791c950a
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./autogen.sh
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static --disable-obsolete-api --disable-werror
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install

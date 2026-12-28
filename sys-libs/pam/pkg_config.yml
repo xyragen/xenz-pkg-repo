@@ -1,0 +1,23 @@
+name: pam
+version: "1.7.4"
+release: "1"
+description: Pluggable authentication modules for Linux
+upstream:
+  url: https://github.com/linux-pam/linux-pam.git
+  type: git
+  tag: v1.7.4
+  commit: a9eba8dc365abcf52e747240a67c280cf7050bfd
+  submodules: false
+overlay:
+  target_version: "1.7.4"
+  target_commit: a9eba8dc365abcf52e747240a67c280cf7050bfd
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release --auto-features=disabled -Ddocs=disabled -Di18n=disabled -Daudit=disabled -Dselinux=disabled -Dlogind=disabled -Delogind=disabled -Dnis=disabled -Dpwaccess=disabled -Deconf=disabled -Dexamples=false -Dpam_userdb=disabled -Dpam_lastlog=disabled -Dxtests=false -Dpam_unix=enabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

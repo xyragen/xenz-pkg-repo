@@ -1,0 +1,22 @@
+name: libcap
+version: "2.78"
+release: "1"
+description: POSIX capabilities library and tools
+upstream:
+  url: https://git.kernel.org/pub/scm/libs/libcap/libcap.git
+  type: git
+  tag: v1.2.78
+  commit: a1fef85d27d0ee12729a64d1c9b2183c6007e56a
+  submodules: false
+overlay:
+  target_version: "2.78"
+  target_commit: a1fef85d27d0ee12729a64d1c9b2183c6007e56a
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make prefix=/usr lib=lib GOLANG=no PAM_CAP=no USE_GPERF=no DYNAMIC=yes
+  install_steps:
+    - make DESTDIR="$DESTDIR" prefix=/usr lib=lib GOLANG=no PAM_CAP=no USE_GPERF=no DYNAMIC=yes install

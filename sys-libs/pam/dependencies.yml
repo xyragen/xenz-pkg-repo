@@ -1,0 +1,13 @@
+build_dependencies:
+  - sys-devel/binutils
+  - sys-devel/bison
+  - sys-devel/flex
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - sys-libs/glibc
+  - sys-libs/libxcrypt
+runtime_dependencies:
+  - sys-libs/glibc
+  - sys-libs/libxcrypt

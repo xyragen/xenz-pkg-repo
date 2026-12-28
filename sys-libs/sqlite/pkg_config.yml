@@ -1,0 +1,23 @@
+name: sqlite
+version: "3.55.0"
+release: "1"
+description: SQL database engine and command line tool
+upstream:
+  url: https://github.com/sqlite/sqlite.git
+  type: git
+  tag: version-3.55.0
+  commit: 65ceee7c97b1ec3db2c2e76a78f3c254abc1d473
+  submodules: false
+overlay:
+  target_version: "3.55.0"
+  target_commit: 65ceee7c97b1ec3db2c2e76a78f3c254abc1d473
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static --enable-shared --disable-tcl
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install

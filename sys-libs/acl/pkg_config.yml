@@ -1,0 +1,24 @@
+name: acl
+version: "2.4.0"
+release: "1"
+description: Access control list library and tools
+upstream:
+  url: https://git.savannah.nongnu.org/git/acl.git
+  type: git
+  tag: v2.4.0
+  commit: 3589787cd589b34bdd9265936e17190b6d3f17d1
+  submodules: false
+overlay:
+  target_version: "2.4.0"
+  target_commit: 3589787cd589b34bdd9265936e17190b6d3f17d1
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./autogen.sh
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static --disable-nls
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install

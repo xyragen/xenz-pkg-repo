@@ -1,0 +1,24 @@
+name: xz
+version: "5.8.5"
+release: "1"
+description: XZ Utils compression and decompression tools
+upstream:
+  url: https://github.com/tukaani-project/xz.git
+  type: git
+  tag: v5.8.5
+  commit: 4ff438ec456af147cd881dc2e168c7d555ef5b51
+  submodules: false
+overlay:
+  target_version: "5.8.5"
+  target_commit: 4ff438ec456af147cd881dc2e168c7d555ef5b51
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./autogen.sh --no-po4a
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static --disable-nls --disable-doc
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install

@@ -1,0 +1,23 @@
+name: libuuid
+version: "2.42.4"
+release: "1"
+description: Universally unique identifier library from util-linux
+upstream:
+  url: https://github.com/util-linux/util-linux.git
+  type: git
+  tag: v2.42.4
+  commit: d76cbf8f13e65ff657344f7f6a90042cf755ba59
+  submodules: false
+overlay:
+  target_version: "2.42.4"
+  target_commit: d76cbf8f13e65ff657344f7f6a90042cf755ba59
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release --auto-features=disabled -Dbuild-libuuid=enabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

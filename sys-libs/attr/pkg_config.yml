@@ -1,0 +1,24 @@
+name: attr
+version: "2.6.0"
+release: "1"
+description: Extended attributes library and tools
+upstream:
+  url: https://git.savannah.nongnu.org/git/attr.git
+  type: git
+  tag: v2.6.0
+  commit: c440855d6b33446edf4b5eb1a2d892281f15a99b
+  submodules: false
+overlay:
+  target_version: "2.6.0"
+  target_commit: c440855d6b33446edf4b5eb1a2d892281f15a99b
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./autogen.sh
+    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --disable-static --disable-nls
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install

@@ -1,0 +1,25 @@
+name: readline
+version: "8.3"
+release: "1"
+description: GNU line editing and history library
+upstream:
+  url: https://git.savannah.gnu.org/git/readline.git
+  type: git
+  tag: readline-8.3
+  commit: 447b8290b3e2e2d117dc8e9cdb83b0dc6448a638
+  submodules: false
+overlay:
+  target_version: "8.3"
+  target_commit: 447b8290b3e2e2d117dc8e9cdb83b0dc6448a638
+  patches: []
+  strip_paths: []
+build:
+  env:
+    bash_cv_termcap_lib: libncursesw
+  workdir: .
+  steps:
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static --with-curses --with-shared-termcap-library=yes
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"

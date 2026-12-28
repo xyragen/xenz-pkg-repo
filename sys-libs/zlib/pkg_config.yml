@@ -1,0 +1,23 @@
+name: zlib
+version: "1.4"
+release: "1"
+description: Compression and decompression library
+upstream:
+  url: https://github.com/madler/zlib.git
+  type: git
+  tag: v1.4
+  commit: 99623ef7097352da7993ba614161fd6a311e046e
+  submodules: false
+overlay:
+  target_version: "1.4"
+  target_commit: 99623ef7097352da7993ba614161fd6a311e046e
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./configure --prefix=/usr --libdir=/usr/lib
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install

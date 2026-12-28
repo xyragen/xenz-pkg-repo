@@ -1,0 +1,24 @@
+name: expat
+version: "2.8.0"
+release: "1"
+description: Stream oriented XML parser library
+upstream:
+  url: https://github.com/libexpat/libexpat.git
+  type: git
+  tag: R_2_8_0
+  commit: 6345e05baa634fbd60ace0134228cb6af4cfdaef
+  submodules: false
+overlay:
+  target_version: "2.8.0"
+  target_commit: 6345e05baa634fbd60ace0134228cb6af4cfdaef
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: expat
+  steps:
+    - ./buildconf.sh
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static --without-examples --without-tests --without-docbook
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install

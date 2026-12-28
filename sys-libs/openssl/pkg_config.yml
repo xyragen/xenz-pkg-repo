@@ -1,0 +1,25 @@
+name: openssl
+version: "4.1.1"
+release: "1"
+description: Cryptography and TLS toolkit
+upstream:
+  url: https://github.com/openssl/openssl.git
+  type: git
+  tag: openssl-4.1.1
+  commit: e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39
+  submodules: false
+overlay:
+  target_version: "4.1.1"
+  target_commit: e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./config --prefix=/usr --libdir=lib --openssldir=/etc/ssl shared no-tests
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install_sw
+    - make DESTDIR="$DESTDIR" install_ssldirs
+    - make DESTDIR="$DESTDIR" install_man_docs

@@ -1,0 +1,12 @@
+build_dependencies:
+  - dev-lang/perl
+  - sys-devel/autoconf
+  - sys-devel/automake
+  - sys-devel/binutils
+  - sys-devel/gcc
+  - sys-devel/libtool
+  - sys-devel/make
+  - sys-devel/pkgconf
+  - sys-libs/glibc
+runtime_dependencies:
+  - sys-libs/glibc

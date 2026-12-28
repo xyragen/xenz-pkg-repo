@@ -1,0 +1,11 @@
+build_dependencies:
+  - sys-devel/binutils
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-libs/glibc
+  - sys-libs/readline
+  - sys-libs/zlib
+runtime_dependencies:
+  - sys-libs/glibc
+  - sys-libs/readline
+  - sys-libs/zlib

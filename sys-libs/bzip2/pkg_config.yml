@@ -1,0 +1,28 @@
+build:
+  env: {}
+  install_steps:
+    - make DESTDIR="$DESTDIR" PREFIX=/usr install
+    - install -Dm755 libbz2.so.1.0.8 "$DESTDIR/usr/lib/libbz2.so.1.0.8"
+    - ln -s libbz2.so.1.0.8 "$DESTDIR/usr/lib/libbz2.so.1.0"
+    - ln -s libbz2.so.1.0 "$DESTDIR/usr/lib/libbz2.so"
+  steps:
+    - make -f Makefile-libbz2_so PREFIX=/usr
+    - make PREFIX=/usr
+  workdir: .
+description: Block sorting file compressor and library
+name: bzip2
+overlay:
+  patches:
+    - file: 0001-bzip2.patch
+      sha256: 0dfb62def3ddbe0a4ff28f1fc21e8ac96040618e9fda9bf17d5309a919a32d7b
+  strip_paths: []
+  target_commit: 6a8690fc8d26c815e798c588f796eabe9d684cf0
+  target_version: 1.0.8
+release: "1"
+upstream:
+  commit: 6a8690fc8d26c815e798c588f796eabe9d684cf0
+  submodules: false
+  tag: bzip2-1.0.8
+  type: git
+  url: https://github.com/libarchive/bzip2.git
+version: 1.0.8
