@@ -1,0 +1,25 @@
+name: make
+version: "4.4.1"
+release: "1"
+description: GNU make build utility
+upstream:
+  url: https://git.savannah.gnu.org/git/make.git
+  type: git
+  tag: "4.4.1"
+  commit: d66a65ad5a0e31b287f53930b0f09e31801f1613
+  submodules: false
+overlay:
+  target_version: "4.4.1"
+  target_commit: d66a65ad5a0e31b287f53930b0f09e31801f1613
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./bootstrap --skip-po
+    - ./configure --prefix=/usr --without-guile --disable-nls
+    - make MAKE_MAINTAINER_MODE= MAKE_CFLAGS=
+  install_steps:
+    - make DESTDIR="$DESTDIR" MAKE_MAINTAINER_MODE= MAKE_CFLAGS= install
+    - rm -f "$DESTDIR/usr/share/info/dir"
