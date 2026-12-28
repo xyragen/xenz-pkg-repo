@@ -22,6 +22,11 @@ installs `pkg-config` as a symlink to `pkgconf`. Its overlay corrects the
 upstream Meson project version metadata, which otherwise reports 3.0.8 for the
 3.0.9 release.
 
+`dev-lang/python` pins CPython 3.14.11, builds a shared interpreter with
+ensurepip, and stages the interpreter and pip under `/usr`. The build was
+checked with the ensurepip, venv, sysconfig, and platform tests, and its staged
+interpreter imported the enabled standard extension modules.
+
 The package installs into the merged `/usr` layout and relies on Xenz to set
 `DESTDIR` during installation. `dependencies.yml` declares its build and
 runtime dependencies for the Xenz index and resolver; it does not extend
@@ -29,5 +34,5 @@ packagepatch's source manifest.
 
 System recipes are being added before desktop and application packages. The
 current bootstrap set contains `sys-apps/dash` (needed by the OpenRC recipe),
-`sys-devel/ninja` and `sys-devel/pkgconf` (needed by Meson based builds), and
-`sys-apps/openrc`.
+`dev-lang/python`, `sys-devel/ninja`, and `sys-devel/pkgconf` (build toolchain
+components), and `sys-apps/openrc`.

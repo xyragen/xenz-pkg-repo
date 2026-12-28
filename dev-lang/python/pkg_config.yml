@@ -1,0 +1,23 @@
+name: python
+version: "3.14.11"
+release: "1"
+description: Python programming language interpreter
+upstream:
+  url: https://github.com/python/cpython.git
+  type: git
+  tag: v3.14.11
+  commit: 28de0e370c679378fe11ef1de8aecc6df1329e99
+  submodules: false
+overlay:
+  target_version: "3.14.11"
+  target_commit: 28de0e370c679378fe11ef1de8aecc6df1329e99
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./configure --prefix=/usr --enable-shared --with-ensurepip=install
+    - make
+  install_steps:
+    - make install
