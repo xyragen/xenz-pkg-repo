@@ -18,7 +18,7 @@ build:
   workdir: .
   steps:
     - ./bootstrap --no-git --gnulib-srcdir=gnulib --skip-po
-    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls --enable-acl --enable-xattr --enable-libcap --with-openssl --without-libgmp
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls --enable-gcc-warnings=no --enable-acl --enable-xattr --enable-libcap --with-openssl --without-libgmp
     - make
   install_steps:
     - make DESTDIR="$DESTDIR" install

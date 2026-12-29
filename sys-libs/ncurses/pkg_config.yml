@@ -21,3 +21,8 @@ build:
     - make
   install_steps:
     - make DESTDIR="$DESTDIR" install
+    - ln -s libncursesw.so "$DESTDIR/usr/lib/libncurses.so"
+    - ln -s libtinfow.so "$DESTDIR/usr/lib/libtinfo.so"
+    - ln -s libformw.so "$DESTDIR/usr/lib/libform.so"
+    - ln -s libmenuw.so "$DESTDIR/usr/lib/libmenu.so"
+    - ln -s libpanelw.so "$DESTDIR/usr/lib/libpanel.so"

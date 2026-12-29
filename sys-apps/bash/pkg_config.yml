@@ -15,11 +15,11 @@ overlay:
   strip_paths: []
 build:
   env:
-    bash_cv_termcap_lib: libncursesw
+    ac_cv_rl_version: "8.3"
   workdir: .
   steps:
     - ./configure --prefix=/usr --without-bash-malloc --with-installed-readline=/usr --disable-nls
-    - make
+    - make READLINE_LDFLAGS= HISTORY_LDFLAGS=
   install_steps:
     - make DESTDIR="$DESTDIR" install
     - rm -f "$DESTDIR/usr/share/info/dir"

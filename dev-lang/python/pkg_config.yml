@@ -11,13 +11,16 @@ upstream:
 overlay:
   target_version: "3.14.11"
   target_commit: 28de0e370c679378fe11ef1de8aecc6df1329e99
-  patches: []
+  patches:
+    - file: 0001-openssl4.patch
+      sha256: dc24156a50e46599b66e85a412c7359f856dec9d77248f55a53b10907175f032
   strip_paths: []
 build:
   env: {}
   workdir: .
   steps:
     - ./configure --prefix=/usr --enable-shared --with-ensurepip=install
-    - make
+    - if [ -n "$XENZ_TARGET_RUN" ]; then printf '#!/bin/sh\nexec "%s" --argv0 "%s/python-target" "%s/python" "$@"\n' "$XENZ_TARGET_RUN" "$PWD" "$PWD" > python-target && chmod +x python-target; fi
+    - py="${XENZ_TARGET_RUN:+$PWD/python-target}"; py="${py:-./python}"; make PYTHON_FOR_BUILD="$py -E" MODULE_CHECK_COMMAND="$py -E ./Tools/build/check_extension_modules.py --no-cross-compiling"
   install_steps:
-    - make install
+    - py="${XENZ_TARGET_RUN:+$PWD/python-target}"; py="${py:-./python}"; make DESTDIR="$DESTDIR" PYTHON_FOR_BUILD="$py -E" MODULE_CHECK_COMMAND="$py -E ./Tools/build/check_extension_modules.py --no-cross-compiling" install

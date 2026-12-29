@@ -56,7 +56,9 @@ util-linux 2.42.4 and enables only the Meson `libuuid` target. `sys-libs/libcap`
 pins 2.78 from the upstream `v1.2.78` tag and builds the shared capability
 libraries and tools without Go, PAM, or gperf. `sys-libs/ncurses` pins 6.4,
 builds wide-character libraries with `--with-termlib`, installs the terminfo
-database, pkg-config files, and the `/usr/lib/terminfo` compatibility symlink.
+database, pkg-config files, the `/usr/lib/terminfo` compatibility symlink, and
+non-wide `libncurses`, `libtinfo`, `libform`, `libmenu`, and `libpanel` links
+for programs that probe those library names.
 `sys-libs/readline` pins 8.3 and is configured to link the shared wide
 `ncursesw` termcap library.
 

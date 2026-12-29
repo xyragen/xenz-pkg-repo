@@ -3,7 +3,7 @@ build:
   install_steps:
     - meson install -C build
   steps:
-    - meson setup build --prefix=/usr --bindir=bin --sbindir=sbin --libdir=lib --libexecdir=lib --sysconfdir=/etc --localstatedir=/var --buildtype=release -Dshell=/bin/dash
+    - meson setup build --prefix=/usr --bindir=bin --sbindir=sbin --libdir=lib --libexecdir=lib --sysconfdir=/etc --localstatedir=/var --buildtype=release -Dshell=/bin/dash -Dsysvinit=true -Dagetty=tty1,ttyS0
     - meson compile -C build
   workdir: .
 description: Dependency based init system and service manager
@@ -12,6 +12,8 @@ overlay:
   patches:
     - file: 0001-openrc.patch
       sha256: e9f682d4e2e0e7de51432a9e10ddf2800deff09036ec2bd2532631ad55c8219d
+    - file: 0002-openrc-getty.patch
+      sha256: f071cf5da023cc752a535c57df11f7e941e449da74dde50d8a4e70e7de915b67
   strip_paths: []
   target_commit: c9831d29ac1796375192ee4b9dddcc3c09ef1e44
   target_version: 0.64.4

@@ -1,0 +1,15 @@
+diff --git a/init.d/agetty.in b/init.d/agetty.in
+index 329cd21..11b7075 100644
+--- a/init.d/agetty.in
++++ b/init.d/agetty.in
+@@ -14,8 +14,8 @@ supervisor=supervise-daemon
+ port="${RC_SVCNAME#*.}"
+ respawn_period="${respawn_period:-60}"
+ term_type="${term_type:-linux}"
+-command=/sbin/agetty
+-command_args_foreground="${agetty_options} ${port} ${baud} ${term_type}"
++command=/sbin/getty
++command_args_foreground="${agetty_options} ${baud} ${port} ${term_type}"
+ pidfile="/run/${RC_SVCNAME}.pid"
+ 
+ depend() {
