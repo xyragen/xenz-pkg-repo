@@ -1,0 +1,23 @@
+name: wlroots
+version: "0.20.3"
+release: "1"
+description: Modular Wayland compositor library
+upstream:
+  url: https://gitlab.freedesktop.org/wlroots/wlroots.git
+  type: git
+  tag: 0.20.3
+  commit: 4748d7d6088bf598e8f0858f128b9d2c99f3f6e0
+  submodules: false
+overlay:
+  target_version: "0.20.3"
+  target_commit: 4748d7d6088bf598e8f0858f128b9d2c99f3f6e0
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dexamples=false -Dxwayland=disabled -Dxcb-errors=disabled -Dlibliftoff=disabled -Dcolor-management=disabled -Dbackends=drm,libinput -Drenderers=gles2 -Dallocators=gbm -Dsession=enabled -Dwerror=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
