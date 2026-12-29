@@ -259,6 +259,9 @@ registry components, documentation, and bash completion disabled.
 with SELinux, Smack, polkit, audit, Xen, EFI, D-Bus, userdb, tests, and
 documentation disabled.
 
+`dev-libs/libinput` builds libinput 1.33.1 against libevdev and libudev with
+libwacom, mtdev, debug GUI, tests, documentation, and Lua plugins disabled.
+
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `dash`, `diffutils`, `dosfstools`, `dracut`, `e2fsprogs`, `elogind`, `file`,
@@ -269,7 +272,7 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `which`, `wpa_supplicant`, `xenz`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
-`dev-lang/python`; `dev-libs/libevdev`, `libnl`; `dev-vcs/git`;
+`dev-lang/python`; `dev-libs/libevdev`, `libinput`, `libnl`; `dev-vcs/git`;
 `gui-libs/wayland`, `wayland-protocols`; `media-sound/alsa-lib`; `sys-kernel/linux`,
 `sys-kernel/linux-firmware`,
 `sys-kernel/linux-headers`; the `net-misc` package (`curl`); the `sys-boot`
