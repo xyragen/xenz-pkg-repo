@@ -142,6 +142,10 @@ generator under `/usr`.
 bundled gnulib submodule before disabling NLS and installing the `patch`
 command under `/usr`.
 
+`sys-devel/texinfo` pins 7.3, regenerates its build system with
+`autogen.sh`, disables NLS, and installs `makeinfo` and the texinfo tools
+under `/usr`.
+
 Dependency manifests also name base system packages such as
 `sys-libs/glibc`, `sys-devel/gcc`, `sys-devel/binutils`, and
 `sys-devel/autoconf` that live outside this repository. The indexer accepts
@@ -153,7 +157,7 @@ repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
 `diffutils`, `file`, `findutils`, `gawk`, `grep`, `gzip`, `kbd`, `kmod`, `less`,
 `openrc`, `procps`, `sed`, `tar`, `which`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `flex`, `m4`, `make`, `meson`, `ninja`, `patch`,
-`pkgconf`; `dev-lang/perl`, `dev-lang/python`; and the
+`pkgconf`, `texinfo`; `dev-lang/perl`, `dev-lang/python`; and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
 `readline`, `sqlite`, `xz`, `zlib`, and `zstd`).
