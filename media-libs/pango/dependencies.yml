@@ -1,0 +1,18 @@
+build_dependencies:
+  - dev-libs/glib
+  - media-libs/cairo
+  - media-libs/fontconfig
+  - media-libs/freetype
+  - media-libs/fribidi
+  - media-libs/harfbuzz
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+runtime_dependencies:
+  - dev-libs/glib
+  - media-libs/cairo
+  - media-libs/fontconfig
+  - media-libs/freetype
+  - media-libs/fribidi
+  - media-libs/harfbuzz

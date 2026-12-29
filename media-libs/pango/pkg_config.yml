@@ -1,0 +1,23 @@
+name: pango
+version: "1.59.0"
+release: "1"
+description: Internationalized text layout and rendering library
+upstream:
+  url: https://gitlab.gnome.org/GNOME/pango.git
+  type: git
+  tag: 1.59.0
+  commit: a9c6ec8cdd188a2cfecd7f2144fb0b4e6c02425e
+  submodules: false
+overlay:
+  target_version: "1.59.0"
+  target_commit: a9c6ec8cdd188a2cfecd7f2144fb0b4e6c02425e
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib -Dintrospection=disabled -Dbuild-testsuite=false -Dbuild-examples=false -Ddocumentation=false -Dman-pages=false -Dlibthai=disabled -Dxft=disabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
