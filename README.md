@@ -221,13 +221,16 @@ configuration while disabling systemd, SELinux, AppArmor, and documentation.
 kmod with documentation and the optional Rust cpio helper disabled. It
 installs `dracut`, `dracut-install`, `lsinitrd`, and the dracut module tree.
 
+`sys-apps/xenz` builds the Xenz package manager and system tool from the
+`xenz-util` 0.1 source with CMake against libyaml.
+
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `dash`, `diffutils`, `dosfstools`, `dracut`, `e2fsprogs`, `file`, `findutils`,
 `gawk`,
 `grep`, `gzip`, `dbus`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`,
 `kmod`, `less`, `openrc`, `procps`, `sed`, `shadow`, `tar`, `util-linux`,
-`which`, `zstd`; `sys-devel/autoconf`,
+`which`, `xenz`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
 `dev-lang/python`; `sys-kernel/linux`, `sys-kernel/linux-headers`; and the
