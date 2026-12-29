@@ -1,0 +1,19 @@
+build_dependencies:
+  - dev-lang/python
+  - sys-devel/binutils
+  - sys-devel/bison
+  - sys-devel/flex
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - sys-libs/glibc
+  - sys-libs/ncurses
+  - sys-libs/readline
+  - sys-libs/zlib
+runtime_dependencies:
+  - sys-libs/glibc
+  - sys-libs/libuuid
+  - sys-libs/ncurses
+  - sys-libs/readline
+  - sys-libs/zlib
