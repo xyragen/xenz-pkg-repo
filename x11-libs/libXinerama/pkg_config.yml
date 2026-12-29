@@ -1,0 +1,23 @@
+name: libXinerama
+version: "1.1.6"
+release: "1"
+description: X11 Xinerama extension client library
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/lib/libxinerama.git
+  type: git
+  tag: libXinerama-1.1.6
+  commit: cc4ac9cf36fdf3815381b791e47a90b8aebc7e78
+  submodules: false
+overlay:
+  target_version: "1.1.6"
+  target_commit: cc4ac9cf36fdf3815381b791e47a90b8aebc7e78
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

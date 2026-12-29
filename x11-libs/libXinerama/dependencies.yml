@@ -1,0 +1,11 @@
+build_dependencies:
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - x11-libs/libX11
+  - x11-libs/libXext
+  - x11-proto/xorgproto
+runtime_dependencies:
+  - x11-libs/libX11
+  - x11-libs/libXext
