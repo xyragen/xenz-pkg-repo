@@ -1,0 +1,23 @@
+name: cairo
+version: "1.18.6"
+release: "1"
+description: 2D graphics library
+upstream:
+  url: https://gitlab.freedesktop.org/cairo/cairo.git
+  type: git
+  tag: 1.18.6
+  commit: 018b3424a10ecd37450360f21454ecf0f3007e17
+  submodules: false
+overlay:
+  target_version: "1.18.6"
+  target_commit: 018b3424a10ecd37450360f21454ecf0f3007e17
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib -Dpng=enabled -Dzlib=enabled -Dfreetype=enabled -Dfontconfig=enabled -Dglib=enabled -Dxlib=disabled -Dxcb=disabled -Dtee=disabled -Dlzo=disabled -Dspectre=disabled -Dtests=disabled -Dgtk_doc=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

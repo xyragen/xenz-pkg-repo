@@ -1,0 +1,18 @@
+build_dependencies:
+  - dev-libs/glib
+  - media-libs/fontconfig
+  - media-libs/freetype
+  - media-libs/libpng
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - sys-libs/zlib
+  - x11-libs/pixman
+runtime_dependencies:
+  - dev-libs/glib
+  - media-libs/fontconfig
+  - media-libs/freetype
+  - media-libs/libpng
+  - sys-libs/zlib
+  - x11-libs/pixman
