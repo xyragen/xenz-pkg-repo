@@ -1,0 +1,23 @@
+name: dracut
+version: "113"
+release: "1"
+description: Initramfs generator
+upstream:
+  url: https://github.com/dracut-ng/dracut-ng.git
+  type: git
+  tag: "113"
+  commit: 091b134733d685677745dd36b4acbe1a52a2c50c
+  submodules: false
+overlay:
+  target_version: "113"
+  target_commit: 091b134733d685677745dd36b4acbe1a52a2c50c
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --disable-documentation --disable-dracut-cpio --systemdsystemunitdir=
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make install DESTDIR="$DESTDIR"
