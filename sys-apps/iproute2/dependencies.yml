@@ -1,0 +1,14 @@
+build_dependencies:
+  - sys-devel/binutils
+  - sys-devel/bison
+  - sys-devel/flex
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-devel/pkgconf
+  - sys-libs/glibc
+  - sys-libs/libcap
+  - sys-libs/zlib
+runtime_dependencies:
+  - sys-libs/glibc
+  - sys-libs/libcap
+  - sys-libs/zlib
