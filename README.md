@@ -231,6 +231,10 @@ installs `dracut`, `dracut-install`, `lsinitrd`, and the dracut module tree.
 translation, Tcl/Tk, Python, OpenSSL, expat, and bundled Perl fallback
 disabled.
 
+`dev-libs/libnl` pins 3.12.0 and installs the shared netlink libraries and
+headers. `sys-apps/wpa_supplicant` pins 2.12.2 and builds the supplicant with
+nl80211 and OpenSSL support while disabling the D-Bus control interface.
+
 `net-misc/curl` builds curl 8.24.0 from the CMake build with the OpenSSL and
 zlib backends, the system CA bundle path, and optional protocols and
 documentation disabled.
@@ -246,10 +250,11 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `gawk`,
 `grep`, `gzip`, `dbus`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`,
 `kmod`, `less`, `openrc`, `procps`, `sed`, `shadow`, `tar`, `util-linux`,
-`which`, `xenz`, `zstd`; `sys-devel/autoconf`,
+`which`, `wpa_supplicant`, `xenz`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
-`dev-lang/python`; `dev-vcs/git`; `sys-kernel/linux`, `sys-kernel/linux-firmware`,
+`dev-lang/python`; `dev-libs/libnl`; `dev-vcs/git`; `sys-kernel/linux`,
+`sys-kernel/linux-firmware`,
 `sys-kernel/linux-headers`; the `net-misc` package (`curl`); the `sys-boot`
 package (`grub`); and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
