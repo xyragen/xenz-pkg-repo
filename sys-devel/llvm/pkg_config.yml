@@ -1,0 +1,23 @@
+name: llvm
+version: "23.1.8"
+release: "1"
+description: LLVM compiler infrastructure with Clang and LLD
+upstream:
+  url: https://github.com/llvm/llvm-project.git
+  type: git
+  tag: llvmorg-23.1.8
+  commit: 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3
+  submodules: false
+overlay:
+  target_version: "23.1.8"
+  target_commit: 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S llvm -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DLLVM_ENABLE_PROJECTS="clang;lld" -DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_INCLUDE_TESTS=OFF -DLLVM_INCLUDE_EXAMPLES=OFF -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_DOCS=OFF -DLLVM_ENABLE_TERMINFO=OFF -DLLVM_ENABLE_ZLIB=OFF -DLLVM_ENABLE_ZSTD=OFF -DLLVM_ENABLE_LIBXML2=OFF
+    - cmake --build build --parallel $(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - cmake --install build
