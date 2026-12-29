@@ -272,6 +272,11 @@ libraries statically.
 headless backends, the GLES2 renderer, and the GBM allocator; Xwayland, XCB
 errors, libliftoff, color management, examples, and tests are disabled.
 
+`media-sound/pipewire` builds PipeWire 1.6.12 with ALSA, udev, D-Bus, and
+readline support, and with session managers, JACK, PulseAudio, PipeWire-ALSA,
+PipeWire-JACK, PipeWire-V4L2, Bluetooth, GStreamer, FFmpeg, X11, Vulkan,
+documentation, examples, and tests disabled.
+
 `dev-libs/libdisplay-info` builds libdisplay-info 0.4.0 against hwdata.
 `sys-apps/hwdata` installs hwdata 0.414 ID files and pkg-config metadata with
 the modprobe blacklist disabled. `sys-apps/seatd` builds seatd 0.9.3 with the
@@ -291,7 +296,7 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `dev-lang/python`; `dev-libs/libdisplay-info`, `libevdev`, `libinput`, `libnl`;
 `dev-vcs/git`;
 `gui-libs/wayland`, `wayland-protocols`, `wlroots`; `media-libs/mesa`;
-`media-sound/alsa-lib`; `sys-kernel/linux`,
+`media-sound/alsa-lib`, `pipewire`; `sys-kernel/linux`,
 `sys-kernel/linux-firmware`,
 `sys-kernel/linux-headers`; the `net-misc` package (`curl`); the `sys-boot`
 package (`grub`); `x11-libs/libxkbcommon`, `pixman`; and the
