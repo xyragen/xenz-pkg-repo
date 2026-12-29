@@ -159,6 +159,10 @@ checkout, disables NLS, and installs under `/usr`.
 the seed compiler. Its overlay disables libidn2 in the bundled libcurl, and
 the recipe turns off tests, the curses dialog, and Git version detection.
 
+`sys-devel/llvm` pins 23.1.8 and builds LLVM with Clang and LLD for the x86
+target with CMake and Ninja. The recipe disables tests, examples, benchmarks,
+documentation, terminfo, zlib, zstd, and libxml2 support.
+
 `sys-libs/gmp` pins 6.3.0, regenerates its build system with `.bootstrap`,
 and installs the shared `libgmp` library and headers. `sys-libs/mpfr` pins
 4.2.2 and links the installed GMP library. `sys-libs/mpc` pins 1.4.1 and
@@ -209,7 +213,7 @@ repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
 `gzip`, `dbus`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`, `kmod`,
 `less`, `openrc`, `procps`, `sed`, `shadow`, `tar`, `util-linux`, `which`,
 `zstd`; `sys-devel/autoconf`,
-`automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `m4`, `make`,
+`automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
 `dev-lang/python`; `sys-kernel/linux-headers`; and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
