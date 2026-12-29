@@ -212,6 +212,10 @@ TPM2 support. `sys-apps/dbus` pins 1.16.6, builds with Meson against expat,
 and installs the D-Bus daemon, tools, library, and session/system
 configuration while disabling systemd, SELinux, AppArmor, and documentation.
 
+`sys-apps/dracut` pins dracut-ng 113 and builds its helper tools against
+kmod with documentation and the optional Rust cpio helper disabled. It
+installs `dracut`, `dracut-install`, `lsinitrd`, and the dracut module tree.
+
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `dash`, `diffutils`, `dosfstools`, `e2fsprogs`, `file`, `findutils`, `gawk`,
