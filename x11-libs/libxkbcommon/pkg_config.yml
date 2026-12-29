@@ -1,0 +1,23 @@
+name: libxkbcommon
+version: "1.13.3"
+release: "1"
+description: Keyboard handling library for X11 and Wayland
+upstream:
+  url: https://github.com/xkbcommon/libxkbcommon.git
+  type: git
+  tag: xkbcommon-1.13.3
+  commit: 0d62b9dd1598fae61c7432501ee038446a4f9cf8
+  submodules: false
+overlay:
+  target_version: "1.13.3"
+  target_commit: 0d62b9dd1598fae61c7432501ee038446a4f9cf8
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Denable-x11=false -Denable-wayland=false -Denable-xkbregistry=false -Denable-docs=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
