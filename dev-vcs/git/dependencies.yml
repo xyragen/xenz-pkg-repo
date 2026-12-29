@@ -1,0 +1,15 @@
+build_dependencies:
+  - dev-lang/perl
+  - net-misc/curl
+  - sys-apps/bash
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-libs/zlib
+runtime_dependencies:
+  - dev-lang/perl
+  - net-misc/curl
+  - sys-apps/bash
+  - sys-apps/coreutils
+  - sys-apps/grep
+  - sys-apps/sed
+  - sys-libs/zlib

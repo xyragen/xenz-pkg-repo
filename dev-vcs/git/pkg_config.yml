@@ -1,0 +1,22 @@
+name: git
+version: "2.98.0"
+release: "1"
+description: Distributed version control system
+upstream:
+  url: https://github.com/git/git.git
+  type: git
+  tag: v2.98.0
+  commit: dec13ab65fd1479d0d70a320aeac692fd289dcf2
+  submodules: false
+overlay:
+  target_version: "2.98.0"
+  target_commit: dec13ab65fd1479d0d70a320aeac692fd289dcf2
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make -j$(getconf _NPROCESSORS_ONLN) prefix=/usr sysconfdir=/etc NO_GETTEXT=YesPlease NO_TCLTK=YesPlease NO_PYTHON=YesPlease NO_OPENSSL=YesPlease NO_EXPAT=YesPlease NO_PERL_CPAN_FALLBACKS=YesPlease CURL_LDFLAGS=-lcurl CURL_CFLAGS="-I$PKG_CONFIG_SYSROOT_DIR/usr/include"
+  install_steps:
+    - make prefix=/usr sysconfdir=/etc NO_GETTEXT=YesPlease NO_TCLTK=YesPlease NO_PYTHON=YesPlease NO_OPENSSL=YesPlease NO_EXPAT=YesPlease NO_PERL_CPAN_FALLBACKS=YesPlease CURL_LDFLAGS=-lcurl CURL_CFLAGS="-I$PKG_CONFIG_SYSROOT_DIR/usr/include" install DESTDIR="$DESTDIR"
