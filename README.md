@@ -180,11 +180,16 @@ readline, and zlib. It installs `mount`, `umount`, `blkid`, `lsblk`, `agetty`,
 `swapon`, `findmnt`, `hwclock`, and the supporting libraries while leaving
 libuuid ownership to the existing `sys-libs/libuuid` recipe.
 
+`sys-apps/e2fsprogs` pins 1.47.4, links the system libuuid and libblkid
+libraries, and installs `mke2fs`, `e2fsck`, `resize2fs`, `tune2fs`, `dumpe2fs`,
+and `debugfs`. `sys-apps/dosfstools` pins 4.2 and installs the FAT filesystem
+utilities `mkfs.fat` and `fsck.fat`.
+
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
-`diffutils`, `file`, `findutils`, `gawk`, `grep`, `gzip`, `kbd`, `kmod`, `less`,
-`openrc`, `procps`, `sed`, `tar`, `util-linux`, `which`, `zstd`;
-`sys-devel/autoconf`,
+`diffutils`, `dosfstools`, `e2fsprogs`, `file`, `findutils`, `gawk`, `grep`,
+`gzip`, `kbd`, `kmod`, `less`, `openrc`, `procps`, `sed`, `tar`,
+`util-linux`, `which`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
 `dev-lang/python`; `sys-kernel/linux-headers`; and the
