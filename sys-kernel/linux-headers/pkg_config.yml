@@ -1,0 +1,21 @@
+name: linux-headers
+version: "7.4"
+release: "1"
+description: Linux kernel userspace API headers
+upstream:
+  url: https://github.com/torvalds/linux.git
+  type: git
+  tag: v7.4
+  commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+  submodules: false
+overlay:
+  target_version: "7.4"
+  target_commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make ARCH=x86 headers_install INSTALL_HDR_PATH="$DESTDIR/usr"
+  install_steps: []
