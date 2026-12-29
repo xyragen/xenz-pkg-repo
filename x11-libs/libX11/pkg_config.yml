@@ -1,0 +1,24 @@
+name: libX11
+version: "1.8.14"
+release: "1"
+description: Core X11 client library
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/lib/libx11.git
+  type: git
+  tag: libX11-1.8.14
+  commit: b8d5a7046a98a244ee8ca3c9c07fd617c800dde2
+  submodules: false
+overlay:
+  target_version: "1.8.14"
+  target_commit: b8d5a7046a98a244ee8ca3c9c07fd617c800dde2
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ACLOCAL_PATH="$PKG_CONFIG_SYSROOT_DIR/usr/share/aclocal" ./autogen.sh --prefix=/usr --libdir=/usr/lib --disable-static --disable-specs --disable-docs --disable-devel-docs --disable-lint
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR"/usr/lib/*.la
