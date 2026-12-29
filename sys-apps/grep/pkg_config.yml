@@ -1,0 +1,27 @@
+name: grep
+version: "3.12"
+release: "1"
+description: GNU pattern matching utility
+upstream:
+  url: https://git.savannah.gnu.org/git/grep.git
+  type: git
+  tag: v3.12
+  commit: 3f8c09ec197a2ced82855f9ecd2cbc83874379ab
+  submodules: true
+overlay:
+  target_version: "3.12"
+  target_commit: 3f8c09ec197a2ced82855f9ecd2cbc83874379ab
+  patches: []
+  strip_paths: []
+build:
+  env:
+    AUTOPOINT: /usr/bin/autopoint
+    ACLOCAL_PATH: /usr/share/aclocal
+  workdir: .
+  steps:
+    - ./bootstrap --no-git --gnulib-srcdir=gnulib --skip-po
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls --disable-gcc-warnings --disable-perl-regexp
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
