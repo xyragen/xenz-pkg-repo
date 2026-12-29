@@ -1,0 +1,27 @@
+build:
+  env:
+    ACLOCAL_PATH: /usr/share/aclocal
+    AUTOPOINT: /usr/bin/autopoint
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
+  steps:
+    - ./autogen.sh
+    - ./configure --prefix=/usr --disable-nls
+    - make
+  workdir: .
+description: GNU documentation system
+name: texinfo
+overlay:
+  patches: []
+  strip_paths: []
+  target_commit: 3fa5d8f7081ab2e38c5590ef852e0732a858bc3f
+  target_version: "7.3"
+release: "1"
+upstream:
+  commit: 3fa5d8f7081ab2e38c5590ef852e0732a858bc3f
+  submodules: false
+  tag: texinfo-7.3
+  type: git
+  url: https://git.savannah.gnu.org/git/texinfo.git
+version: "7.3"
