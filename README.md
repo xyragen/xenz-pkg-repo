@@ -190,13 +190,17 @@ network configuration tools and iproute2 libraries under `/usr`.
 `sys-apps/dhcpcd` pins 10.5.3, builds without udev support, and installs the
 DHCP client and hooks under `/usr`. `sys-apps/iputils` pins 20250605 and
 installs `ping`, `arping`, `tracepath`, and `clockdiff` with libcap support and
-without IDN, gettext, or manual pages.
+without IDN, gettext, or manual pages. `sys-apps/eudev` pins 3.3.2, links the
+installed kmod and util-linux libraries, and installs the udev daemon, tools,
+rules, and libudev while disabling man pages, SELinux, Smack, MTD probing, and
+TPM2 support.
 
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
 `diffutils`, `dosfstools`, `e2fsprogs`, `file`, `findutils`, `gawk`, `grep`,
-`gzip`, `dhcpcd`, `iproute2`, `iputils`, `kbd`, `kmod`, `less`, `openrc`,
-`procps`, `sed`, `tar`, `util-linux`, `which`, `zstd`; `sys-devel/autoconf`,
+`gzip`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`, `kmod`, `less`,
+`openrc`, `procps`, `sed`, `tar`, `util-linux`, `which`, `zstd`;
+`sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
 `dev-lang/python`; `sys-kernel/linux-headers`; and the
