@@ -1,0 +1,23 @@
+name: libdisplay-info
+version: "0.4.0"
+release: "1"
+description: EDID and DisplayID library
+upstream:
+  url: https://gitlab.freedesktop.org/emersion/libdisplay-info.git
+  type: git
+  tag: 0.4.0
+  commit: c67a3e9bedb05ab61c7443704a1a107e76254595
+  submodules: false
+overlay:
+  target_version: "0.4.0"
+  target_commit: c67a3e9bedb05ab61c7443704a1a107e76254595
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
