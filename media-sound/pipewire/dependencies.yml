@@ -1,0 +1,15 @@
+build_dependencies:
+  - dev-lang/python
+  - media-sound/alsa-lib
+  - sys-apps/dbus
+  - sys-apps/eudev
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - sys-libs/readline
+runtime_dependencies:
+  - media-sound/alsa-lib
+  - sys-apps/dbus
+  - sys-apps/eudev
+  - sys-libs/readline

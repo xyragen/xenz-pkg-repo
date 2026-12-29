@@ -1,0 +1,23 @@
+name: pipewire
+version: "1.6.12"
+release: "1"
+description: Low-latency audio and video server
+upstream:
+  url: https://gitlab.freedesktop.org/pipewire/pipewire.git
+  type: git
+  tag: 1.6.12
+  commit: d3069f761fe7d6e54980d55d59de22ce8cdf6bb4
+  submodules: false
+overlay:
+  target_version: "1.6.12"
+  target_commit: d3069f761fe7d6e54980d55d59de22ce8cdf6bb4
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dsession-managers= -Ddocs=disabled -Dman=disabled -Dexamples=disabled -Dtests=disabled -Dinstalled_tests=disabled -Dgstreamer=disabled -Dlibsystemd=disabled -Dlogind=disabled -Dselinux=disabled -Dpipewire-alsa=disabled -Dpipewire-jack=disabled -Dpipewire-v4l2=disabled -Dbluez5=disabled -Djack=disabled -Dv4l2=disabled -Ddbus=enabled -Dlibcamera=disabled -Dvideoconvert=disabled -Dvideotestsrc=disabled -Daudiotestsrc=enabled -Dcontrol=enabled -Daudioconvert=enabled -Dalsa=enabled -Dudev=enabled -Dpw-cat=disabled -Dsndfile=disabled -Dlibpulse=disabled -Davahi=disabled -Decho-cancel-webrtc=disabled -Dlibusb=disabled -Draop=disabled -Dx11=disabled -Dlibcanberra=disabled -Dflatpak=disabled -Dreadline=enabled -Dgsettings=disabled -Dcompress-offload=disabled -Dopus=disabled -Dlibffado=disabled -Dsnap=disabled -Debur128=disabled -Dfftw=disabled -Donnxruntime=disabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
