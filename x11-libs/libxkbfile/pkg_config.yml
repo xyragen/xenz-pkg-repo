@@ -1,0 +1,23 @@
+name: libxkbfile
+version: "1.2.0"
+release: "1"
+description: X11 keyboard configuration file library
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/lib/libxkbfile.git
+  type: git
+  tag: libxkbfile-1.2.0
+  commit: 42e5dedd7fd3c7c73f3870a8751893c03c1afc69
+  submodules: false
+overlay:
+  target_version: "1.2.0"
+  target_commit: 42e5dedd7fd3c7c73f3870a8751893c03c1afc69
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
