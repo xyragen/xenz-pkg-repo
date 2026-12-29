@@ -1,0 +1,23 @@
+name: wireplumber
+version: "0.5.21"
+release: "1"
+description: PipeWire session and policy manager
+upstream:
+  url: https://gitlab.freedesktop.org/pipewire/wireplumber.git
+  type: git
+  tag: 0.5.21
+  commit: e1517228aba0b604bfdc410e4ae58a5faee1deba
+  submodules: false
+overlay:
+  target_version: "0.5.21"
+  target_commit: e1517228aba0b604bfdc410e4ae58a5faee1deba
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dsystem-lua=true -Dsystem-lua-version=5.4 -Dtests=false -Dintrospection=disabled -Ddoc=disabled -Ddbus-tests=false -Delogind=enabled -Dsystemd=disabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

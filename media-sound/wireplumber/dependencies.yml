@@ -1,0 +1,15 @@
+build_dependencies:
+  - dev-lang/lua
+  - dev-libs/glib
+  - media-sound/pipewire
+  - sys-apps/elogind
+  - sys-devel/gcc
+  - sys-devel/gettext
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+runtime_dependencies:
+  - dev-lang/lua
+  - dev-libs/glib
+  - media-sound/pipewire
+  - sys-apps/elogind
