@@ -114,6 +114,11 @@ by its `Makefile.aut` distfiles rule before configuring with POSIX regular
 expressions. `sys-libs/libyaml` pins 0.2.7 and installs the `libyaml-0` shared
 library and headers.
 
+`sys-devel/m4` pins 1.4.20 and builds from its bootstrap checkout with the
+bundled gnulib submodule. Its overlay updates three gnulib header templates so
+the generated declarations do not collide with the C23 generic macros in
+current glibc headers.
+
 Dependency manifests also name base system packages such as
 `sys-libs/glibc`, `sys-devel/gcc`, `sys-devel/binutils`, and
 `sys-devel/autoconf` that live outside this repository. The indexer accepts
@@ -121,11 +126,10 @@ these external identifiers. `packagepatch build --repo <repo>` builds the
 dependencies present in this repository first and skips the external ones.
 
 System recipes are being added before desktop and application packages. The
-repository currently contains `sys-apps/dash`, `sys-apps/bash`,
-`sys-apps/coreutils`, `sys-apps/file`, `sys-apps/kbd`, `sys-apps/kmod`,
-`sys-apps/less`, `sys-apps/openrc`, `sys-apps/procps`, `sys-apps/zstd`,
-`sys-devel/make`, `sys-devel/meson`, `sys-devel/ninja`, `sys-devel/pkgconf`,
-`dev-lang/python`, `dev-lang/perl`, and the `sys-libs` library set (`acl`,
-`attr`, `bzip2`, `expat`, `gdbm`, `libcap`, `libffi`, `libuuid`, `libxcrypt`,
-`libyaml`, `ncurses`, `openssl`, `pam`, `readline`, `sqlite`, `xz`, `zlib`,
-and `zstd`).
+repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
+`diffutils`, `file`, `findutils`, `grep`, `gzip`, `kbd`, `kmod`, `less`,
+`openrc`, `procps`, `sed`, `tar`, `which`, `zstd`; `sys-devel/m4`, `make`,
+`meson`, `ninja`, `pkgconf`; `dev-lang/perl`, `dev-lang/python`; and the
+`sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
+`libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
+`readline`, `sqlite`, `xz`, `zlib`, and `zstd`).
