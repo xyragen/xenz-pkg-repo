@@ -1,0 +1,24 @@
+name: alsa-lib
+version: "1.2.16.1"
+release: "1"
+description: ALSA audio library
+upstream:
+  url: https://github.com/alsa-project/alsa-lib.git
+  type: git
+  tag: v1.2.16.1
+  commit: a7babcb8e6361719bf18fa96f11354d125447500
+  submodules: false
+overlay:
+  target_version: "1.2.16.1"
+  target_commit: a7babcb8e6361719bf18fa96f11354d125447500
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static --disable-python --disable-python2 --disable-docs
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
