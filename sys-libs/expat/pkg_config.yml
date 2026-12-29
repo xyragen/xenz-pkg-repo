@@ -1,16 +1,16 @@
 name: expat
-version: "2.8.0"
+version: "2.11.0"
 release: "1"
 description: Stream oriented XML parser library
 upstream:
   url: https://github.com/libexpat/libexpat.git
   type: git
-  tag: R_2_8_0
-  commit: 6345e05baa634fbd60ace0134228cb6af4cfdaef
+  tag: R_2_11_0
+  commit: bbdb35e85b68284cb20ad8876c56e9b80175babb
   submodules: false
 overlay:
-  target_version: "2.8.0"
-  target_commit: 6345e05baa634fbd60ace0134228cb6af4cfdaef
+  target_version: "2.11.0"
+  target_commit: bbdb35e85b68284cb20ad8876c56e9b80175babb
   patches: []
   strip_paths: []
 build:
