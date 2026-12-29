@@ -1,0 +1,23 @@
+name: xtrans
+version: "1.6.0"
+release: "1"
+description: X transport library interface headers
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/lib/libxtrans.git
+  type: git
+  tag: xtrans-1.6.0
+  commit: cf05ba4a10c90da2c63805a5375e983b174e28b0
+  submodules: false
+overlay:
+  target_version: "1.6.0"
+  target_commit: cf05ba4a10c90da2c63805a5375e983b174e28b0
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ACLOCAL_PATH="$PKG_CONFIG_SYSROOT_DIR/usr/share/aclocal" ./autogen.sh --prefix=/usr --disable-docs
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
