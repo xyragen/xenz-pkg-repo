@@ -1,0 +1,23 @@
+name: libdrm
+version: "2.4.134"
+release: "1"
+description: Userspace interface to kernel DRM services
+upstream:
+  url: https://gitlab.freedesktop.org/mesa/drm.git
+  type: git
+  tag: libdrm-2.4.134
+  commit: e984d448b8b17aab853369e6c203e53719f46de1
+  submodules: false
+overlay:
+  target_version: "2.4.134"
+  target_commit: e984d448b8b17aab853369e6c203e53719f46de1
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dtests=false -Dman-pages=disabled -Dvalgrind=disabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
