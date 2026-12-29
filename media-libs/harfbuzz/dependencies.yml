@@ -1,0 +1,12 @@
+build_dependencies:
+  - dev-libs/glib
+  - media-libs/freetype
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - sys-libs/zlib
+runtime_dependencies:
+  - dev-libs/glib
+  - media-libs/freetype
+  - sys-libs/zlib

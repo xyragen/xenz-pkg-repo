@@ -1,0 +1,23 @@
+name: harfbuzz
+version: "15.2.0"
+release: "1"
+description: OpenType text shaping engine
+upstream:
+  url: https://github.com/harfbuzz/harfbuzz.git
+  type: git
+  tag: 15.2.0
+  commit: ed51d202cfd0c29372d3ee056eb0dc715688a410
+  submodules: false
+overlay:
+  target_version: "15.2.0"
+  target_commit: ed51d202cfd0c29372d3ee056eb0dc715688a410
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib -Dglib=enabled -Dgobject=enabled -Dfreetype=enabled -Dcairo=disabled -Dicu=disabled -Dpng=disabled -Dzlib=enabled -Dchafa=disabled -Dgpu_demo=disabled -Dtests=disabled -Ddocs=disabled -Dintrospection=disabled -Dutilities=disabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
