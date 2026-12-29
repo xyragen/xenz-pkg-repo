@@ -177,8 +177,14 @@ headers with `make headers_install`.
 
 `sys-apps/util-linux` pins 2.42.4 and builds with Meson against ncurses,
 readline, and zlib. It installs `mount`, `umount`, `blkid`, `lsblk`, `agetty`,
-`swapon`, `findmnt`, `hwclock`, and the supporting libraries while leaving
-libuuid ownership to the existing `sys-libs/libuuid` recipe.
+`swapon`, `findmnt`, `hwclock`, and the supporting libraries. It leaves
+libuuid ownership to `sys-libs/libuuid` and login-tool ownership to
+`sys-apps/shadow`.
+
+`sys-apps/shadow` pins 4.11.1, builds with PAM and libxcrypt support, disables
+NLS, auditing, SELinux, BtrFS, S/Key, TCB, nscd, and SSSD support, and installs
+`login`, `su`, `passwd`, `useradd`, `usermod`, `userdel`, `groupadd`,
+`groupmod`, `groupdel`, `chfn`, `chsh`, `newgrp`, and `vipw` under `/usr`.
 
 `sys-apps/e2fsprogs` pins 1.47.4, links the system libuuid and libblkid
 libraries, and installs `mke2fs`, `e2fsck`, `resize2fs`, `tune2fs`, `dumpe2fs`,
@@ -201,8 +207,8 @@ System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
 `diffutils`, `dosfstools`, `e2fsprogs`, `file`, `findutils`, `gawk`, `grep`,
 `gzip`, `dbus`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`, `kmod`,
-`less`, `openrc`, `procps`, `sed`, `tar`, `util-linux`, `which`, `zstd`;
-`sys-devel/autoconf`,
+`less`, `openrc`, `procps`, `sed`, `shadow`, `tar`, `util-linux`, `which`,
+`zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
 `dev-lang/python`; `sys-kernel/linux-headers`; and the
