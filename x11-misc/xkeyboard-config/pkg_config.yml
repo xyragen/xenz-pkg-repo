@@ -1,0 +1,23 @@
+name: xkeyboard-config
+version: "2.49"
+release: "1"
+description: X11 keyboard configuration database
+upstream:
+  url: https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config.git
+  type: git
+  tag: xkeyboard-config-2.49
+  commit: 2ec770a0085bf776de749e185ca40e50213fb21f
+  submodules: false
+overlay:
+  target_version: "2.49"
+  target_commit: 2ec770a0085bf776de749e185ca40e50213fb21f
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib -Dnls=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
