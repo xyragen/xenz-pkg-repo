@@ -17,6 +17,12 @@ configuration files for changes before reusing that cache.
 build its standalone executable. Its unit suite is built through the
 upstream-supported CMake route and passes in the package development checks.
 
+`sys-devel/meson` pins upstream 1.13.1 and installs the Python package and
+command into `DESTDIR` with setuptools. The recipe rewrites the installed
+script interpreter line to `/usr/bin/env python3` so the installed command
+does not depend on the build host's Python path. Python provides the runtime
+and Ninja is the default backend dependency.
+
 `sys-devel/pkgconf` pins upstream 3.0.9, builds and tests with Meson, and
 installs `pkg-config` as a symlink to `pkgconf`. Its overlay corrects the
 upstream Meson project version metadata, which otherwise reports 3.0.8 for the
@@ -91,8 +97,8 @@ that base Perl for their builds.
 
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/dash`, `sys-apps/bash`,
-`sys-apps/coreutils`, `sys-apps/openrc`, `sys-devel/make`, `sys-devel/ninja`,
-`sys-devel/pkgconf`, `dev-lang/python`, `dev-lang/perl`, and the `sys-libs`
+`sys-apps/coreutils`, `sys-apps/openrc`, `sys-devel/make`, `sys-devel/meson`,
+`sys-devel/ninja`, `sys-devel/pkgconf`, `dev-lang/python`, `dev-lang/perl`, and the `sys-libs`
 library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`, `libffi`,
 `libuuid`, `libxcrypt`, `ncurses`, `openssl`, `pam`, `readline`, `sqlite`,
 `xz`, and `zlib`).

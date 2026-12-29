@@ -1,0 +1,5 @@
+build_dependencies:
+  - dev-lang/python
+runtime_dependencies:
+  - dev-lang/python
+  - sys-devel/ninja
