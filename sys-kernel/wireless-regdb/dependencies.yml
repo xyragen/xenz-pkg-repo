@@ -1,0 +1,5 @@
+build_dependencies:
+  - sys-apps/coreutils
+  - sys-apps/gzip
+  - sys-devel/make
+runtime_dependencies: []

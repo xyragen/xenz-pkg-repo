@@ -1,0 +1,21 @@
+name: wireless-regdb
+version: "2026-09-03"
+release: "1"
+description: Wireless regulatory database for Linux cfg80211
+upstream:
+  url: https://git.kernel.org/pub/scm/linux/kernel/git/wens/wireless-regdb.git
+  type: git
+  tag: master-2026-09-03
+  commit: 389b9b702cf9018e9a9078ccc4fa8eaae2e054e3
+  submodules: false
+overlay:
+  target_version: "2026-09-03"
+  target_commit: 389b9b702cf9018e9a9078ccc4fa8eaae2e054e3
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps: []
+  install_steps:
+    - make DESTDIR="$DESTDIR" PREFIX=/usr FIRMWARE_PATH=/usr/lib/firmware install
