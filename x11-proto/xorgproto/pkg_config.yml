@@ -1,0 +1,23 @@
+name: xorgproto
+version: "2026.1"
+release: "1"
+description: X.Org protocol headers and pkg-config metadata
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/proto/xorgproto.git
+  type: git
+  tag: xorgproto-2026.1
+  commit: 6d3907b6d5dc4aa7d7ee6ee5d7d8714e7466630b
+  submodules: false
+overlay:
+  target_version: "2026.1"
+  target_commit: 6d3907b6d5dc4aa7d7ee6ee5d7d8714e7466630b
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib -Dlegacy=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
