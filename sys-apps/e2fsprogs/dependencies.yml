@@ -1,0 +1,11 @@
+build_dependencies:
+  - sys-apps/util-linux
+  - sys-devel/binutils
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-devel/pkgconf
+  - sys-libs/glibc
+  - sys-libs/libuuid
+runtime_dependencies:
+  - sys-libs/glibc
+  - sys-libs/libuuid

@@ -1,0 +1,24 @@
+name: e2fsprogs
+version: "1.47.4"
+release: "1"
+description: Ext2, ext3, and ext4 filesystem utilities
+upstream:
+  url: https://github.com/tytso/e2fsprogs.git
+  type: git
+  tag: v1.47.4
+  commit: 7ee1d505ef3b37831215f490411f346fe57e9053
+  submodules: false
+overlay:
+  target_version: "1.47.4"
+  target_commit: 7ee1d505ef3b37831215f490411f346fe57e9053
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./configure --prefix=/usr --libdir=/usr/lib --sbindir=/usr/sbin --disable-nls --disable-libuuid --disable-libblkid --disable-fsck --disable-uuidd --disable-fuse2fs
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
