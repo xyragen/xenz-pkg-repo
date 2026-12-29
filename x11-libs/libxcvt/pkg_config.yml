@@ -1,0 +1,23 @@
+name: libxcvt
+version: "0.1.3"
+release: "1"
+description: X server VESA CVT mode library
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/lib/libxcvt.git
+  type: git
+  tag: libxcvt-0.1.3
+  commit: dd8631c61465cc0de5e476c7a98e56528d62b163
+  submodules: false
+overlay:
+  target_version: "0.1.3"
+  target_commit: dd8631c61465cc0de5e476c7a98e56528d62b163
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
