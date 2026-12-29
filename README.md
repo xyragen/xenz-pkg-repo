@@ -190,6 +190,11 @@ NLS, auditing, SELinux, BtrFS, S/Key, TCB, nscd, and SSSD support, and installs
 `login`, `su`, `passwd`, `useradd`, `usermod`, `userdel`, `groupadd`,
 `groupmod`, `groupdel`, `chfn`, `chsh`, `newgrp`, and `vipw` under `/usr`.
 
+`sys-apps/ca-certificates` pins the Debian 20260816 snapshot. Its overlay
+removes the Python cryptography dependency from `certdata2pem.py`. The recipe
+generates the Mozilla CA certificates, installs `update-ca-certificates`, and
+builds the system trust bundle at `/etc/ssl/certs/ca-certificates.crt`.
+
 `sys-apps/e2fsprogs` pins 1.47.4, links the system libuuid and libblkid
 libraries, and installs `mke2fs`, `e2fsck`, `resize2fs`, `tune2fs`, `dumpe2fs`,
 and `debugfs`. `sys-apps/dosfstools` pins 4.2 and installs the FAT filesystem
