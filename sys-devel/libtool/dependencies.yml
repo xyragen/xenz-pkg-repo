@@ -1,0 +1,13 @@
+build_dependencies:
+  - sys-apps/bash
+  - sys-devel/autoconf
+  - sys-devel/automake
+  - sys-devel/gcc
+  - sys-devel/gettext
+  - sys-devel/m4
+  - sys-devel/make
+  - sys-devel/patch
+  - sys-devel/texinfo
+  - sys-libs/glibc
+runtime_dependencies:
+  - sys-libs/glibc
