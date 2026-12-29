@@ -1,0 +1,23 @@
+name: xkbcomp
+version: "1.5.0"
+release: "1"
+description: XKB keymap compiler
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/app/xkbcomp.git
+  type: git
+  tag: xkbcomp-1.5.0
+  commit: 2c7789785981ad1fce3858c726615b49293f7de0
+  submodules: false
+overlay:
+  target_version: "1.5.0"
+  target_commit: 2c7789785981ad1fce3858c726615b49293f7de0
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
