@@ -1,0 +1,20 @@
+build_dependencies:
+  - dev-libs/tllist
+  - dev-libs/utf8proc
+  - gui-libs/wayland
+  - gui-libs/wayland-protocols
+  - media-libs/fcft
+  - media-libs/fontconfig
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - x11-libs/libxkbcommon
+  - x11-libs/pixman
+runtime_dependencies:
+  - dev-libs/utf8proc
+  - gui-libs/wayland
+  - media-libs/fcft
+  - media-libs/fontconfig
+  - x11-libs/libxkbcommon
+  - x11-libs/pixman
