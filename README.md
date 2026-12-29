@@ -267,17 +267,24 @@ software rendering, EGL, GLES, and GBM, and with X11/GLX, Vulkan, VA-API,
 Rusticl, documentation, and tests disabled. It links the live root LLVM
 libraries statically.
 
+`dev-libs/libdisplay-info` builds libdisplay-info 0.4.0 against hwdata.
+`sys-apps/hwdata` installs hwdata 0.414 ID files and pkg-config metadata with
+the modprobe blacklist disabled. `sys-apps/seatd` builds seatd 0.9.3 with the
+libseat elogind and seatd backends and the seatd server, without examples or
+man pages.
+
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `dash`, `diffutils`, `dosfstools`, `dracut`, `e2fsprogs`, `elogind`, `file`,
 `findutils`,
 `gawk`,
-`grep`, `gzip`, `dbus`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`,
-`kmod`, `less`, `openrc`, `procps`, `sed`, `shadow`, `tar`, `util-linux`,
+`grep`, `gzip`, `hwdata`, `dbus`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`,
+`kmod`, `less`, `openrc`, `procps`, `seatd`, `sed`, `shadow`, `tar`, `util-linux`,
 `which`, `wpa_supplicant`, `xenz`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
-`dev-lang/python`; `dev-libs/libevdev`, `libinput`, `libnl`; `dev-vcs/git`;
+`dev-lang/python`; `dev-libs/libdisplay-info`, `libevdev`, `libinput`, `libnl`;
+`dev-vcs/git`;
 `gui-libs/wayland`, `wayland-protocols`; `media-libs/mesa`;
 `media-sound/alsa-lib`; `sys-kernel/linux`,
 `sys-kernel/linux-firmware`,
