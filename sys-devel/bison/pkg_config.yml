@@ -1,0 +1,27 @@
+build:
+  env:
+    ACLOCAL_PATH: /usr/share/aclocal
+    AUTOPOINT: /usr/bin/autopoint
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
+  steps:
+    - ./bootstrap --no-git --gnulib-srcdir=gnulib --skip-po
+    - ./configure --prefix=/usr --disable-nls
+    - make
+  workdir: .
+description: GNU parser generator
+name: bison
+overlay:
+  patches: []
+  strip_paths: []
+  target_commit: 9beba1919cad5dd08b0cac277c27896808719e4b
+  target_version: 3.8.2
+release: "1"
+upstream:
+  commit: 9beba1919cad5dd08b0cac277c27896808719e4b
+  submodules: true
+  tag: v3.8.2
+  type: git
+  url: https://git.savannah.gnu.org/git/bison.git
+version: 3.8.2
