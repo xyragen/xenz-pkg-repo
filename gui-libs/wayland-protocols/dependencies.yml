@@ -1,4 +1,5 @@
 build_dependencies:
+  - gui-libs/wayland
   - sys-devel/gcc
   - sys-devel/meson
   - sys-devel/ninja
