@@ -123,6 +123,11 @@ current glibc headers.
 in-tree Autoconf before installing the generator scripts and macro files under
 `/usr/share/autoconf`. Perl and GNU m4 are its runtime dependencies.
 
+`sys-devel/automake` pins 1.20 and bootstraps its Git checkout with the
+in-tree build system before installing the generator scripts and shared
+`/usr/share/automake-1.20` support files. Perl and Autoconf are its runtime
+dependencies.
+
 Dependency manifests also name base system packages such as
 `sys-libs/glibc`, `sys-devel/gcc`, `sys-devel/binutils`, and
 `sys-devel/autoconf` that live outside this repository. The indexer accepts
@@ -133,8 +138,8 @@ System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
 `diffutils`, `file`, `findutils`, `grep`, `gzip`, `kbd`, `kmod`, `less`,
 `openrc`, `procps`, `sed`, `tar`, `which`, `zstd`; `sys-devel/autoconf`,
-`m4`, `make`, `meson`, `ninja`, `pkgconf`; `dev-lang/perl`, `dev-lang/python`;
-and the
+`automake`, `m4`, `make`, `meson`, `ninja`, `pkgconf`; `dev-lang/perl`,
+`dev-lang/python`; and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
 `readline`, `sqlite`, `xz`, `zlib`, and `zstd`).
