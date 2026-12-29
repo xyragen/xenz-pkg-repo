@@ -218,7 +218,8 @@ installs `dracut`, `dracut-install`, `lsinitrd`, and the dracut module tree.
 
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
-`dash`, `diffutils`, `dosfstools`, `e2fsprogs`, `file`, `findutils`, `gawk`,
+`dash`, `diffutils`, `dosfstools`, `dracut`, `e2fsprogs`, `file`, `findutils`,
+`gawk`,
 `grep`, `gzip`, `dbus`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`,
 `kmod`, `less`, `openrc`, `procps`, `sed`, `shadow`, `tar`, `util-linux`,
 `which`, `zstd`; `sys-devel/autoconf`,
