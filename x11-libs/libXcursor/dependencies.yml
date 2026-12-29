@@ -1,0 +1,16 @@
+build_dependencies:
+  - sys-devel/autoconf
+  - sys-devel/automake
+  - sys-devel/gcc
+  - sys-devel/libtool
+  - sys-devel/make
+  - sys-devel/pkgconf
+  - x11-libs/libX11
+  - x11-libs/libXfixes
+  - x11-libs/libXrender
+  - x11-misc/util-macros
+  - x11-proto/xorgproto
+runtime_dependencies:
+  - x11-libs/libX11
+  - x11-libs/libXfixes
+  - x11-libs/libXrender
