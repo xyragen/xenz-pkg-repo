@@ -159,6 +159,13 @@ checkout, disables NLS, and installs under `/usr`.
 the seed compiler. Its overlay disables libidn2 in the bundled libcurl, and
 the recipe turns off tests, the curses dialog, and Git version detection.
 
+`sys-libs/gmp` pins 6.3.0, regenerates its build system with `.bootstrap`,
+and installs the shared `libgmp` library and headers. `sys-libs/mpfr` pins
+4.2.2 and links the installed GMP library. `sys-libs/mpc` pins 1.4.1 and
+links GMP and MPFR. `sys-libs/isl` pins 0.27 and links GMP for its integer
+arithmetic. These four libraries are the multiple-precision and polyhedral
+dependencies required by GCC.
+
 Dependency manifests also name base system packages such as
 `sys-libs/glibc`, `sys-devel/gcc`, `sys-devel/binutils`, and
 `sys-devel/autoconf` that live outside this repository. The indexer accepts
@@ -174,4 +181,4 @@ repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
 `dev-lang/python`; and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
-`readline`, `sqlite`, `xz`, `zlib`, and `zstd`).
+`gmp`, `isl`, `mpc`, `mpfr`, `readline`, `sqlite`, `xz`, `zlib`, and `zstd`).
