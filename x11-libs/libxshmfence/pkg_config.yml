@@ -1,0 +1,24 @@
+name: libxshmfence
+version: "1.3.3"
+release: "1"
+description: X11 shared memory fence library
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/lib/libxshmfence.git
+  type: git
+  tag: libxshmfence-1.3.3
+  commit: 89f064748554e11832a3ec783945e1f4c7fe846e
+  submodules: false
+overlay:
+  target_version: "1.3.3"
+  target_commit: 89f064748554e11832a3ec783945e1f4c7fe846e
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ACLOCAL_PATH="$PKG_CONFIG_SYSROOT_DIR/usr/share/aclocal" ./autogen.sh --prefix=/usr --libdir=/usr/lib --disable-static --disable-lint
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR"/usr/lib/*.la
