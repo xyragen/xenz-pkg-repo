@@ -253,9 +253,16 @@ tests, demos, GTK, and OpenMP disabled. `dev-libs/libevdev` builds libevdev
 builds ALSA library 1.2.16.1 with static libraries, Python bindings, and
 documentation disabled.
 
+`x11-libs/libxkbcommon` builds libxkbcommon 1.13.3 with the X11, Wayland, and
+registry components, documentation, and bash completion disabled.
+`sys-apps/elogind` builds elogind 257.16 with PAM, ACL, and NSS support, and
+with SELinux, Smack, polkit, audit, Xen, EFI, D-Bus, userdb, tests, and
+documentation disabled.
+
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
-`dash`, `diffutils`, `dosfstools`, `dracut`, `e2fsprogs`, `file`, `findutils`,
+`dash`, `diffutils`, `dosfstools`, `dracut`, `e2fsprogs`, `elogind`, `file`,
+`findutils`,
 `gawk`,
 `grep`, `gzip`, `dbus`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`,
 `kmod`, `less`, `openrc`, `procps`, `sed`, `shadow`, `tar`, `util-linux`,
@@ -266,7 +273,7 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `gui-libs/wayland`, `wayland-protocols`; `media-sound/alsa-lib`; `sys-kernel/linux`,
 `sys-kernel/linux-firmware`,
 `sys-kernel/linux-headers`; the `net-misc` package (`curl`); the `sys-boot`
-package (`grub`); `x11-libs/pixman`; and the
+package (`grub`); `x11-libs/libxkbcommon`, `pixman`; and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libdrm`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
