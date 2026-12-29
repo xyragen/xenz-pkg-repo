@@ -1,0 +1,13 @@
+diff --git a/Utilities/cmcurl/CMakeLists.txt b/Utilities/cmcurl/CMakeLists.txt
+index f6ad99828357acbab624097695aeb5e7d8ba70b5..80a55c5092ba28bf91df0931a4c16648ab9c2f3b 100644
+--- a/Utilities/cmcurl/CMakeLists.txt
++++ b/Utilities/cmcurl/CMakeLists.txt
+@@ -100,7 +100,7 @@ set(USE_APPLE_IDN OFF)
+ set(USE_APPLE_SECTRUST OFF)
+ set(USE_ECH OFF)
+ set(USE_HTTPSRR OFF)
+-set(USE_LIBIDN2 ON)
++set(USE_LIBIDN2 OFF)
+ set(USE_LIBRTMP OFF)
+ set(USE_NGHTTP2 ON)
+ set(USE_NGTCP2 OFF)

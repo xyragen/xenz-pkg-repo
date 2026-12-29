@@ -1,0 +1,24 @@
+build:
+  env: {}
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+  steps:
+    - ./bootstrap --prefix=/usr --parallel=$(getconf _NPROCESSORS_ONLN) --no-qt-gui -- -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DBUILD_CursesDialog=OFF -DCMake_VERSION_NO_GIT=ON
+  workdir: .
+description: Cross-platform make system
+name: cmake
+overlay:
+  patches:
+    - file: 0001-cmake.patch
+      sha256: dfedccb08545b2c876314f5e8d3bffbd7757c0f2f7f28c4189603d69169a8fa2
+  strip_paths: []
+  target_commit: 0bca5ed0ddac81c0201c8ff9979e495cf16c7ca0
+  target_version: 4.5.2
+release: "1"
+upstream:
+  commit: 0bca5ed0ddac81c0201c8ff9979e495cf16c7ca0
+  submodules: false
+  tag: v4.5.2
+  type: git
+  url: https://github.com/Kitware/CMake.git
+version: 4.5.2
