@@ -227,6 +227,15 @@ installs `dracut`, `dracut-install`, `lsinitrd`, and the dracut module tree.
 `sys-apps/xenz` builds the Xenz package manager and system tool from the
 `xenz-util` 0.1 source with CMake against libyaml.
 
+`net-misc/curl` builds curl 8.24.0 from the CMake build with the OpenSSL and
+zlib backends, the system CA bundle path, and optional protocols and
+documentation disabled.
+
+`sys-boot/grub` builds GRUB 2.12 for both `i386-pc` and `x86_64-efi`. The
+recipe fetches the pinned gnulib commit before bootstrap, disables efiemu,
+font generation, emu targets, device-mapper, liblzma, and libzfs support, and
+installs the loaders, modules, and utilities under `/usr`.
+
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `dash`, `diffutils`, `dosfstools`, `dracut`, `e2fsprogs`, `file`, `findutils`,
@@ -237,7 +246,8 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
 `dev-lang/python`; `sys-kernel/linux`, `sys-kernel/linux-firmware`,
-`sys-kernel/linux-headers`; and the
+`sys-kernel/linux-headers`; the `net-misc` package (`curl`); the `sys-boot`
+package (`grub`); and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
 `gmp`, `isl`, `mpc`, `mpfr`, `readline`, `sqlite`, `xz`, `zlib`, and `zstd`).
