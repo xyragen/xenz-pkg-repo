@@ -244,7 +244,8 @@ recipe fetches the pinned gnulib commit before bootstrap, disables efiemu,
 font generation, emu targets, device-mapper, liblzma, and libzfs support, and
 installs the loaders, modules, and utilities under `/usr`.
 
-`gui-libs/wayland-protocols` installs the Wayland 1.50 protocol XML files.
+`gui-libs/wayland-protocols` installs the Wayland 1.50 protocol XML files
+and generated enum headers from `wayland-scanner`.
 `gui-libs/wayland` builds Wayland 1.26.0 libraries and `wayland-scanner` with
 tests and documentation disabled. `x11-libs/pixman` builds pixman 0.46.4 with
 tests, demos, GTK, and OpenMP disabled. `dev-libs/libevdev` builds libevdev
@@ -267,6 +268,10 @@ software rendering, EGL, GLES, and GBM, and with X11/GLX, Vulkan, VA-API,
 Rusticl, documentation, and tests disabled. It links the live root LLVM
 libraries statically.
 
+`gui-libs/wlroots` builds wlroots 0.20.3 with DRM, libinput, Wayland, and
+headless backends, the GLES2 renderer, and the GBM allocator; Xwayland, XCB
+errors, libliftoff, color management, examples, and tests are disabled.
+
 `dev-libs/libdisplay-info` builds libdisplay-info 0.4.0 against hwdata.
 `sys-apps/hwdata` installs hwdata 0.414 ID files and pkg-config metadata with
 the modprobe blacklist disabled. `sys-apps/seatd` builds seatd 0.9.3 with the
@@ -285,7 +290,7 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
 `dev-lang/python`; `dev-libs/libdisplay-info`, `libevdev`, `libinput`, `libnl`;
 `dev-vcs/git`;
-`gui-libs/wayland`, `wayland-protocols`; `media-libs/mesa`;
+`gui-libs/wayland`, `wayland-protocols`, `wlroots`; `media-libs/mesa`;
 `media-sound/alsa-lib`; `sys-kernel/linux`,
 `sys-kernel/linux-firmware`,
 `sys-kernel/linux-headers`; the `net-misc` package (`curl`); the `sys-boot`
