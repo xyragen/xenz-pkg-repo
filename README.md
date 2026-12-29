@@ -193,13 +193,15 @@ installs `ping`, `arping`, `tracepath`, and `clockdiff` with libcap support and
 without IDN, gettext, or manual pages. `sys-apps/eudev` pins 3.3.2, links the
 installed kmod and util-linux libraries, and installs the udev daemon, tools,
 rules, and libudev while disabling man pages, SELinux, Smack, MTD probing, and
-TPM2 support.
+TPM2 support. `sys-apps/dbus` pins 1.16.6, builds with Meson against expat,
+and installs the D-Bus daemon, tools, library, and session/system
+configuration while disabling systemd, SELinux, AppArmor, and documentation.
 
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
 `diffutils`, `dosfstools`, `e2fsprogs`, `file`, `findutils`, `gawk`, `grep`,
-`gzip`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`, `kmod`, `less`,
-`openrc`, `procps`, `sed`, `tar`, `util-linux`, `which`, `zstd`;
+`gzip`, `dbus`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`, `kmod`,
+`less`, `openrc`, `procps`, `sed`, `tar`, `util-linux`, `which`, `zstd`;
 `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
