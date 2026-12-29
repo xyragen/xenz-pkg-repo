@@ -1,0 +1,24 @@
+name: mesa
+version: "26.3.3"
+release: "1"
+description: Mesa 3D graphics library with software rendering and Wayland support
+upstream:
+  url: https://gitlab.freedesktop.org/mesa/mesa.git
+  type: git
+  tag: mesa-26.3.3
+  commit: fdf425f62482414d8de33b623f2519819b5cb6a0
+  submodules: false
+overlay:
+  target_version: "26.3.3"
+  target_commit: fdf425f62482414d8de33b623f2519819b5cb6a0
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - root=$(CDPATH= cd -- "$DESTDIR/../../../../../../.." && pwd -P); mkdir -p .xenz-tools; printf '#!/bin/sh\nexec "%s/usr/bin/llvm-config" "$@"\n' "$root" > .xenz-tools/llvm-config; chmod +x .xenz-tools/llvm-config
+    - PATH="$PWD/.xenz-tools:$PATH" meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dplatforms=wayland -Dgallium-drivers=llvmpipe -Dvulkan-drivers= -Dglx=disabled -Dexpat=enabled -Dzstd=enabled -Dxmlconfig=disabled -Dhtml-docs=disabled -Dbuild-tests=false -Dmicrosoft-clc=disabled -Dgallium-rusticl=false -Dgallium-va=disabled -Dshared-llvm=disabled -Dcpp_rtti=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

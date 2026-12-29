@@ -1,0 +1,20 @@
+build_dependencies:
+  - dev-lang/python
+  - sys-libs/expat
+  - sys-devel/llvm
+  - gui-libs/wayland
+  - gui-libs/wayland-protocols
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - sys-libs/libdrm
+  - sys-libs/zlib
+  - sys-libs/zstd
+runtime_dependencies:
+  - sys-libs/expat
+  - sys-devel/llvm
+  - gui-libs/wayland
+  - sys-libs/libdrm
+  - sys-libs/zlib
+  - sys-libs/zstd
