@@ -1,0 +1,25 @@
+build:
+  env:
+    AUTOPOINT: /usr/bin/autopoint
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+  steps:
+    - ./bootstrap
+    - ./configure --prefix=/usr
+    - make
+  workdir: .
+description: GNU configure script generator
+name: autoconf
+overlay:
+  patches: []
+  strip_paths: []
+  target_commit: 44d712a26b0e14931bf2df57e2c9b80a2747dfce
+  target_version: "2.73"
+release: "1"
+upstream:
+  commit: 44d712a26b0e14931bf2df57e2c9b80a2747dfce
+  submodules: false
+  tag: v2.73
+  type: git
+  url: https://git.savannah.gnu.org/git/autoconf.git
+version: "2.73"

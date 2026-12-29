@@ -1,0 +1,15 @@
+build_dependencies:
+  - dev-lang/perl
+  - sys-apps/bash
+  - sys-devel/automake
+  - sys-devel/gcc
+  - sys-devel/m4
+  - sys-devel/make
+  - sys-devel/patch
+  - sys-devel/pkgconf
+  - sys-devel/texinfo
+  - sys-libs/glibc
+runtime_dependencies:
+  - dev-lang/perl
+  - sys-devel/m4
+  - sys-libs/glibc
