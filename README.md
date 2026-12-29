@@ -187,12 +187,16 @@ utilities `mkfs.fat` and `fsck.fat`.
 
 `sys-apps/iproute2` pins 7.4.0 and installs the `ip`, `tc`, `ss`, and related
 network configuration tools and iproute2 libraries under `/usr`.
+`sys-apps/dhcpcd` pins 10.5.3, builds without udev support, and installs the
+DHCP client and hooks under `/usr`. `sys-apps/iputils` pins 20250605 and
+installs `ping`, `arping`, `tracepath`, and `clockdiff` with libcap support and
+without IDN, gettext, or manual pages.
 
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
 `diffutils`, `dosfstools`, `e2fsprogs`, `file`, `findutils`, `gawk`, `grep`,
-`gzip`, `iproute2`, `kbd`, `kmod`, `less`, `openrc`, `procps`, `sed`, `tar`,
-`util-linux`, `which`, `zstd`; `sys-devel/autoconf`,
+`gzip`, `dhcpcd`, `iproute2`, `iputils`, `kbd`, `kmod`, `less`, `openrc`,
+`procps`, `sed`, `tar`, `util-linux`, `which`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
 `dev-lang/python`; `sys-kernel/linux-headers`; and the
