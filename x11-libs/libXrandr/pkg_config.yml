@@ -1,0 +1,23 @@
+name: libXrandr
+version: "1.5.5"
+release: "1"
+description: X11 RandR extension client library
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/lib/libxrandr.git
+  type: git
+  tag: libXrandr-1.5.5
+  commit: 540c3ceef2be3e513b18002a858c7a9591dd749a
+  submodules: false
+overlay:
+  target_version: "1.5.5"
+  target_commit: 540c3ceef2be3e513b18002a858c7a9591dd749a
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
