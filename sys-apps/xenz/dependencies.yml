@@ -1,0 +1,6 @@
+build_dependencies:
+  - sys-devel/cmake
+  - sys-devel/gcc
+  - sys-libs/libyaml
+runtime_dependencies:
+  - sys-libs/libyaml
