@@ -1,0 +1,23 @@
+name: utf8proc
+version: "2.12.0"
+release: "1"
+description: Unicode normalization and case mapping library
+upstream:
+  url: https://github.com/juliastrings/utf8proc.git
+  type: git
+  tag: v2.12.0
+  commit: 79cdd5ab40c79afa559f689ffc13b76812dee1ac
+  submodules: false
+overlay:
+  target_version: "2.12.0"
+  target_commit: 79cdd5ab40c79afa559f689ffc13b76812dee1ac
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DUTF8PROC_ENABLE_TESTING=OFF
+    - cmake --build build
+  install_steps:
+    - cmake --install build
