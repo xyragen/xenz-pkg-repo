@@ -1,0 +1,23 @@
+name: dbus
+version: "1.16.6"
+release: "1"
+description: Message bus system for inter-process communication
+upstream:
+  url: https://gitlab.freedesktop.org/dbus/dbus.git
+  type: git
+  tag: dbus-1.16.6
+  commit: 689ea365b8a055b84c8c22d20abfe41bac2f58be
+  submodules: false
+overlay:
+  target_version: "1.16.6"
+  target_commit: 689ea365b8a055b84c8c22d20abfe41bac2f58be
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dsystemd=disabled -Dselinux=disabled -Dapparmor=disabled -Ddoxygen_docs=disabled -Dducktype_docs=disabled -Dxml_docs=disabled -Dx11_autolaunch=disabled -Dmodular_tests=disabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

@@ -1,0 +1,12 @@
+build_dependencies:
+  - dev-lang/python
+  - sys-devel/binutils
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - sys-libs/expat
+  - sys-libs/glibc
+runtime_dependencies:
+  - sys-libs/expat
+  - sys-libs/glibc
