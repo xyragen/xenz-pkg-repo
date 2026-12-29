@@ -1,0 +1,23 @@
+name: seatd
+version: "0.9.3"
+release: "1"
+description: Seat management daemon and libseat library
+upstream:
+  url: https://git.sr.ht/~kennylevinsen/seatd
+  type: git
+  tag: 0.9.3
+  commit: daa8196e10b180b8b0caeafa8e5f860eb1bd6706
+  submodules: false
+overlay:
+  target_version: "0.9.3"
+  target_commit: daa8196e10b180b8b0caeafa8e5f860eb1bd6706
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dlibseat-logind=elogind -Dlibseat-seatd=enabled -Dlibseat-builtin=disabled -Dserver=enabled -Dexamples=disabled -Dman-pages=disabled -Dwerror=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
