@@ -1,0 +1,3 @@
+build_dependencies:
+  - sys-devel/make
+runtime_dependencies: []

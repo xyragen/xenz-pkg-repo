@@ -1,0 +1,23 @@
+name: hwdata
+version: "0.414"
+release: "1"
+description: Hardware identification and configuration data
+upstream:
+  url: https://github.com/vcrhonek/hwdata.git
+  type: git
+  tag: v0.414
+  commit: bd71208464bc968670687bfd0fa1b70eaa833dae
+  submodules: false
+overlay:
+  target_version: "0.414"
+  target_commit: bd71208464bc968670687bfd0fa1b70eaa833dae
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./configure --prefix=/usr --datadir=/usr/share --disable-blacklist
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
