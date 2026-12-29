@@ -327,6 +327,13 @@ The drawing and text stack adds `media-libs/libpng` 1.6.59, `media-libs/fribidi`
 and X11 surfaces where not needed. `media-fonts/jetbrains-mono` 2.304 installs
 the monospace font family and its OFL licence.
 
+The Wayland desktop stack adds `dev-libs/utf8proc` 2.12.0, `dev-libs/tllist`
+1.1.0, and `media-libs/fcft` 3.4.1 with SVG glyph and docs support disabled.
+`gui-wm/sway` 1.12 builds the i3-compatible compositor with man pages and
+tray support disabled and allows switch warnings from the newer libinput
+enums, and `gui-terminals/foot` 1.29.0 builds the Wayland terminal emulator
+with docs and tests disabled and grapheme clustering enabled.
+
 `dev-libs/libdisplay-info` builds libdisplay-info 0.4.0 against hwdata.
 `sys-apps/hwdata` installs hwdata 0.414 ID files and pkg-config metadata with
 the modprobe blacklist disabled. `sys-apps/seatd` builds seatd 0.9.3 with the
@@ -344,13 +351,13 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/lua`, `dev-lang/perl`,
 `dev-lang/python`; `dev-libs/glib`, `json-c`, `libdisplay-info`, `libevdev`, `libinput`,
-`libnl`, `pcre2`;
+`libnl`, `pcre2`, `tllist`, `utf8proc`; `gui-terminals/foot`; `gui-wm/sway`;
 `dev-vcs/git`;
 `gui-libs/wayland`, `wayland-protocols`, `wlroots`; `media-libs/mesa`;
 `media-sound/alsa-lib`, `pipewire`, `wireplumber`; `sys-kernel/linux`,
 `sys-kernel/linux-firmware`,
 `sys-kernel/linux-headers`; the `net-misc` package (`curl`); the `sys-boot`
-package (`grub`); `x11-misc/util-macros`, `xkeyboard-config`; `x11-base/xorg-server`; `media-fonts/jetbrains-mono`; `media-libs/cairo`, `fontconfig`, `freetype`, `fribidi`, `gdk-pixbuf`, `harfbuzz`, `libpng`, `pango`; `x11-proto/xcb-proto`, `xorgproto`;
+package (`grub`); `x11-misc/util-macros`, `xkeyboard-config`; `x11-base/xorg-server`; `media-fonts/jetbrains-mono`; `media-libs/cairo`, `fcft`, `fontconfig`, `freetype`, `fribidi`, `gdk-pixbuf`, `harfbuzz`, `libpng`, `pango`; `x11-proto/xcb-proto`, `xorgproto`;
 `x11-libs/libXau`, `libXcursor`, `libXext`, `libXfixes`, `libX11`,
 `libXinerama`, `libXi`, `libxcb`, `libXdmcp`, `libXrandr`, `libXrender`,
 `libXtst`, `libxkbcommon`, `pixman`, `xtrans`, `libfontenc`, `libpciaccess`,
