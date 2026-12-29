@@ -114,6 +114,12 @@ by its `Makefile.aut` distfiles rule before configuring with POSIX regular
 expressions. `sys-libs/libyaml` pins 0.2.7 and installs the `libyaml-0` shared
 library and headers.
 
+Dependency manifests also name base system packages such as
+`sys-libs/glibc`, `sys-devel/gcc`, `sys-devel/binutils`, and
+`sys-devel/autoconf` that live outside this repository. The indexer accepts
+these external identifiers. `packagepatch build --repo <repo>` builds the
+dependencies present in this repository first and skips the external ones.
+
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/dash`, `sys-apps/bash`,
 `sys-apps/coreutils`, `sys-apps/file`, `sys-apps/kbd`, `sys-apps/kmod`,
