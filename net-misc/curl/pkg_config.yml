@@ -1,0 +1,23 @@
+name: curl
+version: "8.24.0"
+release: "1"
+description: Command line tool and library for transferring data with URLs
+upstream:
+  url: https://github.com/curl/curl.git
+  type: git
+  tag: curl-8_24_0
+  commit: e84766b621302deca6061aa5687a24e73bfaabbe
+  submodules: false
+overlay:
+  target_version: "8.24.0"
+  target_commit: e84766b621302deca6061aa5687a24e73bfaabbe
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DBUILD_STATIC_LIBS=OFF -DBUILD_CURL_EXE=ON -DBUILD_TESTING=OFF -DCURL_USE_OPENSSL=ON -DCURL_ZLIB=ON -DCURL_BROTLI=OFF -DCURL_ZSTD=OFF -DCURL_USE_PKGCONFIG=ON -DCURL_USE_CMAKECONFIG=OFF -DUSE_NGHTTP2=OFF -DUSE_LIBIDN2=OFF -DCURL_USE_LIBPSL=OFF -DCURL_USE_LIBSSH2=OFF -DCURL_USE_LIBSSH=OFF -DCURL_DISABLE_LDAP=ON -DCURL_DISABLE_LDAPS=ON -DBUILD_LIBCURL_DOCS=OFF -DBUILD_MISC_DOCS=OFF -DENABLE_CURL_MANUAL=OFF -DCURL_ENABLE_EXPORT_TARGET=ON -DCURL_USE_GSSAPI=OFF -DCURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt -DCURL_CA_PATH=/etc/ssl/certs
+    - cmake --build build -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - DESTDIR="$DESTDIR" cmake --install build --prefix /usr
