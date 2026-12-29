@@ -1,0 +1,23 @@
+name: wpa_supplicant
+version: "2.12.2"
+release: "1"
+description: WPA and WPA2 supplicant for wireless networks
+upstream:
+  url: https://w1.fi/hostap.git
+  type: git
+  tag: hostap_2_12_2
+  commit: d83271ea6a6346d2879c3cc31d18ae7f35695992
+  submodules: false
+overlay:
+  target_version: "2.12.2"
+  target_commit: d83271ea6a6346d2879c3cc31d18ae7f35695992
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cd wpa_supplicant && cp defconfig .config && sed -i 's/^CONFIG_CTRL_IFACE_DBUS_NEW=y/#CONFIG_CTRL_IFACE_DBUS_NEW=y/; s/^CONFIG_CTRL_IFACE_DBUS_INTRO=y/#CONFIG_CTRL_IFACE_DBUS_INTRO=y/' .config
+    - cd wpa_supplicant && make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - cd wpa_supplicant && make install DESTDIR="$DESTDIR" BINDIR=/usr/sbin

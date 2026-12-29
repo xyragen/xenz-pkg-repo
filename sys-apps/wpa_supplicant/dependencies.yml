@@ -1,0 +1,9 @@
+build_dependencies:
+  - dev-libs/libnl
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-devel/pkgconf
+  - sys-libs/openssl
+runtime_dependencies:
+  - dev-libs/libnl
+  - sys-libs/openssl
