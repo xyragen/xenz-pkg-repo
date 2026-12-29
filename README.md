@@ -175,10 +175,16 @@ dependencies present in this repository first and skips the external ones.
 `sys-kernel/linux-headers` pins Linux 7.4 and installs the x86 userspace API
 headers with `make headers_install`.
 
+`sys-apps/util-linux` pins 2.42.4 and builds with Meson against ncurses,
+readline, and zlib. It installs `mount`, `umount`, `blkid`, `lsblk`, `agetty`,
+`swapon`, `findmnt`, `hwclock`, and the supporting libraries while leaving
+libuuid ownership to the existing `sys-libs/libuuid` recipe.
+
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
 `diffutils`, `file`, `findutils`, `gawk`, `grep`, `gzip`, `kbd`, `kmod`, `less`,
-`openrc`, `procps`, `sed`, `tar`, `which`, `zstd`; `sys-devel/autoconf`,
+`openrc`, `procps`, `sed`, `tar`, `util-linux`, `which`, `zstd`;
+`sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
 `dev-lang/python`; `sys-kernel/linux-headers`; and the
