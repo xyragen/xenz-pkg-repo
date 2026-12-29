@@ -1,0 +1,24 @@
+name: file
+version: "5.48"
+release: "1"
+description: File type identification utility and magic library
+upstream:
+  url: https://github.com/file/file.git
+  type: git
+  tag: FILE5_48
+  commit: eb754ace19fed5481d8142426543100a2d6bae4e
+  submodules: false
+overlay:
+  target_version: "5.48"
+  target_commit: eb754ace19fed5481d8142426543100a2d6bae4e
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static --disable-zlib --disable-bzlib --disable-xzlib --disable-zstdlib --disable-lzlib --disable-lrziplib --disable-libseccomp --disable-landlock
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install

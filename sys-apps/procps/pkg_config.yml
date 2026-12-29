@@ -1,0 +1,24 @@
+name: procps
+version: "4.0.8"
+release: "1"
+description: System and process monitoring utilities
+upstream:
+  url: https://gitlab.com/procps-ng/procps.git
+  type: git
+  tag: v4.0.8
+  commit: 6ff6549fe68d1d1211570f0784e29a4de35b478b
+  submodules: false
+overlay:
+  target_version: "4.0.8"
+  target_commit: 6ff6549fe68d1d1211570f0784e29a4de35b478b
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./autogen.sh
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static --disable-nls --disable-libselinux --without-systemd --without-elogind
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install

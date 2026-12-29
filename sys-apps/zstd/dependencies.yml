@@ -1,0 +1,13 @@
+build_dependencies:
+  - sys-devel/binutils
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-libs/glibc
+  - sys-libs/xz
+  - sys-libs/zlib
+  - sys-libs/zstd
+runtime_dependencies:
+  - sys-libs/glibc
+  - sys-libs/xz
+  - sys-libs/zlib
+  - sys-libs/zstd

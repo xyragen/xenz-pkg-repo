@@ -1,0 +1,25 @@
+name: kbd
+version: "2.10.0"
+release: "1"
+description: Linux keyboard tools and console keymaps
+upstream:
+  url: https://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git
+  type: git
+  tag: v2.10.0
+  commit: 8eff1ed9100ed14e455f5438101037d6320474bd
+  submodules: false
+overlay:
+  target_version: "2.10.0"
+  target_commit: 8eff1ed9100ed14e455f5438101037d6320474bd
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - install -D -m 755 /usr/share/gettext/config.rpath config/config.rpath
+    - ./autogen.sh
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls --disable-vlock --disable-tests --disable-compress --without-zlib --without-bzip2 --without-lzma --without-zstd
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install

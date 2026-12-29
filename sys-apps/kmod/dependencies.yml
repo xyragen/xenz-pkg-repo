@@ -1,0 +1,15 @@
+build_dependencies:
+  - sys-devel/binutils
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - sys-libs/glibc
+  - sys-libs/openssl
+  - sys-libs/xz
+  - sys-libs/zlib
+runtime_dependencies:
+  - sys-libs/glibc
+  - sys-libs/openssl
+  - sys-libs/xz
+  - sys-libs/zlib

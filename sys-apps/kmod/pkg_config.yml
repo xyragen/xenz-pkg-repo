@@ -1,0 +1,23 @@
+name: kmod
+version: "34.4"
+release: "1"
+description: Linux kernel module handling tools and library
+upstream:
+  url: https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git
+  type: git
+  tag: v34.4
+  commit: afba40d4443440b98019279791685da3edf6bc30
+  submodules: false
+overlay:
+  target_version: "34.4"
+  target_commit: afba40d4443440b98019279791685da3edf6bc30
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dtools=true -Dmanpages=false -Dbuild-tests=false -Dzstd=disabled -Dxz=enabled -Dzlib=enabled -Dopenssl=enabled -Dbashcompletiondir=no -Dfishcompletiondir=no -Dzshcompletiondir=no
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

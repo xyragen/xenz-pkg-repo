@@ -1,0 +1,24 @@
+name: libyaml
+version: "0.2.7"
+release: "1"
+description: YAML 1.1 parser and emitter library
+upstream:
+  url: https://github.com/yaml/libyaml.git
+  type: git
+  tag: 0.2.7
+  commit: 1ebd83d894d4fc476a23977e85a2164c28aadf6b
+  submodules: false
+overlay:
+  target_version: "0.2.7"
+  target_commit: 1ebd83d894d4fc476a23977e85a2164c28aadf6b
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - sh bootstrap
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install

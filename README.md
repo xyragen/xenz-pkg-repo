@@ -97,10 +97,29 @@ cycle is broken by the base system's Perl, as with other distributions that
 build libxcrypt before the packaged Perl. OpenSSL and coreutils also rely on
 that base Perl for their builds.
 
+`sys-apps/kbd` pins 2.10.0 from kernel.org and installs the console keyboard
+tools and keymaps without NLS, vlock, tests, or optional compression support.
+`sys-apps/kmod` pins 34.4 from kernel.org and builds the tools and library with
+xz, zlib, and OpenSSL support while disabling zstd. `sys-apps/procps` pins
+4.0.8 from GitLab, builds with ncurses, and disables systemd, elogind, and
+SELinux support. These recipes supply `kbd_mode`, `loadkeys`, `dumpkeys`,
+`sysctl --system`, and module tools for the OpenRC boot services.
+
+`sys-libs/zstd` pins 1.5.7 and installs the shared library, headers, and
+pkg-config file. `sys-apps/zstd` builds the command line tools against that
+library and links zlib and xz for optional archive compression support.
+`sys-apps/file` pins 5.48 with optional compression and sandbox support
+disabled. `sys-apps/less` pins 717 and generates the files normally produced
+by its `Makefile.aut` distfiles rule before configuring with POSIX regular
+expressions. `sys-libs/libyaml` pins 0.2.7 and installs the `libyaml-0` shared
+library and headers.
+
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/dash`, `sys-apps/bash`,
-`sys-apps/coreutils`, `sys-apps/openrc`, `sys-devel/make`, `sys-devel/meson`,
-`sys-devel/ninja`, `sys-devel/pkgconf`, `dev-lang/python`, `dev-lang/perl`, and the `sys-libs`
-library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`, `libffi`,
-`libuuid`, `libxcrypt`, `ncurses`, `openssl`, `pam`, `readline`, `sqlite`,
-`xz`, and `zlib`).
+`sys-apps/coreutils`, `sys-apps/file`, `sys-apps/kbd`, `sys-apps/kmod`,
+`sys-apps/less`, `sys-apps/openrc`, `sys-apps/procps`, `sys-apps/zstd`,
+`sys-devel/make`, `sys-devel/meson`, `sys-devel/ninja`, `sys-devel/pkgconf`,
+`dev-lang/python`, `dev-lang/perl`, and the `sys-libs` library set (`acl`,
+`attr`, `bzip2`, `expat`, `gdbm`, `libcap`, `libffi`, `libuuid`, `libxcrypt`,
+`libyaml`, `ncurses`, `openssl`, `pam`, `readline`, `sqlite`, `xz`, `zlib`,
+and `zstd`).

@@ -1,0 +1,22 @@
+name: zstd
+version: "1.5.7"
+release: "1"
+description: Zstandard compression library
+upstream:
+  url: https://github.com/facebook/zstd.git
+  type: git
+  tag: v1.5.7
+  commit: f8745da6ff1ad1e7bab384bd1f9d742439278e99
+  submodules: false
+overlay:
+  target_version: "1.5.7"
+  target_commit: f8745da6ff1ad1e7bab384bd1f9d742439278e99
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make -C lib libzstd-release PREFIX=/usr LIBDIR=/usr/lib INCLUDEDIR=/usr/include
+  install_steps:
+    - make -C lib DESTDIR="$DESTDIR" PREFIX=/usr LIBDIR=/usr/lib INCLUDEDIR=/usr/include PKGCONFIGDIR=/usr/lib/pkgconfig install-pc install-shared install-includes
