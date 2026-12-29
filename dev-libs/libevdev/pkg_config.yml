@@ -1,0 +1,23 @@
+name: libevdev
+version: "1.14.0"
+release: "1"
+description: Wrapper library for evdev input device events
+upstream:
+  url: https://gitlab.freedesktop.org/libevdev/libevdev.git
+  type: git
+  tag: libevdev-1.14.0
+  commit: d9af2e4580297e9c14715fef06621dd39d9d8a3a
+  submodules: false
+overlay:
+  target_version: "1.14.0"
+  target_commit: d9af2e4580297e9c14715fef06621dd39d9d8a3a
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dtests=disabled -Ddocumentation=disabled -Dtools=enabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
