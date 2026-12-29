@@ -1,0 +1,24 @@
+name: jetbrains-mono
+version: "2.304"
+release: "1"
+description: JetBrains Mono font family
+upstream:
+  url: https://github.com/JetBrains/JetBrainsMono.git
+  type: git
+  tag: v2.304
+  commit: cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9
+  submodules: false
+overlay:
+  target_version: "2.304"
+  target_commit: cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps: []
+  install_steps:
+    - install -d "$DESTDIR/usr/share/fonts/jetbrains-mono"
+    - install -m 644 fonts/ttf/*.ttf "$DESTDIR/usr/share/fonts/jetbrains-mono/"
+    - install -d "$DESTDIR/usr/share/licenses/jetbrains-mono"
+    - install -m 644 OFL.txt "$DESTDIR/usr/share/licenses/jetbrains-mono/OFL.txt"
