@@ -1,0 +1,23 @@
+name: xcb-proto
+version: "1.17.0"
+release: "1"
+description: XCB protocol descriptions and Python code generator
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/proto/xcbproto.git
+  type: git
+  tag: xcb-proto-1.17.0
+  commit: 77d7fc04da729ddc5ed4aacf30253726fac24dca
+  submodules: false
+overlay:
+  target_version: "1.17.0"
+  target_commit: 77d7fc04da729ddc5ed4aacf30253726fac24dca
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ACLOCAL_PATH="$PKG_CONFIG_SYSROOT_DIR/usr/share/aclocal" PYTHON=python3 ./autogen.sh --prefix=/usr
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
