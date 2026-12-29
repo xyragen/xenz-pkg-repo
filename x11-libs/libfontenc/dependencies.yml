@@ -1,0 +1,9 @@
+build_dependencies:
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - sys-libs/zlib
+  - x11-proto/xorgproto
+runtime_dependencies:
+  - sys-libs/zlib

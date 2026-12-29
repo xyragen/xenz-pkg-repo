@@ -1,0 +1,23 @@
+name: libfontenc
+version: "1.1.9"
+release: "1"
+description: X11 font encoding library
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/lib/libfontenc.git
+  type: git
+  tag: libfontenc-1.1.9
+  commit: 780d1f6f192a331de7b298a96e23ebc44d2a884b
+  submodules: false
+overlay:
+  target_version: "1.1.9"
+  target_commit: 780d1f6f192a331de7b298a96e23ebc44d2a884b
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
