@@ -1,0 +1,23 @@
+name: which
+version: "2.26"
+release: "1"
+description: Show the full path of shell commands
+upstream:
+  url: https://git.savannah.gnu.org/git/which.git
+  type: git
+  commit: 05826fa495ea32f55bd1b87c8bc790b2a2f211ec
+  submodules: true
+overlay:
+  target_version: "2.26"
+  target_commit: 05826fa495ea32f55bd1b87c8bc790b2a2f211ec
+  patches: []
+  strip_paths: []
+build:
+  workdir: .
+  steps:
+    - ./autogen.sh
+    - ./configure --prefix=/usr --disable-nls --enable-maintainer-mode
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
