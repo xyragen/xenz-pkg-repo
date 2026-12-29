@@ -1,0 +1,23 @@
+name: iputils
+version: "20250605"
+release: "1"
+description: Network utilities including ping, arping, and tracepath
+upstream:
+  url: https://github.com/iputils/iputils.git
+  type: git
+  tag: "20250605"
+  commit: 6e1cb146547eb6fbb127ffc8397a9241be0d33c2
+  submodules: false
+overlay:
+  target_version: "20250605"
+  target_commit: 6e1cb146547eb6fbb127ffc8397a9241be0d33c2
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -DUSE_IDN=false -DUSE_GETTEXT=false -DBUILD_MANS=false -DNO_SETCAP_OR_SUID=true -DSKIP_TESTS=true
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
