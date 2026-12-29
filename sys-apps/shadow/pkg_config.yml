@@ -1,0 +1,24 @@
+name: shadow
+version: "4.11.1"
+release: "1"
+description: Account and password management utilities
+upstream:
+  url: https://github.com/shadow-maint/shadow.git
+  type: git
+  tag: v4.11.1
+  commit: eccf1c569c7ac3b9e3b535c91b6ed3c329e9ec8c
+  submodules: false
+overlay:
+  target_version: "4.11.1"
+  target_commit: eccf1c569c7ac3b9e3b535c91b6ed3c329e9ec8c
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -f -i
+    - ./configure --prefix=/usr --exec-prefix=/usr --bindir=/usr/bin --sbindir=/usr/sbin --libexecdir=/usr/lib --libdir=/usr/lib --sysconfdir=/etc --disable-nls --without-audit --without-selinux --without-btrfs --without-libcrack --without-skey --without-tcb --without-nscd --without-sssd
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
