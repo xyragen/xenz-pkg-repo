@@ -1,0 +1,27 @@
+name: ca-certificates
+version: "20260816"
+release: "1"
+description: Mozilla CA certificate trust store
+upstream:
+  url: https://salsa.debian.org/debian/ca-certificates.git
+  type: git
+  tag: debian/20260816+nmu1
+  commit: 5bee010adca85eb867534f6445735ad5cc0dc6f3
+  submodules: false
+overlay:
+  target_version: "20260816"
+  target_commit: 5bee010adca85eb867534f6445735ad5cc0dc6f3
+  patches:
+    - file: 0001-avoid-python-cryptography.patch
+      sha256: fa6cffe97be0042d7c828ef1ddd366e74872082f5b57d830afdc0bdd90ce38eb
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make
+  install_steps:
+    - install -d "$DESTDIR/usr/share/ca-certificates"
+    - make install DESTDIR="$DESTDIR"
+    - 'install -d "$DESTDIR/etc/ssl/certs" "$DESTDIR/etc/ca-certificates/update.d" && touch "$DESTDIR/etc/ca-certificates.conf"'
+    - '"$DESTDIR/usr/sbin/update-ca-certificates" --sysroot "$DESTDIR" --default'
