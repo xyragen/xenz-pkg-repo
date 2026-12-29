@@ -1,0 +1,23 @@
+name: gdk-pixbuf
+version: "2.44.8"
+release: "1"
+description: Image loading library for GTK
+upstream:
+  url: https://gitlab.gnome.org/GNOME/gdk-pixbuf.git
+  type: git
+  tag: 2.44.8
+  commit: 0bd66153abb6bd548febb82337db79cbefe694b0
+  submodules: false
+overlay:
+  target_version: "2.44.8"
+  target_commit: 0bd66153abb6bd548febb82337db79cbefe694b0
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib -Dpng=enabled -Dtiff=disabled -Djpeg=disabled -Dgif=disabled -Dglycin=disabled -Dothers=disabled -Dintrospection=disabled -Dman=false -Dtests=false -Dinstalled_tests=false -Dgtk_doc=false -Ddocumentation=false -Dgio_sniffing=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
