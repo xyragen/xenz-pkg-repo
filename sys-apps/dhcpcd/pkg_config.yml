@@ -1,0 +1,23 @@
+name: dhcpcd
+version: "10.5.3"
+release: "1"
+description: DHCP and IPv4/IPv6 network configuration client
+upstream:
+  url: https://github.com/NetworkConfiguration/dhcpcd.git
+  type: git
+  tag: v10.5.3
+  commit: 3d62ba74108e0c84d54c3c7b2b7d34ef7c86d321
+  submodules: false
+overlay:
+  target_version: "10.5.3"
+  target_commit: 3d62ba74108e0c84d54c3c7b2b7d34ef7c86d321
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./configure --prefix=/usr --sbindir=/usr/sbin --sysconfdir=/etc --libexecdir=/usr/lib/dhcpcd --dbdir=/var/lib/dhcpcd --rundir=/run/dhcpcd --without-udev
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
