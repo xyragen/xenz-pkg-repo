@@ -1,0 +1,23 @@
+name: libXrender
+version: "0.9.13"
+release: "1"
+description: X11 Render extension client library
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/lib/libxrender.git
+  type: git
+  tag: libXrender-0.9.13
+  commit: f30d654658ebf17d41141ed3ec2abf607d8a512e
+  submodules: false
+overlay:
+  target_version: "0.9.13"
+  target_commit: f30d654658ebf17d41141ed3ec2abf607d8a512e
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
