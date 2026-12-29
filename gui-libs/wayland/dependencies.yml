@@ -1,0 +1,7 @@
+build_dependencies:
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-libs/libffi
+runtime_dependencies:
+  - sys-libs/libffi
