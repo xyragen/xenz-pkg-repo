@@ -1,0 +1,7 @@
+build_dependencies:
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - x11-proto/xorgproto
+runtime_dependencies: []

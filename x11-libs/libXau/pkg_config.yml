@@ -1,0 +1,23 @@
+name: libXau
+version: "1.0.12"
+release: "1"
+description: X authorization file management library
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/lib/libxau.git
+  type: git
+  tag: libXau-1.0.12
+  commit: a9c65683e68b3a4349afee5d7673b393fb924d2e
+  submodules: false
+overlay:
+  target_version: "1.0.12"
+  target_commit: a9c65683e68b3a4349afee5d7673b393fb924d2e
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib -Dxthreads=true
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
