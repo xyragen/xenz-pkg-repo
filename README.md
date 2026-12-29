@@ -334,6 +334,12 @@ tray support disabled and allows switch warnings from the newer libinput
 enums, and `gui-terminals/foot` 1.29.0 builds the Wayland terminal emulator
 with docs and tests disabled and grapheme clustering enabled.
 
+`gui-apps/swaybg` 1.2.2 builds the Wayland wallpaper utility against cairo,
+gdk-pixbuf, and Wayland. `x11-drivers/xf86-input-libinput` 1.5.0 builds the
+X.Org libinput driver from its Meson project and installs the driver module
+and `40-libinput.conf` into `/usr/lib/xorg/modules/input` and
+`/usr/share/X11/xorg.conf.d`.
+
 `dev-libs/libdisplay-info` builds libdisplay-info 0.4.0 against hwdata.
 `sys-apps/hwdata` installs hwdata 0.414 ID files and pkg-config metadata with
 the modprobe blacklist disabled. `sys-apps/seatd` builds seatd 0.9.3 with the
@@ -351,7 +357,7 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/lua`, `dev-lang/perl`,
 `dev-lang/python`; `dev-libs/glib`, `json-c`, `libdisplay-info`, `libevdev`, `libinput`,
-`libnl`, `pcre2`, `tllist`, `utf8proc`; `gui-terminals/foot`; `gui-wm/sway`;
+`libnl`, `pcre2`, `tllist`, `utf8proc`; `gui-apps/swaybg`; `gui-terminals/foot`; `gui-wm/sway`; `x11-drivers/xf86-input-libinput`;
 `dev-vcs/git`;
 `gui-libs/wayland`, `wayland-protocols`, `wlroots`; `media-libs/mesa`;
 `media-sound/alsa-lib`, `pipewire`, `wireplumber`; `sys-kernel/linux`,
