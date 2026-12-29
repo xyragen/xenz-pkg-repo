@@ -1,0 +1,25 @@
+build:
+  env: {}
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
+  steps:
+    - ./bootstrap
+    - ./configure --prefix=/usr
+    - make
+  workdir: .
+description: GNU Makefile generator
+name: automake
+overlay:
+  patches: []
+  strip_paths: []
+  target_commit: a2ccb65b032c2a02ebc63cd59a33c2f4261ddf21
+  target_version: "1.20"
+release: "1"
+upstream:
+  commit: a2ccb65b032c2a02ebc63cd59a33c2f4261ddf21
+  submodules: false
+  tag: v1.20
+  type: git
+  url: https://git.savannah.gnu.org/git/automake.git
+version: "1.20"
