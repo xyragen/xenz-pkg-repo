@@ -1,0 +1,25 @@
+name: isl
+version: "0.27"
+release: "1"
+description: Integer set library for polyhedral compilation
+upstream:
+  url: https://github.com/inducer/isl.git
+  type: git
+  tag: isl-0.27
+  commit: 80035e4c3fcbebf13a70752111f03d48a5e46dda
+  submodules: false
+overlay:
+  target_version: "0.27"
+  target_commit: 80035e4c3fcbebf13a70752111f03d48a5e46dda
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./autogen.sh
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR"/usr/lib/*.la
