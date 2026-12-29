@@ -1,0 +1,25 @@
+name: gmp
+version: "6.3.0"
+release: "1"
+description: GNU multiple precision arithmetic library
+upstream:
+  url: https://github.com/gmp-mirror/gmp.git
+  type: git
+  commit: 4b3b66d3328e390af894b97e0438aed90c3305be
+  submodules: false
+overlay:
+  target_version: "6.3.0"
+  target_commit: 4b3b66d3328e390af894b97e0438aed90c3305be
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - sh .bootstrap
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
+    - rm -f "$DESTDIR"/usr/lib/*.la
