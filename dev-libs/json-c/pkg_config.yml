@@ -1,0 +1,23 @@
+name: json-c
+version: "0.19-20260627"
+release: "1"
+description: JSON implementation in C
+upstream:
+  url: https://github.com/json-c/json-c.git
+  type: git
+  tag: json-c-0.19-20260627
+  commit: aa716cd8d663c976b99b0f30f102ee1d8ef63146
+  submodules: false
+overlay:
+  target_version: "0.19-20260627"
+  target_commit: aa716cd8d663c976b99b0f30f102ee1d8ef63146
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib -Dbuild_apps=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
