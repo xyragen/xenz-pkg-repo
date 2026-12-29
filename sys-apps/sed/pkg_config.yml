@@ -1,0 +1,27 @@
+name: sed
+version: "4.10"
+release: "1"
+description: GNU stream editor
+upstream:
+  url: https://git.savannah.gnu.org/git/sed.git
+  type: git
+  tag: v4.10
+  commit: 89b7a2224d4faa9d8baf76094b1232ad1477ef3e
+  submodules: true
+overlay:
+  target_version: "4.10"
+  target_commit: 89b7a2224d4faa9d8baf76094b1232ad1477ef3e
+  patches: []
+  strip_paths: []
+build:
+  env:
+    AUTOPOINT: /usr/bin/autopoint
+    ACLOCAL_PATH: /usr/share/aclocal
+  workdir: .
+  steps:
+    - ./bootstrap --no-git --gnulib-srcdir=gnulib --skip-po
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls --disable-gcc-warnings
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
