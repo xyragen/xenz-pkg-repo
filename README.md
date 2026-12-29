@@ -155,6 +155,10 @@ bootstrap headers compile with current glibc C23 generic macros. The recipe
 fetches its tree-sitter helper sources, bootstraps from the local gnulib
 checkout, disables NLS, and installs under `/usr`.
 
+`sys-devel/cmake` pins 4.5.2 and builds with its bootstrap script against
+the seed compiler. Its overlay disables libidn2 in the bundled libcurl, and
+the recipe turns off tests, the curses dialog, and Git version detection.
+
 Dependency manifests also name base system packages such as
 `sys-libs/glibc`, `sys-devel/gcc`, `sys-devel/binutils`, and
 `sys-devel/autoconf` that live outside this repository. The indexer accepts
@@ -165,9 +169,9 @@ System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
 `diffutils`, `file`, `findutils`, `gawk`, `grep`, `gzip`, `kbd`, `kmod`, `less`,
 `openrc`, `procps`, `sed`, `tar`, `which`, `zstd`; `sys-devel/autoconf`,
-`automake`, `bison`, `flex`, `gettext`, `libtool`, `m4`, `make`, `meson`,
-`ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`, `dev-lang/python`;
-and the
+`automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `m4`, `make`,
+`meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
+`dev-lang/python`; and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
 `readline`, `sqlite`, `xz`, `zlib`, and `zstd`).
