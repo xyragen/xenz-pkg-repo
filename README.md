@@ -185,10 +185,13 @@ libraries, and installs `mke2fs`, `e2fsck`, `resize2fs`, `tune2fs`, `dumpe2fs`,
 and `debugfs`. `sys-apps/dosfstools` pins 4.2 and installs the FAT filesystem
 utilities `mkfs.fat` and `fsck.fat`.
 
+`sys-apps/iproute2` pins 7.4.0 and installs the `ip`, `tc`, `ss`, and related
+network configuration tools and iproute2 libraries under `/usr`.
+
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
 `diffutils`, `dosfstools`, `e2fsprogs`, `file`, `findutils`, `gawk`, `grep`,
-`gzip`, `kbd`, `kmod`, `less`, `openrc`, `procps`, `sed`, `tar`,
+`gzip`, `iproute2`, `kbd`, `kmod`, `less`, `openrc`, `procps`, `sed`, `tar`,
 `util-linux`, `which`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
