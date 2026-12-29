@@ -184,6 +184,9 @@ ISO9660, ext4, overlay, squashfs, FAT, USB storage, and virtio storage support
 enabled. It installs the kernel modules under `/usr/lib/modules/7.4.0` and
 places `vmlinuz` and `System.map` in the same module directory.
 
+`sys-kernel/linux-firmware` pins the 20261224 linux-firmware snapshot and
+installs the firmware files and symlinks under `/usr/lib/firmware`.
+
 `sys-apps/util-linux` pins 2.42.4 and builds with Meson against ncurses,
 readline, and zlib. It installs `mount`, `umount`, `blkid`, `lsblk`, `agetty`,
 `swapon`, `findmnt`, `hwclock`, and the supporting libraries. It leaves
@@ -233,7 +236,8 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `which`, `xenz`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
-`dev-lang/python`; `sys-kernel/linux`, `sys-kernel/linux-headers`; and the
+`dev-lang/python`; `sys-kernel/linux`, `sys-kernel/linux-firmware`,
+`sys-kernel/linux-headers`; and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
 `gmp`, `isl`, `mpc`, `mpfr`, `readline`, `sqlite`, `xz`, `zlib`, and `zstd`).
