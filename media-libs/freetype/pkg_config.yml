@@ -1,0 +1,23 @@
+name: freetype
+version: "2.15.0"
+release: "1"
+description: FreeType font rendering library
+upstream:
+  url: https://gitlab.freedesktop.org/freetype/freetype.git
+  type: git
+  tag: VER-2-15-0
+  commit: 37515cf56ba3349656049edbed89ffc6f6466f2d
+  submodules: false
+overlay:
+  target_version: "2.15.0"
+  target_commit: 37515cf56ba3349656049edbed89ffc6f6466f2d
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib -Dbrotli=disabled -Dbzip2=disabled -Dpng=disabled -Dharfbuzz=disabled -Dzlib=enabled -Dtests=disabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
