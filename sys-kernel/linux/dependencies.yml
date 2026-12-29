@@ -1,0 +1,9 @@
+build_dependencies:
+  - sys-apps/bash
+  - sys-devel/binutils
+  - sys-devel/bison
+  - sys-devel/flex
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-libs/glibc
+runtime_dependencies: []

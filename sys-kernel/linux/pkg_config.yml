@@ -1,0 +1,26 @@
+name: linux
+version: "7.4"
+release: "1"
+description: Linux kernel for x86-64
+upstream:
+  url: https://github.com/torvalds/linux.git
+  type: git
+  tag: v7.4
+  commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+  submodules: false
+overlay:
+  target_version: "7.4"
+  target_commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make defconfig
+    - scripts/config --enable BLK_DEV_INITRD --enable BLK_DEV_SR --enable DEVTMPFS --enable DEVTMPFS_MOUNT --enable EXT4_FS --enable ISO9660_FS --enable OVERLAY_FS --enable SQUASHFS --enable SQUASHFS_ZSTD --enable USB_STORAGE --enable VIRTIO_BLK --enable VIRTIO_PCI --enable FAT_FS --enable VFAT_FS --enable NLS_CODEPAGE_437 --enable NLS_ISO8859_1
+    - make olddefconfig
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make INSTALL_MOD_PATH="$DESTDIR/usr" modules_install
+    - release=$(make -s kernelrelease) && install -Dm644 arch/x86/boot/bzImage "$DESTDIR/usr/lib/modules/$release/vmlinuz" && install -Dm644 System.map "$DESTDIR/usr/lib/modules/$release/System.map" && rm -f "$DESTDIR/usr/lib/modules/$release/build" "$DESTDIR/usr/lib/modules/$release/source"
