@@ -1,0 +1,23 @@
+name: tllist
+version: "1.1.0"
+release: "1"
+description: Typed linked list header-only C library
+upstream:
+  url: https://codeberg.org/dnkl/tllist.git
+  type: git
+  tag: 1.1.0
+  commit: 8dcb0725c73eee9e350f41a921faf0bcd2ab9920
+  submodules: false
+overlay:
+  target_version: "1.1.0"
+  target_commit: 8dcb0725c73eee9e350f41a921faf0bcd2ab9920
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
