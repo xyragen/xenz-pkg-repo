@@ -1,0 +1,8 @@
+build_dependencies:
+  - sys-apps/bash
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-devel/patch
+  - sys-libs/glibc
+runtime_dependencies:
+  - sys-libs/glibc

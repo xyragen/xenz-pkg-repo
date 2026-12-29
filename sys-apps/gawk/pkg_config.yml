@@ -1,0 +1,25 @@
+build:
+  env: {}
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
+  steps:
+    - ./bootstrap.sh
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls
+    - make
+  workdir: .
+description: GNU awk pattern scanning language
+name: gawk
+overlay:
+  patches: []
+  strip_paths: []
+  target_commit: fbf218a5c15705b108d38a78804f2fe52175e6c7
+  target_version: 5.4.2
+release: "1"
+upstream:
+  commit: fbf218a5c15705b108d38a78804f2fe52175e6c7
+  submodules: false
+  tag: gawk-5.4.2
+  type: git
+  url: https://git.savannah.gnu.org/git/gawk.git
+version: 5.4.2
