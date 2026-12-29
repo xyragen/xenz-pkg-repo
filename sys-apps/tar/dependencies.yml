@@ -1,0 +1,18 @@
+build_dependencies:
+  - sys-devel/autoconf
+  - sys-devel/automake
+  - sys-devel/bison
+  - sys-devel/gcc
+  - sys-devel/gettext
+  - sys-devel/m4
+  - sys-devel/make
+  - sys-devel/patch
+  - sys-devel/pkgconf
+  - sys-devel/texinfo
+  - sys-libs/glibc
+runtime_dependencies:
+  - sys-apps/gzip
+  - sys-apps/zstd
+  - sys-libs/bzip2
+  - sys-libs/glibc
+  - sys-libs/xz

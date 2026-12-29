@@ -1,0 +1,26 @@
+name: tar
+version: "1.35"
+release: "1"
+description: GNU archiving utility
+upstream:
+  url: https://git.savannah.gnu.org/git/tar.git
+  type: git
+  tag: v1.35
+  commit: e545d446dfe6564265cdf4186641ee76f4acc7fa
+  submodules: true
+overlay:
+  target_version: "1.35"
+  target_commit: e545d446dfe6564265cdf4186641ee76f4acc7fa
+  patches: []
+  strip_paths: []
+build:
+  env:
+    AUTOPOINT: /usr/bin/autopoint
+  workdir: .
+  steps:
+    - ./bootstrap --no-git --gnulib-srcdir=gnulib --skip-po
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls --disable-gcc-warnings --without-posix-acls
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
