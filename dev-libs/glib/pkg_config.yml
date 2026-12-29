@@ -1,0 +1,23 @@
+name: glib
+version: "2.90.3"
+release: "1"
+description: GLib core application support library
+upstream:
+  url: https://gitlab.gnome.org/GNOME/glib.git
+  type: git
+  tag: 2.90.3
+  commit: a8df3fa38e3ab2518424c703063ba16947b3fe98
+  submodules: false
+overlay:
+  target_version: "2.90.3"
+  target_commit: a8df3fa38e3ab2518424c703063ba16947b3fe98
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dtests=false -Dinstalled_tests=false -Dintrospection=disabled -Ddocumentation=false -Dgtk_doc=false -Dman=false -Dman-pages=disabled -Dnls=disabled -Dselinux=disabled -Dxattr=false -Dlibmount=enabled -Dlibelf=disabled -Dsysprof=disabled -Ddtrace=disabled -Dsystemtap=disabled -Doss_fuzz=disabled -Dglib_debug=disabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
