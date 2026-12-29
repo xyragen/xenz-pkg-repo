@@ -1,0 +1,23 @@
+name: libpciaccess
+version: "0.19.1"
+release: "1"
+description: Generic PCI access library
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/lib/libpciaccess.git
+  type: git
+  tag: libpciaccess-0.19.1
+  commit: 242f9f1c03d41e6537478c47b106c751bb0a2077
+  submodules: false
+overlay:
+  target_version: "0.19.1"
+  target_commit: 242f9f1c03d41e6537478c47b106c751bb0a2077
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib -Dzlib=enabled -Dinstall-scanpci=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
