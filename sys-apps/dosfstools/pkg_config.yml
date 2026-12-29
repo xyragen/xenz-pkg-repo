@@ -1,0 +1,24 @@
+name: dosfstools
+version: "4.2"
+release: "1"
+description: MS-DOS FAT filesystem utilities
+upstream:
+  url: https://github.com/dosfstools/dosfstools.git
+  type: git
+  tag: v4.2
+  commit: 697f7692c951173c1b732901e13f72bd3182d575
+  submodules: false
+overlay:
+  target_version: "4.2"
+  target_commit: 697f7692c951173c1b732901e13f72bd3182d575
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./autogen.sh
+    - ./configure --prefix=/usr --sbindir=/usr/sbin
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
