@@ -50,7 +50,7 @@ manual pages under `share/man`, and creates relative helper symlinks; its
 recipe also installs the shared library and soname links from
 `Makefile-libbz2_so`.
 
-`sys-libs/expat` pins 2.8.0 and builds from the `expat` subdirectory after
+`sys-libs/expat` pins 2.11.0 and builds from the `expat` subdirectory after
 `buildconf.sh`. `sys-libs/libffi` pins 3.8.3. `sys-libs/libuuid` pins
 util-linux 2.42.4 and enables only the Meson `libuuid` target. `sys-libs/libcap`
 pins 2.78 from the upstream `v1.2.78` tag and builds the shared capability
