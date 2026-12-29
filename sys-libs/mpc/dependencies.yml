@@ -1,0 +1,15 @@
+build_dependencies:
+  - sys-devel/autoconf
+  - sys-devel/automake
+  - sys-devel/binutils
+  - sys-devel/gcc
+  - sys-devel/libtool
+  - sys-devel/m4
+  - sys-devel/make
+  - sys-libs/glibc
+  - sys-libs/gmp
+  - sys-libs/mpfr
+runtime_dependencies:
+  - sys-libs/glibc
+  - sys-libs/gmp
+  - sys-libs/mpfr

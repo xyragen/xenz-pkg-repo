@@ -1,0 +1,25 @@
+name: mpc
+version: "1.4.1"
+release: "1"
+description: Multiple precision complex arithmetic library
+upstream:
+  url: https://gitlab.inria.fr/mpc/mpc.git
+  type: git
+  tag: "1.4.1"
+  commit: 532a18ae8222f928c58f7ffd1b4f0122062172bd
+  submodules: false
+overlay:
+  target_version: "1.4.1"
+  target_commit: 532a18ae8222f928c58f7ffd1b4f0122062172bd
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -i
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR"/usr/lib/*.la
