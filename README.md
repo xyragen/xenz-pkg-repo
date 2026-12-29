@@ -310,6 +310,16 @@ bootstrap with `autogen.sh` and remove libtool archive files on install.
 from its Meson build without translations, and `x11-apps/xkbcomp` 1.5.0
 builds the keymap compiler against libX11 and libxkbfile.
 
+The font stack adds `media-libs/freetype` 2.15.0 with the system zlib and
+brotli, bzip2, PNG, and HarfBuzz support disabled, and `media-libs/fontconfig`
+2.19.0 built with the expat XML backend, no NLS, documentation, tests, or
+install-time cache generation. `x11-libs/libXfont2` 2.0.10 builds the legacy
+X font library against FreeType, libfontenc, zlib, and xtrans.
+`x11-base/xorg-server` 26.1.0 builds the Xorg and Xvfb servers from its Meson
+build with DRI, GLX, glamor, docs, and systemd integration disabled, and with
+libcrypto for SHA1 support, against pixman, libXfont2, libxkbfile, libxcvt,
+libpciaccess, libdrm, libudev, libxshmfence, and the X11 libraries.
+
 `dev-libs/libdisplay-info` builds libdisplay-info 0.4.0 against hwdata.
 `sys-apps/hwdata` installs hwdata 0.414 ID files and pkg-config metadata with
 the modprobe blacklist disabled. `sys-apps/seatd` builds seatd 0.9.3 with the
@@ -333,11 +343,11 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `media-sound/alsa-lib`, `pipewire`, `wireplumber`; `sys-kernel/linux`,
 `sys-kernel/linux-firmware`,
 `sys-kernel/linux-headers`; the `net-misc` package (`curl`); the `sys-boot`
-package (`grub`); `x11-misc/util-macros`, `xkeyboard-config`; `x11-proto/xcb-proto`, `xorgproto`;
+package (`grub`); `x11-misc/util-macros`, `xkeyboard-config`; `x11-base/xorg-server`; `media-libs/fontconfig`, `freetype`; `x11-proto/xcb-proto`, `xorgproto`;
 `x11-libs/libXau`, `libXcursor`, `libXext`, `libXfixes`, `libX11`,
 `libXinerama`, `libXi`, `libxcb`, `libXdmcp`, `libXrandr`, `libXrender`,
 `libXtst`, `libxkbcommon`, `pixman`, `xtrans`, `libfontenc`, `libpciaccess`,
-`libxkbfile`, `libxcvt`, `libxshmfence`; `x11-apps/xkbcomp`; and the
+`libxkbfile`, `libxcvt`, `libxshmfence`, `libXfont2`; `x11-apps/xkbcomp`; and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libdrm`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
