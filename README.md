@@ -262,6 +262,11 @@ documentation disabled.
 `dev-libs/libinput` builds libinput 1.33.1 against libevdev and libudev with
 libwacom, mtdev, debug GUI, tests, documentation, and Lua plugins disabled.
 
+`media-libs/mesa` builds Mesa 26.3.3 with the Wayland platform, llvmpipe
+software rendering, EGL, GLES, and GBM, and with X11/GLX, Vulkan, VA-API,
+Rusticl, documentation, and tests disabled. It links the live root LLVM
+libraries statically.
+
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `dash`, `diffutils`, `dosfstools`, `dracut`, `e2fsprogs`, `elogind`, `file`,
@@ -273,7 +278,8 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
 `dev-lang/python`; `dev-libs/libevdev`, `libinput`, `libnl`; `dev-vcs/git`;
-`gui-libs/wayland`, `wayland-protocols`; `media-sound/alsa-lib`; `sys-kernel/linux`,
+`gui-libs/wayland`, `wayland-protocols`; `media-libs/mesa`;
+`media-sound/alsa-lib`; `sys-kernel/linux`,
 `sys-kernel/linux-firmware`,
 `sys-kernel/linux-headers`; the `net-misc` package (`curl`); the `sys-boot`
 package (`grub`); `x11-libs/libxkbcommon`, `pixman`; and the
