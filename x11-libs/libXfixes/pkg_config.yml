@@ -1,0 +1,23 @@
+name: libXfixes
+version: "6.0.2"
+release: "1"
+description: X11 miscellaneous fixes extension library
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/lib/libxfixes.git
+  type: git
+  tag: libXfixes-6.0.2
+  commit: 70d5b0e37f8a759f3dbc218f22954347ceed094a
+  submodules: false
+overlay:
+  target_version: "6.0.2"
+  target_commit: 70d5b0e37f8a759f3dbc218f22954347ceed094a
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
