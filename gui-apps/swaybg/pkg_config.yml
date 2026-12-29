@@ -1,0 +1,23 @@
+name: swaybg
+version: "1.2.2"
+release: "1"
+description: Wallpaper utility for Wayland compositors
+upstream:
+  url: https://github.com/swaywm/swaybg.git
+  type: git
+  tag: v1.2.2
+  commit: a59ea3dbe543b44177ad1b5bdb4afa1c5be9b9d2
+  submodules: false
+overlay:
+  target_version: "1.2.2"
+  target_commit: a59ea3dbe543b44177ad1b5bdb4afa1c5be9b9d2
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib -Dman-pages=disabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
