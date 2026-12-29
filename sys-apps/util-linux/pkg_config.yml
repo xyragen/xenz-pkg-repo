@@ -17,7 +17,7 @@ build:
   env: {}
   workdir: .
   steps:
-    - meson setup build --prefix=/usr --libdir=lib --buildtype=release --auto-features=auto -Dnls=disabled -Dsystemd=disabled -Dbuild-python=disabled -Dbuild-pylibmount=disabled -Dbuild-libuuid=disabled -Dbuild-liblastlog2=disabled -Dbuild-pam-lastlog2=disabled -Dbuild-bash-completion=disabled -Dprogram-tests=false
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release --auto-features=auto -Dnls=disabled -Dsystemd=disabled -Dbuild-python=disabled -Dbuild-pylibmount=disabled -Dbuild-libuuid=disabled -Dbuild-liblastlog2=disabled -Dbuild-pam-lastlog2=disabled -Dbuild-bash-completion=disabled -Dprogram-tests=false -Dbuild-vipw=disabled -Dbuild-newgrp=disabled -Dbuild-chfn-chsh=disabled -Dbuild-login=disabled -Dbuild-su=disabled -Dbuild-nologin=disabled
     - meson compile -C build
   install_steps:
     - meson install -C build
