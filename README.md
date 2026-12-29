@@ -208,11 +208,11 @@ and installs the D-Bus daemon, tools, library, and session/system
 configuration while disabling systemd, SELinux, AppArmor, and documentation.
 
 System recipes are being added before desktop and application packages. The
-repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
-`diffutils`, `dosfstools`, `e2fsprogs`, `file`, `findutils`, `gawk`, `grep`,
-`gzip`, `dbus`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`, `kmod`,
-`less`, `openrc`, `procps`, `sed`, `shadow`, `tar`, `util-linux`, `which`,
-`zstd`; `sys-devel/autoconf`,
+repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
+`dash`, `diffutils`, `dosfstools`, `e2fsprogs`, `file`, `findutils`, `gawk`,
+`grep`, `gzip`, `dbus`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`,
+`kmod`, `less`, `openrc`, `procps`, `sed`, `shadow`, `tar`, `util-linux`,
+`which`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
 `dev-lang/python`; `sys-kernel/linux-headers`; and the
