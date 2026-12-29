@@ -1,0 +1,23 @@
+name: fribidi
+version: "1.0.18"
+release: "1"
+description: Free Implementation of the Unicode Bidirectional Algorithm
+upstream:
+  url: https://github.com/fribidi/fribidi.git
+  type: git
+  tag: v1.0.18
+  commit: 15393e4937aa95bcf865d92143735746aeb654fa
+  submodules: false
+overlay:
+  target_version: "1.0.18"
+  target_commit: 15393e4937aa95bcf865d92143735746aeb654fa
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib -Ddocs=false -Dtests=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
