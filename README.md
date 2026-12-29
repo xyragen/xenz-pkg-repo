@@ -172,13 +172,16 @@ Dependency manifests also name base system packages such as
 these external identifiers. `packagepatch build --repo <repo>` builds the
 dependencies present in this repository first and skips the external ones.
 
+`sys-kernel/linux-headers` pins Linux 7.4 and installs the x86 userspace API
+headers with `make headers_install`.
+
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
 `diffutils`, `file`, `findutils`, `gawk`, `grep`, `gzip`, `kbd`, `kmod`, `less`,
 `openrc`, `procps`, `sed`, `tar`, `which`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
-`dev-lang/python`; and the
+`dev-lang/python`; `sys-kernel/linux-headers`; and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
 `gmp`, `isl`, `mpc`, `mpfr`, `readline`, `sqlite`, `xz`, `zlib`, and `zstd`).
