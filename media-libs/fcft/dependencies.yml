@@ -1,0 +1,17 @@
+build_dependencies:
+  - dev-libs/tllist
+  - dev-libs/utf8proc
+  - media-libs/fontconfig
+  - media-libs/freetype
+  - media-libs/harfbuzz
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - x11-libs/pixman
+runtime_dependencies:
+  - dev-libs/utf8proc
+  - media-libs/fontconfig
+  - media-libs/freetype
+  - media-libs/harfbuzz
+  - x11-libs/pixman

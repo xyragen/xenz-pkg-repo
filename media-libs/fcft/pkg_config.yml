@@ -1,0 +1,23 @@
+name: fcft
+version: "3.4.1"
+release: "1"
+description: Font loading and text shaping library
+upstream:
+  url: https://codeberg.org/dnkl/fcft.git
+  type: git
+  tag: 3.4.1
+  commit: 11f3e6dfd9937f3651f0b84c06e9b0b8b26fc89f
+  submodules: false
+overlay:
+  target_version: "3.4.1"
+  target_commit: 11f3e6dfd9937f3651f0b84c06e9b0b8b26fc89f
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib -Dsvg-backend=none -Ddocs=disabled -Dgrapheme-shaping=enabled -Drun-shaping=enabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
