@@ -187,6 +187,10 @@ places `vmlinuz` and `System.map` in the same module directory.
 `sys-kernel/linux-firmware` pins the 20261224 linux-firmware snapshot and
 installs the firmware files and symlinks under `/usr/lib/firmware`.
 
+`sys-kernel/wireless-regdb` pins the 2026-09-03 wireless-regdb release and
+installs the signed `regulatory.db` and `regulatory.db.p7s` files under
+`/usr/lib/firmware` together with the CRDA database and manual pages.
+
 `sys-apps/util-linux` pins 2.42.4 and builds with Meson against ncurses,
 readline, and zlib. It installs `mount`, `umount`, `blkid`, `lsblk`, `agetty`,
 `swapon`, `findmnt`, `hwclock`, and the supporting libraries. It leaves
@@ -362,7 +366,7 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `gui-libs/wayland`, `wayland-protocols`, `wlroots`; `media-libs/mesa`;
 `media-sound/alsa-lib`, `pipewire`, `wireplumber`; `sys-kernel/linux`,
 `sys-kernel/linux-firmware`,
-`sys-kernel/linux-headers`; the `net-misc` package (`curl`); the `sys-boot`
+`sys-kernel/linux-headers`, `sys-kernel/wireless-regdb`; the `net-misc` package (`curl`); the `sys-boot`
 package (`grub`); `x11-misc/util-macros`, `xkeyboard-config`; `x11-base/xorg-server`; `media-fonts/jetbrains-mono`; `media-libs/cairo`, `fcft`, `fontconfig`, `freetype`, `fribidi`, `gdk-pixbuf`, `harfbuzz`, `libpng`, `pango`; `x11-proto/xcb-proto`, `xorgproto`;
 `x11-libs/libXau`, `libXcursor`, `libXext`, `libXfixes`, `libX11`,
 `libXinerama`, `libXi`, `libxcb`, `libXdmcp`, `libXrandr`, `libXrender`,
