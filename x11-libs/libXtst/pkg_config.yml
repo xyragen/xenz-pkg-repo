@@ -1,0 +1,24 @@
+name: libXtst
+version: "1.2.6"
+release: "1"
+description: X11 Testing extension client library
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/lib/libxtst.git
+  type: git
+  tag: libXtst-1.2.6
+  commit: b95aac652cd77f66c4b472aa840b30c337b77715
+  submodules: false
+overlay:
+  target_version: "1.2.6"
+  target_commit: b95aac652cd77f66c4b472aa840b30c337b77715
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ACLOCAL_PATH="$PKG_CONFIG_SYSROOT_DIR/usr/share/aclocal" ./autogen.sh --prefix=/usr --libdir=/usr/lib --disable-static --disable-specs --disable-docs --disable-devel-docs --disable-lint
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR"/usr/lib/*.la
