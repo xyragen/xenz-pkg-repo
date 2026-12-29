@@ -1,0 +1,17 @@
+build_dependencies:
+  - media-libs/freetype
+  - sys-devel/autoconf
+  - sys-devel/automake
+  - sys-devel/gcc
+  - sys-devel/libtool
+  - sys-devel/make
+  - sys-devel/pkgconf
+  - sys-libs/zlib
+  - x11-libs/libfontenc
+  - x11-libs/xtrans
+  - x11-misc/util-macros
+  - x11-proto/xorgproto
+runtime_dependencies:
+  - media-libs/freetype
+  - sys-libs/zlib
+  - x11-libs/libfontenc

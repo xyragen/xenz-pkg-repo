@@ -1,0 +1,24 @@
+name: libXfont2
+version: "2.0.10"
+release: "1"
+description: X11 font rasterisation library
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/lib/libxfont.git
+  type: git
+  tag: libXfont2-2.0.10
+  commit: 112d4254f13f2372bdfd1da9ad1eff950cef22b9
+  submodules: false
+overlay:
+  target_version: "2.0.10"
+  target_commit: 112d4254f13f2372bdfd1da9ad1eff950cef22b9
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ACLOCAL_PATH="$PKG_CONFIG_SYSROOT_DIR/usr/share/aclocal" ./autogen.sh --prefix=/usr --libdir=/usr/lib --disable-static --disable-devel-docs
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR"/usr/lib/*.la
