@@ -244,6 +244,15 @@ recipe fetches the pinned gnulib commit before bootstrap, disables efiemu,
 font generation, emu targets, device-mapper, liblzma, and libzfs support, and
 installs the loaders, modules, and utilities under `/usr`.
 
+`gui-libs/wayland-protocols` installs the Wayland 1.50 protocol XML files.
+`gui-libs/wayland` builds Wayland 1.26.0 libraries and `wayland-scanner` with
+tests and documentation disabled. `x11-libs/pixman` builds pixman 0.46.4 with
+tests, demos, GTK, and OpenMP disabled. `dev-libs/libevdev` builds libevdev
+1.14.0 with tests and documentation disabled. `sys-libs/libdrm` builds libdrm
+2.4.134 with tests, manual pages, and valgrind disabled. `media-sound/alsa-lib`
+builds ALSA library 1.2.16.1 with static libraries, Python bindings, and
+documentation disabled.
+
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `dash`, `diffutils`, `dosfstools`, `dracut`, `e2fsprogs`, `file`, `findutils`,
@@ -253,10 +262,12 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `which`, `wpa_supplicant`, `xenz`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
-`dev-lang/python`; `dev-libs/libnl`; `dev-vcs/git`; `sys-kernel/linux`,
+`dev-lang/python`; `dev-libs/libevdev`, `libnl`; `dev-vcs/git`;
+`gui-libs/wayland`, `wayland-protocols`; `media-sound/alsa-lib`; `sys-kernel/linux`,
 `sys-kernel/linux-firmware`,
 `sys-kernel/linux-headers`; the `net-misc` package (`curl`); the `sys-boot`
-package (`grub`); and the
+package (`grub`); `x11-libs/pixman`; and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
+`libdrm`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
 `gmp`, `isl`, `mpc`, `mpfr`, `readline`, `sqlite`, `xz`, `zlib`, and `zstd`).
