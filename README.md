@@ -300,6 +300,16 @@ and Python code generator. `x11-libs/libXau` 1.0.12 and `x11-libs/libXdmcp`
 The libxcb recipe removes libtool archive files and disables static
 libraries, devel documentation, and Doxygen.
 
+The X11 client library set adds `x11-libs/libX11` 1.8.14, `libXext` 1.3.7,
+`libXrender` 0.9.13, `libXfixes` 6.0.2, `libXi` 1.8.4, `libXtst` 1.2.6,
+`libXrandr` 1.5.5, `libXcursor` 1.2.3, `libXinerama` 1.1.6, `libfontenc`
+1.1.9, `libpciaccess` 0.19.1, `libxkbfile` 1.2.0, `libxcvt` 0.1.3, and
+`libxshmfence` 1.3.3. Libraries with Meson builds use it; the remaining ones
+bootstrap with `autogen.sh` and remove libtool archive files on install.
+`x11-misc/xkeyboard-config` 2.49 installs the XKB rules and symbols database
+from its Meson build without translations, and `x11-apps/xkbcomp` 1.5.0
+builds the keymap compiler against libX11 and libxkbfile.
+
 `dev-libs/libdisplay-info` builds libdisplay-info 0.4.0 against hwdata.
 `sys-apps/hwdata` installs hwdata 0.414 ID files and pkg-config metadata with
 the modprobe blacklist disabled. `sys-apps/seatd` builds seatd 0.9.3 with the
@@ -323,9 +333,11 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `media-sound/alsa-lib`, `pipewire`, `wireplumber`; `sys-kernel/linux`,
 `sys-kernel/linux-firmware`,
 `sys-kernel/linux-headers`; the `net-misc` package (`curl`); the `sys-boot`
-package (`grub`); `x11-misc/util-macros`; `x11-proto/xcb-proto`, `xorgproto`;
-`x11-libs/libXau`, `libxcb`, `libXdmcp`, `libxkbcommon`, `pixman`, `xtrans`;
-and the
+package (`grub`); `x11-misc/util-macros`, `xkeyboard-config`; `x11-proto/xcb-proto`, `xorgproto`;
+`x11-libs/libXau`, `libXcursor`, `libXext`, `libXfixes`, `libX11`,
+`libXinerama`, `libXi`, `libxcb`, `libXdmcp`, `libXrandr`, `libXrender`,
+`libXtst`, `libxkbcommon`, `pixman`, `xtrans`, `libfontenc`, `libpciaccess`,
+`libxkbfile`, `libxcvt`, `libxshmfence`; `x11-apps/xkbcomp`; and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libdrm`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
