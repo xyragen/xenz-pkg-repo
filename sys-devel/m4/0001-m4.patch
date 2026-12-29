@@ -1,0 +1,39 @@
+diff --git a/gnulib/lib/stdlib.in.h b/gnulib/lib/stdlib.in.h
+index 1342db4877245934ec5276317382e91fc0ce8c14..95378503bec310b42d416793d870e72f5de78ccc 100644
+--- a/gnulib/lib/stdlib.in.h
++++ b/gnulib/lib/stdlib.in.h
+@@ -237,7 +237,7 @@ _GL_INLINE_HEADER_BEGIN
+ 
+ /* Declarations for ISO C N3322.  */
+ #if defined __GNUC__ && __GNUC__ >= 15 && !defined __clang__
+-_GL_EXTERN_C void *bsearch (const void *__key,
++_GL_EXTERN_C void *(bsearch) (const void *__key,
+                             const void *__base, size_t __nmemb, size_t __size,
+                             int (*__compare) (const void *, const void *))
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (2, 3) _GL_ARG_NONNULL ((5));
+diff --git a/gnulib/lib/string.in.h b/gnulib/lib/string.in.h
+index e7642211685c537d0750a6b1c2dd5cdb023279f1..ddef87770a71b3bf38e87dff341f6bc47f2bfba3 100644
+--- a/gnulib/lib/string.in.h
++++ b/gnulib/lib/string.in.h
+@@ -236,7 +236,7 @@ _GL_EXTERN_C int memcmp (const void *__s1, const void *__s2, size_t __n)
+ _GL_EXTERN_C int strncmp (const char *__s1, const char *__s2, size_t __n)
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (1, 3)
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (2, 3);
+-# ifndef __cplusplus
++# if !defined memchr && !defined __cplusplus
+ _GL_EXTERN_C void *memchr (const void *__s, int __c, size_t __n)
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (1, 3);
+ _GL_EXTERN_C void *memrchr (const void *__s, int __c, size_t __n)
+diff --git a/gnulib/lib/wchar.in.h b/gnulib/lib/wchar.in.h
+index 8836ed10e66c6024d375a74750b2951ce5d79b28..54c6bb5732dea8df062884e9d16c5ef30187600f 100644
+--- a/gnulib/lib/wchar.in.h
++++ b/gnulib/lib/wchar.in.h
+@@ -298,7 +298,7 @@ _GL_EXTERN_C int wcsncmp (const wchar_t *__s1, const wchar_t *__s2, size_t __n)
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (1, 3)
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (2, 3);
+ # ifndef __cplusplus
+-_GL_EXTERN_C wchar_t *wmemchr (const wchar_t *__s, wchar_t __wc, size_t __n)
++_GL_EXTERN_C wchar_t *(wmemchr) (const wchar_t *__s, wchar_t __wc, size_t __n)
+   _GL_ATTRIBUTE_NONNULL_IF_NONZERO (1, 3);
+ # endif
+ _GL_EXTERN_C wchar_t *wmemset (wchar_t *__s, wchar_t __wc, size_t __n)
