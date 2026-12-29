@@ -1,0 +1,23 @@
+name: pixman
+version: "0.46.4"
+release: "1"
+description: Low-level pixel manipulation library
+upstream:
+  url: https://gitlab.freedesktop.org/pixman/pixman.git
+  type: git
+  tag: pixman-0.46.4
+  commit: 9cc163c9da0fb4da430641715313d95a6ec466d9
+  submodules: false
+overlay:
+  target_version: "0.46.4"
+  target_commit: 9cc163c9da0fb4da430641715313d95a6ec466d9
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dtests=disabled -Ddemos=disabled -Dgtk=disabled -Dopenmp=disabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
