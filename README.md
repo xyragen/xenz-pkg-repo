@@ -134,6 +134,10 @@ its shared extension libraries under `/usr`.
 `sys-devel/flex` pins 2.7.9, regenerates its build system with
 `autogen.sh`, disables NLS, and installs the lexer generator under `/usr`.
 
+`sys-devel/bison` pins 3.8.2 and bootstraps its Git checkout with the
+bundled gnulib submodule before disabling NLS and installing the parser
+generator under `/usr`.
+
 Dependency manifests also name base system packages such as
 `sys-libs/glibc`, `sys-devel/gcc`, `sys-devel/binutils`, and
 `sys-devel/autoconf` that live outside this repository. The indexer accepts
@@ -144,7 +148,7 @@ System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
 `diffutils`, `file`, `findutils`, `gawk`, `grep`, `gzip`, `kbd`, `kmod`, `less`,
 `openrc`, `procps`, `sed`, `tar`, `which`, `zstd`; `sys-devel/autoconf`,
-`automake`, `flex`, `m4`, `make`, `meson`, `ninja`, `pkgconf`;
+`automake`, `bison`, `flex`, `m4`, `make`, `meson`, `ninja`, `pkgconf`;
 `dev-lang/perl`, `dev-lang/python`; and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
