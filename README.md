@@ -128,6 +128,9 @@ in-tree build system before installing the generator scripts and shared
 `/usr/share/automake-1.20` support files. Perl and Autoconf are its runtime
 dependencies.
 
+`sys-apps/gawk` pins 5.4.2, disables NLS, and installs the `gawk` command and
+its shared extension libraries under `/usr`.
+
 Dependency manifests also name base system packages such as
 `sys-libs/glibc`, `sys-devel/gcc`, `sys-devel/binutils`, and
 `sys-devel/autoconf` that live outside this repository. The indexer accepts
@@ -136,7 +139,7 @@ dependencies present in this repository first and skips the external ones.
 
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
-`diffutils`, `file`, `findutils`, `grep`, `gzip`, `kbd`, `kmod`, `less`,
+`diffutils`, `file`, `findutils`, `gawk`, `grep`, `gzip`, `kbd`, `kmod`, `less`,
 `openrc`, `procps`, `sed`, `tar`, `which`, `zstd`; `sys-devel/autoconf`,
 `automake`, `m4`, `make`, `meson`, `ninja`, `pkgconf`; `dev-lang/perl`,
 `dev-lang/python`; and the
