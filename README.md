@@ -277,6 +277,19 @@ readline support, and with session managers, JACK, PulseAudio, PipeWire-ALSA,
 PipeWire-JACK, PipeWire-V4L2, Bluetooth, GStreamer, FFmpeg, X11, Vulkan,
 documentation, examples, and tests disabled.
 
+`dev-libs/pcre2` builds PCRE2 10.50 with the 8-bit, 16-bit, and 32-bit
+libraries, JIT compilation, and Unicode support, and with static libraries
+disabled. `dev-lang/lua` builds Lua 5.4.9 with the interpreter, shared
+`liblua5.4.so.0` library, headers, and pkg-config files.
+
+`dev-libs/glib` builds GLib 2.90.3 with libmount support and without
+introspection, documentation, man pages, NLS, SELinux, xattr, libelf, sysprof,
+dtrace, systemtap, or GLib debugging support.
+
+`media-sound/wireplumber` builds WirePlumber 0.5.21 against the system
+PipeWire, GLib, Lua 5.4, and elogind, and without tests, introspection,
+documentation, D-Bus tests, or systemd support.
+
 `dev-libs/libdisplay-info` builds libdisplay-info 0.4.0 against hwdata.
 `sys-apps/hwdata` installs hwdata 0.414 ID files and pkg-config metadata with
 the modprobe blacklist disabled. `sys-apps/seatd` builds seatd 0.9.3 with the
@@ -292,11 +305,12 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `kmod`, `less`, `openrc`, `procps`, `seatd`, `sed`, `shadow`, `tar`, `util-linux`,
 `which`, `wpa_supplicant`, `xenz`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
-`meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
-`dev-lang/python`; `dev-libs/libdisplay-info`, `libevdev`, `libinput`, `libnl`;
+`meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/lua`, `dev-lang/perl`,
+`dev-lang/python`; `dev-libs/glib`, `libdisplay-info`, `libevdev`, `libinput`,
+`libnl`, `pcre2`;
 `dev-vcs/git`;
 `gui-libs/wayland`, `wayland-protocols`, `wlroots`; `media-libs/mesa`;
-`media-sound/alsa-lib`, `pipewire`; `sys-kernel/linux`,
+`media-sound/alsa-lib`, `pipewire`, `wireplumber`; `sys-kernel/linux`,
 `sys-kernel/linux-firmware`,
 `sys-kernel/linux-headers`; the `net-misc` package (`curl`); the `sys-boot`
 package (`grub`); `x11-libs/libxkbcommon`, `pixman`; and the
