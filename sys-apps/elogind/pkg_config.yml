@@ -1,0 +1,23 @@
+name: elogind
+version: "257.16"
+release: "1"
+description: Standalone logind and session manager for non-systemd systems
+upstream:
+  url: https://github.com/elogind/elogind.git
+  type: git
+  tag: v257.16
+  commit: 1b62c6de143abafee70ab66b0470b4b6cbe3f798
+  submodules: false
+overlay:
+  target_version: "257.16"
+  target_commit: 1b62c6de143abafee70ab66b0470b4b6cbe3f798
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dmode=release -Dvcs-tag=false -Dtests=false -Dman=disabled -Dhtml=disabled -Dtranslations=false -Dselinux=disabled -Dsmack=false -Dpolkit=disabled -Dacl=enabled -Daudit=disabled -Dxenctrl=disabled -Dpam=enabled -Ddbus=disabled -Defi=false -Dnss-elogind=true -Duserdb=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

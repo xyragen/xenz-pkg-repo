@@ -1,0 +1,14 @@
+build_dependencies:
+  - sys-apps/util-linux
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - sys-libs/acl
+  - sys-libs/libcap
+  - sys-libs/pam
+runtime_dependencies:
+  - sys-apps/util-linux
+  - sys-libs/acl
+  - sys-libs/libcap
+  - sys-libs/pam
