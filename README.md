@@ -290,6 +290,16 @@ dtrace, systemtap, or GLib debugging support.
 PipeWire, GLib, Lua 5.4, and elogind, and without tests, introspection,
 documentation, D-Bus tests, or systemd support.
 
+The X11 foundation starts with `x11-misc/util-macros` 1.20.2 and
+`x11-proto/xorgproto` 2026.1, which install the shared Autoconf macros and
+protocol headers. `x11-libs/xtrans` 1.6.0 provides the transport headers and
+macros, and `x11-proto/xcb-proto` 1.17.0 installs the XCB protocol XML data
+and Python code generator. `x11-libs/libXau` 1.0.12 and `x11-libs/libXdmcp`
+1.1.5 build the authorization and display-manager protocol libraries, and
+`x11-libs/libxcb` 1.17.0 builds the core X protocol C binding against them.
+The libxcb recipe removes libtool archive files and disables static
+libraries, devel documentation, and Doxygen.
+
 `dev-libs/libdisplay-info` builds libdisplay-info 0.4.0 against hwdata.
 `sys-apps/hwdata` installs hwdata 0.414 ID files and pkg-config metadata with
 the modprobe blacklist disabled. `sys-apps/seatd` builds seatd 0.9.3 with the
@@ -313,7 +323,9 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `media-sound/alsa-lib`, `pipewire`, `wireplumber`; `sys-kernel/linux`,
 `sys-kernel/linux-firmware`,
 `sys-kernel/linux-headers`; the `net-misc` package (`curl`); the `sys-boot`
-package (`grub`); `x11-libs/libxkbcommon`, `pixman`; and the
+package (`grub`); `x11-misc/util-macros`; `x11-proto/xcb-proto`, `xorgproto`;
+`x11-libs/libXau`, `libxcb`, `libXdmcp`, `libxkbcommon`, `pixman`, `xtrans`;
+and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libdrm`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
