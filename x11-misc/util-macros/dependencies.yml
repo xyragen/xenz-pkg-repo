@@ -1,0 +1,7 @@
+build_dependencies:
+  - sys-devel/autoconf
+  - sys-devel/automake
+  - sys-devel/gcc
+  - sys-devel/libtool
+  - sys-devel/make
+runtime_dependencies: []

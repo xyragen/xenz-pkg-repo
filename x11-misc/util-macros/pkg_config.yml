@@ -1,0 +1,23 @@
+name: util-macros
+version: "1.20.2"
+release: "1"
+description: X.Org autoconf macros
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/util/macros.git
+  type: git
+  tag: util-macros-1.20.2
+  commit: a9d71e3fd8e6758b70be31c586921bbbcd2a8449
+  submodules: false
+overlay:
+  target_version: "1.20.2"
+  target_commit: a9d71e3fd8e6758b70be31c586921bbbcd2a8449
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./autogen.sh --prefix=/usr --libdir=/usr/lib
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
