@@ -1,0 +1,23 @@
+name: xf86-input-libinput
+version: "1.5.0"
+release: "1"
+description: X.Org libinput input driver
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/driver/xf86-input-libinput.git
+  type: git
+  tag: xf86-input-libinput-1.5.0
+  commit: c712930ef4b544a5036fe2f55fd2ade9efb8ea78
+  submodules: false
+overlay:
+  target_version: "1.5.0"
+  target_commit: c712930ef4b544a5036fe2f55fd2ade9efb8ea78
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib -Dsdkdir=/usr/include/xorg -Dxorg-module-dir=/usr/lib/xorg/modules/input -Dxorg-conf-dir=/usr/share/X11/xorg.conf.d
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

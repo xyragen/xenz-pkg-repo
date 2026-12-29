@@ -1,0 +1,11 @@
+build_dependencies:
+  - dev-libs/libinput
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - x11-base/xorg-server
+  - x11-proto/xorgproto
+runtime_dependencies:
+  - dev-libs/libinput
+  - x11-base/xorg-server
