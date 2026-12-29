@@ -119,6 +119,10 @@ bundled gnulib submodule. Its overlay updates three gnulib header templates so
 the generated declarations do not collide with the C23 generic macros in
 current glibc headers.
 
+`sys-devel/autoconf` pins 2.73 and bootstraps its own checkout with the
+in-tree Autoconf before installing the generator scripts and macro files under
+`/usr/share/autoconf`. Perl and GNU m4 are its runtime dependencies.
+
 Dependency manifests also name base system packages such as
 `sys-libs/glibc`, `sys-devel/gcc`, `sys-devel/binutils`, and
 `sys-devel/autoconf` that live outside this repository. The indexer accepts
@@ -128,8 +132,9 @@ dependencies present in this repository first and skips the external ones.
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
 `diffutils`, `file`, `findutils`, `grep`, `gzip`, `kbd`, `kmod`, `less`,
-`openrc`, `procps`, `sed`, `tar`, `which`, `zstd`; `sys-devel/m4`, `make`,
-`meson`, `ninja`, `pkgconf`; `dev-lang/perl`, `dev-lang/python`; and the
+`openrc`, `procps`, `sed`, `tar`, `which`, `zstd`; `sys-devel/autoconf`,
+`m4`, `make`, `meson`, `ninja`, `pkgconf`; `dev-lang/perl`, `dev-lang/python`;
+and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
 `readline`, `sqlite`, `xz`, `zlib`, and `zstd`).
