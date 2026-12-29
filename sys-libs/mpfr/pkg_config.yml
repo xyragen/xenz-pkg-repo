@@ -1,0 +1,26 @@
+name: mpfr
+version: "4.2.2"
+release: "1"
+description: Multiple precision floating-point computation library
+upstream:
+  url: https://gitlab.inria.fr/mpfr/mpfr.git
+  type: git
+  tag: "4.2.2"
+  commit: eaa57b856d814af32f97d5e5eb129fb986235323
+  submodules: false
+overlay:
+  target_version: "4.2.2"
+  target_commit: eaa57b856d814af32f97d5e5eb129fb986235323
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./autogen.sh
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
+    - rm -f "$DESTDIR"/usr/lib/*.la
