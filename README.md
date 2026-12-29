@@ -227,6 +227,10 @@ installs `dracut`, `dracut-install`, `lsinitrd`, and the dracut module tree.
 `sys-apps/xenz` builds the Xenz package manager and system tool from the
 `xenz-util` 0.1 source with CMake against libyaml.
 
+`dev-vcs/git` builds Git 2.98.0 against the installed zlib and libcurl with
+translation, Tcl/Tk, Python, OpenSSL, expat, and bundled Perl fallback
+disabled.
+
 `net-misc/curl` builds curl 8.24.0 from the CMake build with the OpenSSL and
 zlib backends, the system CA bundle path, and optional protocols and
 documentation disabled.
@@ -245,7 +249,7 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `which`, `xenz`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
-`dev-lang/python`; `sys-kernel/linux`, `sys-kernel/linux-firmware`,
+`dev-lang/python`; `dev-vcs/git`; `sys-kernel/linux`, `sys-kernel/linux-firmware`,
 `sys-kernel/linux-headers`; the `net-misc` package (`curl`); the `sys-boot`
 package (`grub`); and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
