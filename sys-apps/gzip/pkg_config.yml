@@ -1,0 +1,25 @@
+name: gzip
+version: "1.15"
+release: "1"
+description: GNU compression utility
+upstream:
+  url: https://git.savannah.gnu.org/git/gzip.git
+  type: git
+  tag: v1.15
+  commit: e6263160768c73f6117f3c1de78291a60f2cb796
+  submodules: true
+overlay:
+  target_version: "1.15"
+  target_commit: e6263160768c73f6117f3c1de78291a60f2cb796
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./bootstrap --no-git --gnulib-srcdir=gnulib --skip-po
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
