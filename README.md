@@ -146,6 +146,10 @@ command under `/usr`.
 `autogen.sh`, disables NLS, and installs `makeinfo` and the texinfo tools
 under `/usr`.
 
+`sys-devel/libtool` pins 2.6.2 with its gnulib and gl-mod/bootstrap
+submodules. The recipe bootstraps from the local gnulib checkout, disables
+NLS, and installs under `/usr`.
+
 Dependency manifests also name base system packages such as
 `sys-libs/glibc`, `sys-devel/gcc`, `sys-devel/binutils`, and
 `sys-devel/autoconf` that live outside this repository. The indexer accepts
@@ -156,8 +160,8 @@ System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `coreutils`, `dash`,
 `diffutils`, `file`, `findutils`, `gawk`, `grep`, `gzip`, `kbd`, `kmod`, `less`,
 `openrc`, `procps`, `sed`, `tar`, `which`, `zstd`; `sys-devel/autoconf`,
-`automake`, `bison`, `flex`, `m4`, `make`, `meson`, `ninja`, `patch`,
-`pkgconf`, `texinfo`; `dev-lang/perl`, `dev-lang/python`; and the
+`automake`, `bison`, `flex`, `libtool`, `m4`, `make`, `meson`, `ninja`,
+`patch`, `pkgconf`, `texinfo`; `dev-lang/perl`, `dev-lang/python`; and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
 `readline`, `sqlite`, `xz`, `zlib`, and `zstd`).
