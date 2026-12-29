@@ -179,6 +179,11 @@ dependencies present in this repository first and skips the external ones.
 `sys-kernel/linux-headers` pins Linux 7.4 and installs the x86 userspace API
 headers with `make headers_install`.
 
+`sys-kernel/linux` builds Linux 7.4 from the x86-64 defconfig with initramfs,
+ISO9660, ext4, overlay, squashfs, FAT, USB storage, and virtio storage support
+enabled. It installs the kernel modules under `/usr/lib/modules/7.4.0` and
+places `vmlinuz` and `System.map` in the same module directory.
+
 `sys-apps/util-linux` pins 2.42.4 and builds with Meson against ncurses,
 readline, and zlib. It installs `mount`, `umount`, `blkid`, `lsblk`, `agetty`,
 `swapon`, `findmnt`, `hwclock`, and the supporting libraries. It leaves
@@ -225,7 +230,7 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `which`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/perl`,
-`dev-lang/python`; `sys-kernel/linux-headers`; and the
+`dev-lang/python`; `sys-kernel/linux`, `sys-kernel/linux-headers`; and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
 `gmp`, `isl`, `mpc`, `mpfr`, `readline`, `sqlite`, `xz`, `zlib`, and `zstd`).
