@@ -1,0 +1,36 @@
+name: lua
+version: "5.4.9"
+release: "1"
+description: Lua scripting language interpreter and library
+upstream:
+  url: https://github.com/lua/lua.git
+  type: git
+  tag: v5.4.9
+  commit: 312b9efaa1061c2c4cad08554dbc1351c3270eef
+  submodules: false
+overlay:
+  target_version: "5.4.9"
+  target_commit: 312b9efaa1061c2c4cad08554dbc1351c3270eef
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make -j$(getconf _NPROCESSORS_ONLN) CFLAGS="-O2 -Wall -fPIC -fno-stack-protector -fno-common -DLUA_USE_LINUX" MYLDFLAGS="-Wl,-E" MYLIBS="-ldl"
+    - gcc -shared -Wl,-soname,liblua5.4.so.0 -o liblua5.4.so.0 -Wl,--whole-archive liblua.a -Wl,--no-whole-archive -lm -ldl
+    - "printf 'prefix=/usr\\nlibdir=${prefix}/lib\\nincludedir=${prefix}/include\\n\\nName: Lua\\nDescription: Lua scripting language\\nVersion: 5.4.9\\nLibs: -L${libdir} -llua5.4\\nCflags: -I${includedir}\\n' > lua.pc"
+  install_steps:
+    - install -Dm755 lua "$DESTDIR/usr/bin/lua"
+    - install -d "$DESTDIR/usr/include"
+    - install -m644 lua.h luaconf.h lualib.h lauxlib.h "$DESTDIR/usr/include"
+    - install -Dm755 liblua5.4.so.0 "$DESTDIR/usr/lib/liblua5.4.so.0"
+    - ln -sf liblua5.4.so.0 "$DESTDIR/usr/lib/liblua5.4.so"
+    - ln -sf liblua5.4.so.0 "$DESTDIR/usr/lib/liblua.so"
+    - install -Dm644 lua.pc "$DESTDIR/usr/lib/pkgconfig/lua.pc"
+    - cp lua.pc lua-5.4.pc
+    - install -Dm644 lua-5.4.pc "$DESTDIR/usr/lib/pkgconfig/lua-5.4.pc"
+    - cp lua.pc lua5.4.pc
+    - install -Dm644 lua5.4.pc "$DESTDIR/usr/lib/pkgconfig/lua5.4.pc"
+    - cp lua.pc lua54.pc
+    - install -Dm644 lua54.pc "$DESTDIR/usr/lib/pkgconfig/lua54.pc"
