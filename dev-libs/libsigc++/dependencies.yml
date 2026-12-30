@@ -1,8 +1,6 @@
 build_dependencies:
-  - sys-devel/autoconf
-  - sys-devel/automake
   - sys-devel/gcc
-  - sys-devel/libtool
-  - sys-devel/make
+  - sys-devel/meson
+  - sys-devel/ninja
   - sys-devel/pkgconf
 runtime_dependencies: []
