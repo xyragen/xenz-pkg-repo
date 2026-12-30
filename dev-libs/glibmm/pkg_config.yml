@@ -1,0 +1,23 @@
+name: glibmm
+version: "2.66.10"
+release: "1"
+description: C++ bindings for GLib
+upstream:
+  url: https://gitlab.gnome.org/GNOME/glibmm.git
+  type: git
+  tag: 2.66.10
+  commit: f2bbc57931f7acf25c2139ec4b5502a5e426d1f8
+  submodules: false
+overlay:
+  target_version: "2.66.10"
+  target_commit: f2bbc57931f7acf25c2139ec4b5502a5e426d1f8
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dmaintainer-mode=false -Dbuild-documentation=false -Dbuild-examples=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
