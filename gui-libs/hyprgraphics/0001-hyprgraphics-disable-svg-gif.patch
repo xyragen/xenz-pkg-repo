@@ -326,24 +326,24 @@ index cca0de8..4a2f0db 100644
 +    return std::unexpected("gif: GIF support is disabled in this build");
  }
 diff --git a/src/image/formats/Svg.cpp b/src/image/formats/Svg.cpp
-index f4da660..db364eb 100644
+index f4da660..6bd43af 100644
 --- a/src/image/formats/Svg.cpp
 +++ b/src/image/formats/Svg.cpp
-@@ -1,9 +1,6 @@
+@@ -1,92 +1,14 @@
  #include "Svg.hpp"
  #include "../../helpers/Memory.hpp"
 -#include <filesystem>
 -#include <fstream>
 -#include <librsvg/rsvg.h>
 -#include <hyprutils/utils/ScopeGuard.hpp>
+-#include <hyprutils/string/String.hpp>
 +#include <hyprutils/math/Vector2D.hpp>
- #include <hyprutils/string/String.hpp>
  
  using namespace Hyprgraphics;
-@@ -11,82 +8,10 @@ using namespace Hyprutils::Utils;
+-using namespace Hyprutils::Utils;
  using namespace Hyprutils::Math;
- using namespace Hyprutils::String;
- 
+-using namespace Hyprutils::String;
+-
 -static std::optional<std::string> readFileAsString(const std::string& path) {
 -    std::error_code ec;
 -
@@ -369,7 +369,7 @@ index f4da660..db364eb 100644
 -
 -    return OK;
 -}
--
+ 
  std::expected<SP<CPixelBuffer>, std::string> SVG::decode(const std::string& path, const Vector2D& size, const std::optional<std::string>& stylesheet) {
 -    if (!std::filesystem::exists(path))
 -        return std::unexpected("loading svg: file doesn't exist");

@@ -13,7 +13,7 @@ overlay:
   target_commit: 675804ec7b4f7f72035b6fe67942e2c4334eeb65
   patches:
     - file: 0001-hyprgraphics-disable-svg-gif.patch
-      sha256: 9a23b915ff7b3d8c275560ece087935bda49dcdc0ca1229266e2080e3829cdbd
+      sha256: 54b7aa07e4a065bed8fdb72898efd565051ade4e9aa2ecc11513a676ecf61da4
   strip_paths: []
 build:
   env: {}
