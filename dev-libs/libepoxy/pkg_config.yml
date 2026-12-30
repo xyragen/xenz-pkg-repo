@@ -1,0 +1,23 @@
+name: libepoxy
+version: "1.5.10"
+release: "1"
+description: OpenGL function pointer management library
+upstream:
+  url: https://github.com/anholt/libepoxy.git
+  type: git
+  tag: 1.5.10
+  commit: c84bc9459357a40e46e2fec0408d04fbdde2c973
+  submodules: false
+overlay:
+  target_version: "1.5.10"
+  target_commit: c84bc9459357a40e46e2fec0408d04fbdde2c973
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dtests=false -Ddocs=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

@@ -1,0 +1,8 @@
+build_dependencies:
+  - media-libs/mesa
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+runtime_dependencies:
+  - media-libs/mesa
