@@ -1,0 +1,24 @@
+name: libnftnl
+version: "1.3.2"
+release: "1"
+description: Netfilter netlink library
+upstream:
+  url: https://git.netfilter.org/libnftnl.git
+  type: git
+  tag: libnftnl-1.3.2
+  commit: 3d7184970506df2c09868dc6ef3c21aba383db63
+  submodules: false
+overlay:
+  target_version: "1.3.2"
+  target_commit: 3d7184970506df2c09868dc6ef3c21aba383db63
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
