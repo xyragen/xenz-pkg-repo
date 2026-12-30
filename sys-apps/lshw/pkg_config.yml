@@ -1,0 +1,22 @@
+name: lshw
+version: "02.20"
+release: "1"
+description: List hardware configuration
+upstream:
+  url: https://github.com/lyonel/lshw.git
+  type: git
+  tag: B.02.20
+  commit: 4c6497c8b0a67cd9fa9693e9101a7cafd3297e81
+  submodules: false
+overlay:
+  target_version: "02.20"
+  target_commit: 4c6497c8b0a67cd9fa9693e9101a7cafd3297e81
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
