@@ -1,0 +1,23 @@
+name: pugixml
+version: "1.16"
+release: "1"
+description: Lightweight C++ XML processing library
+upstream:
+  url: https://github.com/zeux/pugixml.git
+  type: git
+  tag: v1.16
+  commit: c8033ce9d039e7f9d134877c363397b3cfe20816
+  submodules: false
+overlay:
+  target_version: "1.16"
+  target_commit: c8033ce9d039e7f9d134877c363397b3cfe20816
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DPUGIXML_BUILD_TESTS=OFF
+    - cmake --build build
+  install_steps:
+    - cmake --install build
