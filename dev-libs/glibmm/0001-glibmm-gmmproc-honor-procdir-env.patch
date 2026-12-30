@@ -1,0 +1,13 @@
+diff --git a/tools/gmmproc.in b/tools/gmmproc.in
+index a2293bc..f28fd29 100644
+--- a/tools/gmmproc.in
++++ b/tools/gmmproc.in
+@@ -45,7 +45,7 @@ BEGIN {
+   my $libdir = "@libdir@";
+ 
+   # This line must match the install directory
+-  $main::procdir = $libdir . '/@GLIBMM_MODULE_NAME@/proc';
++  $main::procdir = $ENV{GMMPROC_DIR} ? $ENV{GMMPROC_DIR} : $libdir . '/@GLIBMM_MODULE_NAME@/proc';
+   $main::m4path = "@M4@";
+   # mm-common/util/build_scripts/check-dllexport-usage.py searches for
+   # the next non-comment line, and checks which version of gmmproc this is.

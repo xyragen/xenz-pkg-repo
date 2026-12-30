@@ -11,7 +11,9 @@ upstream:
 overlay:
   target_version: "2.66.10"
   target_commit: f2bbc57931f7acf25c2139ec4b5502a5e426d1f8
-  patches: []
+  patches:
+    - file: 0001-glibmm-gmmproc-honor-procdir-env.patch
+      sha256: 1b63c0ce0ef9b3df9d24f2739b7420e9cd80d25c6c5fc0f17475b5818a5f1c05
   strip_paths: []
 build:
   env: {}
