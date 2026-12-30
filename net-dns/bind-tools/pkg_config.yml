@@ -1,0 +1,24 @@
+name: bind-tools
+version: "9.20.32"
+release: "1"
+description: DNS client tools dig, nslookup and host
+upstream:
+  url: https://gitlab.isc.org/isc-projects/bind9.git
+  type: git
+  tag: v9.20.32
+  commit: 1d7ea6e3cb45be4dddf07d868e39b3ee975dfb7a
+  submodules: false
+overlay:
+  target_version: "9.20.32"
+  target_commit: 1d7ea6e3cb45be4dddf07d868e39b3ee975dfb7a
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-linux-caps --disable-doh --without-lmdb --without-gssapi --without-libjson --without-dlopen
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
