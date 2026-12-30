@@ -1,0 +1,24 @@
+name: man-db
+version: "2.9.4"
+release: "1"
+description: Manual page viewer and indexer
+upstream:
+  url: https://git.savannah.nongnu.org/git/man-db.git
+  type: git
+  tag: 2.9.4
+  commit: 33fe5d77bd9908e3daf9fc868540ea24bca0b318
+  submodules: false
+overlay:
+  target_version: "2.9.4"
+  target_commit: 33fe5d77bd9908e3daf9fc868540ea24bca0b318
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --disable-nls --with-pager=/usr/bin/less
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
