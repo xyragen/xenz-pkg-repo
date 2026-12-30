@@ -1,0 +1,23 @@
+name: hyprpicker
+version: "0.4.8"
+release: "1"
+description: Color picker for Wayland compositors
+upstream:
+  url: https://github.com/hyprwm/hyprpicker.git
+  type: git
+  tag: v0.4.8
+  commit: 838147963f8c2a22b60a455b2ccc02b5aa4a7b98
+  submodules: false
+overlay:
+  target_version: "0.4.8"
+  target_commit: 838147963f8c2a22b60a455b2ccc02b5aa4a7b98
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib
+    - cmake --build build
+  install_steps:
+    - cmake --install build
