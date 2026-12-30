@@ -1,0 +1,23 @@
+name: swayidle
+version: "1.9.1"
+release: "1"
+description: Idle management daemon for Wayland compositors
+upstream:
+  url: https://github.com/swaywm/swayidle.git
+  type: git
+  tag: v1.9.1
+  commit: 160ce90e53401b4978a9fbfa08d1124378fd929d
+  submodules: false
+overlay:
+  target_version: "1.9.1"
+  target_commit: 160ce90e53401b4978a9fbfa08d1124378fd929d
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dlogind=enabled -Dlogind-provider=elogind -Dman-pages=disabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
