@@ -2,4 +2,7 @@ build_dependencies:
   - sys-devel/gcc
   - sys-devel/meson
   - sys-devel/ninja
-runtime_dependencies: []
+  - sys-devel/pkgconf
+  - x11-libs/libpciaccess
+runtime_dependencies:
+  - x11-libs/libpciaccess

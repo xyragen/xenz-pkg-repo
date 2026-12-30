@@ -17,7 +17,7 @@ build:
   env: {}
   workdir: .
   steps:
-    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dtests=false -Dman-pages=disabled -Dvalgrind=disabled
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dtests=false -Dman-pages=disabled -Dvalgrind=disabled -Dintel=enabled -Dvmwgfx=enabled -Damdgpu=enabled -Dnouveau=enabled -Dradeon=enabled
     - meson compile -C build
   install_steps:
     - meson install -C build
