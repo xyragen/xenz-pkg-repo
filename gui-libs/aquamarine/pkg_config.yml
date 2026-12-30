@@ -1,0 +1,23 @@
+name: aquamarine
+version: "0.16.0"
+release: "1"
+description: Rendering and input backend library for Hyprland
+upstream:
+  url: https://github.com/hyprwm/aquamarine.git
+  type: git
+  tag: v0.16.0
+  commit: b77d67648336223a6c8fb88844ae316e7b72b574
+  submodules: false
+overlay:
+  target_version: "0.16.0"
+  target_commit: b77d67648336223a6c8fb88844ae316e7b72b574
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib
+    - cmake --build build
+  install_steps:
+    - cmake --install build

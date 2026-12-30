@@ -1,0 +1,27 @@
+build_dependencies:
+  - dev-libs/libdisplay-info
+  - dev-libs/libinput
+  - gui-libs/hyprutils
+  - gui-libs/hyprwayland-scanner
+  - gui-libs/wayland
+  - gui-libs/wayland-protocols
+  - media-libs/mesa
+  - sys-apps/eudev
+  - sys-apps/hwdata
+  - sys-apps/seatd
+  - sys-devel/cmake
+  - sys-devel/gcc
+  - sys-devel/ninja
+  - sys-libs/libdrm
+  - x11-libs/pixman
+runtime_dependencies:
+  - dev-libs/libdisplay-info
+  - dev-libs/libinput
+  - gui-libs/hyprutils
+  - gui-libs/wayland
+  - media-libs/mesa
+  - sys-apps/eudev
+  - sys-apps/hwdata
+  - sys-apps/seatd
+  - sys-libs/libdrm
+  - x11-libs/pixman
