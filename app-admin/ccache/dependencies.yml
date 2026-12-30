@@ -1,0 +1,8 @@
+build_dependencies:
+  - sys-devel/gcc
+  - sys-devel/cmake
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - sys-libs/zstd
+runtime_dependencies:
+  - sys-libs/zstd

@@ -1,0 +1,23 @@
+name: ccache
+version: "4.14.4"
+release: "1"
+description: Compiler cache
+upstream:
+  url: https://github.com/ccache/ccache.git
+  type: git
+  tag: v4.14.4
+  commit: e85c3432d7f3bed7a8da6646ca11bd7e3853c5ba
+  submodules: false
+overlay:
+  target_version: "4.14.4"
+  target_commit: e85c3432d7f3bed7a8da6646ca11bd7e3853c5ba
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCACHE_ENABLE_TESTING=OFF -DZSTD_FROM_INTERNET=OFF -DDEP_XXHASH=OFF
+    - cmake --build build --parallel $(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - cmake --install build
