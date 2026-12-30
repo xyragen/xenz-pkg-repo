@@ -1,0 +1,23 @@
+name: gtk-layer-shell
+version: "0.10.1"
+release: "1"
+description: Library to create Wayland shell surfaces with GTK
+upstream:
+  url: https://github.com/wmww/gtk-layer-shell.git
+  type: git
+  tag: v0.10.1
+  commit: fd88ba666c18ff65ea786bf7b2e270d840030817
+  submodules: false
+overlay:
+  target_version: "0.10.1"
+  target_commit: fd88ba666c18ff65ea786bf7b2e270d840030817
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dexamples=false -Ddocs=false -Dtests=false -Dintrospection=false -Dvapi=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
