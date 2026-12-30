@@ -1,0 +1,33 @@
+name: lua55
+version: "5.5.1"
+release: "1"
+description: Lua 5.5 scripting language interpreter and library
+upstream:
+  url: https://github.com/lua/lua.git
+  type: git
+  tag: v5.5.1
+  commit: 7579fc9d7ed90240487251dfb69168f8e64e9294
+  submodules: false
+overlay:
+  target_version: "5.5.1"
+  target_commit: 7579fc9d7ed90240487251dfb69168f8e64e9294
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make -j$(getconf _NPROCESSORS_ONLN) CC="$CC" CFLAGS="-O2 -Wall -fPIC -fno-stack-protector -fno-common -DLUA_USE_LINUX" MYLDFLAGS="-Wl,-E" MYLIBS="-ldl"
+    - ${CC} -shared -Wl,-soname,liblua5.5.so.0 -o liblua5.5.so.0 -Wl,--whole-archive liblua.a -Wl,--no-whole-archive -lm -ldl
+    - "printf 'prefix=/usr\\nlibdir=${prefix}/lib\\nincludedir=${prefix}/include\\n\\nName: Lua\\nDescription: Lua scripting language\\nVersion: 5.5.1\\nLibs: -L${libdir} -llua5.5\\nCflags: -I${includedir}/lua5.5\\n' > lua55.pc"
+  install_steps:
+    - install -Dm755 lua "$DESTDIR/usr/bin/lua5.5"
+    - install -d "$DESTDIR/usr/include/lua5.5"
+    - install -m644 lua.h luaconf.h lualib.h lauxlib.h "$DESTDIR/usr/include/lua5.5"
+    - install -Dm755 liblua5.5.so.0 "$DESTDIR/usr/lib/liblua5.5.so.0"
+    - ln -sf liblua5.5.so.0 "$DESTDIR/usr/lib/liblua5.5.so"
+    - install -Dm644 lua55.pc "$DESTDIR/usr/lib/pkgconfig/lua55.pc"
+    - cp lua55.pc lua5.5.pc
+    - install -Dm644 lua5.5.pc "$DESTDIR/usr/lib/pkgconfig/lua5.5.pc"
+    - cp lua55.pc lua-5.5.pc
+    - install -Dm644 lua-5.5.pc "$DESTDIR/usr/lib/pkgconfig/lua-5.5.pc"
