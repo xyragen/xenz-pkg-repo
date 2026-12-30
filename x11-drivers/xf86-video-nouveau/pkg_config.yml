@@ -17,7 +17,7 @@ build:
   env: {}
   workdir: .
   steps:
-    - mkdir -p m4 && cp "$PKG_CONFIG_SYSROOT_DIR/usr/share/aclocal/xorg-macros.m4" m4/
+    - mkdir -p m4 && cp "$PKG_CONFIG_SYSROOT_DIR/usr/share/aclocal/xorg-macros.m4" "$PKG_CONFIG_SYSROOT_DIR/usr/share/aclocal/xorg-server.m4" m4/
     - autoreconf -fi -I m4
     - ./configure --prefix=/usr --libdir=/usr/lib --with-xorg-module-dir=/usr/lib/xorg/modules/drivers
     - make -j$(getconf _NPROCESSORS_ONLN)
