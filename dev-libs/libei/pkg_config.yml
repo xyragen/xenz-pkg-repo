@@ -17,7 +17,7 @@ build:
   env: {}
   workdir: .
   steps:
-    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dtests=disabled -Dsd-bus-provider=libelogind
+    - PATH="/usr/bin:$PATH" meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dtests=disabled -Dsd-bus-provider=libelogind
     - meson compile -C build
   install_steps:
     - meson install -C build
