@@ -26,3 +26,7 @@ build:
     - ln -s libformw.so "$DESTDIR/usr/lib/libform.so"
     - ln -s libmenuw.so "$DESTDIR/usr/lib/libmenu.so"
     - ln -s libpanelw.so "$DESTDIR/usr/lib/libpanel.so"
+    - mkdir -p "$DESTDIR/usr/include/ncursesw"
+    - ln -s ../ncurses.h "$DESTDIR/usr/include/ncursesw/ncurses.h"
+    - ln -s ../curses.h "$DESTDIR/usr/include/ncursesw/curses.h"
+    - ln -s ../term.h "$DESTDIR/usr/include/ncursesw/term.h"
