@@ -1,0 +1,15 @@
+build_dependencies:
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-devel/autoconf
+  - sys-devel/automake
+  - sys-devel/libtool
+  - sys-devel/gettext
+  - sys-devel/pkgconf
+  - sys-libs/popt
+  - dev-libs/json-c
+  - sys-libs/openssl
+runtime_dependencies:
+  - sys-libs/popt
+  - dev-libs/json-c
+  - sys-libs/openssl
