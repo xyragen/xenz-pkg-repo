@@ -17,7 +17,8 @@ build:
   env: {}
   workdir: .
   steps:
-    - ./Configure -des -Dprefix=/usr -Dusethreads -Duseshrplib -Dman1dir=/usr/share/man/man1 -Dman3dir=/usr/share/man/man3
+    - ./Configure -des -Dprefix=/usr -Dusethreads -Duseshrplib -Dman1dir=/usr/share/man/man1 -Dman3dir=/usr/share/man/man3 -Dcc="$CC" -Dld="$CC" -Dccflags="$CFLAGS" -Dldflags="$LDFLAGS"
     - make
   install_steps:
     - make DESTDIR="$DESTDIR" install
+    - chmod -R u+w "$DESTDIR"
