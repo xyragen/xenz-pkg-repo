@@ -1,0 +1,23 @@
+name: atkmm
+version: "2.28.5"
+release: "1"
+description: C++ bindings for ATK
+upstream:
+  url: https://gitlab.gnome.org/GNOME/atkmm.git
+  type: git
+  tag: 2.28.5
+  commit: 2ece614b771a28e633baedbefd5687d2443c6c5f
+  submodules: false
+overlay:
+  target_version: "2.28.5"
+  target_commit: 2ece614b771a28e633baedbefd5687d2443c6c5f
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dmaintainer-mode=false -Dbuild-documentation=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
