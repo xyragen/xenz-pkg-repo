@@ -1,0 +1,23 @@
+name: libjpeg-turbo
+version: "3.2.2"
+release: "1"
+description: SIMD-accelerated JPEG image codec
+upstream:
+  url: https://github.com/libjpeg-turbo/libjpeg-turbo.git
+  type: git
+  tag: 3.2.2
+  commit: 1c00544ba99ec151c3f4aa3c93c099f9079950cc
+  submodules: false
+overlay:
+  target_version: "3.2.2"
+  target_commit: 1c00544ba99ec151c3f4aa3c93c099f9079950cc
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DENABLE_SHARED=ON -DENABLE_STATIC=OFF -DWITH_SIMD=OFF -DWITH_TESTS=OFF -DWITH_TOOLS=ON
+    - cmake --build build
+  install_steps:
+    - cmake --install build
