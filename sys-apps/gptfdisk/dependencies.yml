@@ -1,0 +1,14 @@
+build_dependencies:
+  - sys-devel/binutils
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-libs/glibc
+  - sys-libs/libuuid
+  - sys-libs/ncurses
+  - sys-libs/popt
+runtime_dependencies:
+  - sys-libs/glibc
+  - sys-libs/libstdc++
+  - sys-libs/libuuid
+  - sys-libs/ncurses
+  - sys-libs/popt

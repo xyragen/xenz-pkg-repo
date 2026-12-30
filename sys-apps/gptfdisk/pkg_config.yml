@@ -1,0 +1,28 @@
+name: gptfdisk
+version: "1.0.11"
+release: "1"
+description: GPT partition table editors gdisk, sgdisk, cgdisk, and fixparts
+upstream:
+  url: https://git.code.sf.net/p/gptfdisk/code
+  type: git
+  commit: e32052d3d62852008691d04aece64f4ac830a579
+  submodules: false
+overlay:
+  target_version: "1.0.11"
+  target_commit: e32052d3d62852008691d04aece64f4ac830a579
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make CGDISK_LDLIBS="-lncursesw -ltinfow"
+  install_steps:
+    - install -Dm755 gdisk "$DESTDIR/usr/sbin/gdisk"
+    - install -Dm755 sgdisk "$DESTDIR/usr/sbin/sgdisk"
+    - install -Dm755 cgdisk "$DESTDIR/usr/sbin/cgdisk"
+    - install -Dm755 fixparts "$DESTDIR/usr/sbin/fixparts"
+    - install -Dm644 gdisk.8 "$DESTDIR/usr/share/man/man8/gdisk.8"
+    - install -Dm644 sgdisk.8 "$DESTDIR/usr/share/man/man8/sgdisk.8"
+    - install -Dm644 cgdisk.8 "$DESTDIR/usr/share/man/man8/cgdisk.8"
+    - install -Dm644 fixparts.8 "$DESTDIR/usr/share/man/man8/fixparts.8"
