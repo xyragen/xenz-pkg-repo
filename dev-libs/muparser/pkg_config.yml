@@ -1,0 +1,23 @@
+name: muparser
+version: "2.3.5"
+release: "1"
+description: Fast math parser library
+upstream:
+  url: https://github.com/beltoforion/muparser.git
+  type: git
+  tag: v2.3.5
+  commit: fbafd7f8774af2b53f4d2de07c57353fcfc09216
+  submodules: false
+overlay:
+  target_version: "2.3.5"
+  target_commit: fbafd7f8774af2b53f4d2de07c57353fcfc09216
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DENABLE_SAMPLES=OFF -DENABLE_OPENMP=OFF
+    - cmake --build build
+  install_steps:
+    - cmake --install build
