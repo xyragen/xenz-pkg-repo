@@ -18,7 +18,7 @@ build:
   workdir: .
   steps:
     - autoreconf -fi
-    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --libexecdir=/usr/lib --with-env-editor
+    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --libexecdir=/usr/lib --with-env-editor --disable-openssl
     - make -j$(getconf _NPROCESSORS_ONLN)
   install_steps:
     - make DESTDIR="$DESTDIR" install
