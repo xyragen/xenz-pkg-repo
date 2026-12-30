@@ -170,11 +170,22 @@ links GMP and MPFR. `sys-libs/isl` pins 0.27 and links GMP for its integer
 arithmetic. These four libraries are the multiple-precision and polyhedral
 dependencies required by GCC.
 
-Dependency manifests also name base system packages such as
-`sys-libs/glibc`, `sys-devel/gcc`, `sys-devel/binutils`, and
-`sys-devel/autoconf` that live outside this repository. The indexer accepts
-these external identifiers. `packagepatch build --repo <repo>` builds the
-dependencies present in this repository first and skips the external ones.
+`sys-devel/binutils` pins GNU binutils 2.45.1 from binutils-gdb.git and builds
+the assembler, linker, and binary tools without GDB or zstd compressed debug
+sections. `sys-libs/glibc` pins 2.44, builds out of tree against the installed
+Linux headers, installs the shared C library and loader under `/usr/lib` for
+the merged `/usr` layout, and disables libcrypt in favor of libxcrypt.
+`sys-devel/gcc` pins 16.1.0 and builds C and C++ with shared libgcc and
+libstdc++, default PIE and stack protector, and the installed GMP, MPFR, MPC,
+and ISL libraries. The recipes build with the compiler configured for the
+package; the bootstrap order from the seed compiler is still handled by the
+bootstrap stage plan, not by these final recipes.
+
+Dependency manifests also name bootstrap-provided base system packages such
+as `sys-devel/gcc`, `sys-devel/binutils`, and `sys-libs/glibc` where the
+build environment supplies them. The indexer accepts these identifiers.
+`packagepatch build --repo <repo>` builds the dependencies present in this
+repository first and skips the external ones.
 
 `sys-kernel/linux-headers` pins Linux 7.4 and installs the x86 userspace API
 headers with `make headers_install`.
@@ -368,8 +379,9 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `grep`, `gzip`, `hwdata`, `dbus`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`,
 `kmod`, `less`, `nano`, `openrc`, `parted`, `procps`, `seatd`, `sed`, `shadow`, `tar`, `util-linux`, `gptfdisk`,
 `which`, `wpa_supplicant`, `xenz`, `zstd`; `sys-devel/autoconf`,
-`automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
-`meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/lua`, `dev-lang/perl`,
+`automake`, `binutils`, `bison`, `cmake`, `flex`, `gcc`, `gettext`, `libtool`,
+`llvm`, `m4`, `make`, `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`;
+`dev-lang/lua`, `dev-lang/perl`,
 `dev-lang/python`; `dev-libs/glib`, `json-c`, `libdisplay-info`, `libevdev`, `libinput`,
 `libnl`, `pcre2`, `tllist`, `utf8proc`; `gui-apps/swaybg`; `gui-terminals/foot`; `gui-wm/sway`; `x11-drivers/xf86-input-libinput`;
 `dev-vcs/git`;
@@ -385,4 +397,5 @@ package (`grub`); `x11-misc/util-macros`, `xkeyboard-config`; `x11-base/xorg-ser
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libdrm`,
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`, `popt`,
-`gmp`, `isl`, `mpc`, `mpfr`, `readline`, `sqlite`, `xz`, `zlib`, and `zstd`).
+`glibc`, `gmp`, `isl`, `mpc`, `mpfr`, `readline`, `sqlite`, `xz`, `zlib`, and
+`zstd`).
