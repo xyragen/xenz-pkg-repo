@@ -1,0 +1,9 @@
+build_dependencies:
+  - sys-devel/cmake
+  - sys-devel/gcc
+  - sys-devel/ninja
+  - sys-libs/openssl
+  - sys-libs/zlib
+runtime_dependencies:
+  - sys-libs/openssl
+  - sys-libs/zlib

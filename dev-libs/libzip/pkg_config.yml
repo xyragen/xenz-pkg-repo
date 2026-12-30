@@ -1,0 +1,23 @@
+name: libzip
+version: "1.12.1"
+release: "1"
+description: C library for reading, creating, and modifying zip archives
+upstream:
+  url: https://github.com/nih-at/libzip.git
+  type: git
+  tag: v1.12.1
+  commit: 8e037534ccd62f444abbe4ce265443ee74bbfeb3
+  submodules: false
+overlay:
+  target_version: "1.12.1"
+  target_commit: 8e037534ccd62f444abbe4ce265443ee74bbfeb3
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DENABLE_COMMONCRYPTO=OFF -DENABLE_GNUTLS=OFF -DENABLE_OPENSSL=ON -DENABLE_WINDOWS_CRYPTO=OFF -DENABLE_BZIP2=OFF -DENABLE_LZMA=OFF -DENABLE_ZSTD=OFF -DENABLE_COVERAGE=OFF -DBUILD_TOOLS=OFF -DBUILD_REGRESS=OFF -DBUILD_OSSFUZZ=OFF -DBUILD_EXAMPLES=OFF -DBUILD_DOC=OFF
+    - cmake --build build
+  install_steps:
+    - cmake --install build
