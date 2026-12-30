@@ -1,0 +1,22 @@
+name: brightnessctl
+version: "0.5.1"
+release: "1"
+description: Lightweight brightness control utility
+upstream:
+  url: https://github.com/Hummer12007/brightnessctl.git
+  type: git
+  tag: 0.5.1
+  commit: c314e068268d3266c2a104fd073eee607e75d0c4
+  submodules: false
+overlay:
+  target_version: "0.5.1"
+  target_commit: c314e068268d3266c2a104fd073eee607e75d0c4
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make -j$(getconf _NPROCESSORS_ONLN) VERSION=0.5.1
+  install_steps:
+    - make DESTDIR="$DESTDIR" PREFIX=/usr UDEVDIR=/usr/lib/udev/rules.d install
