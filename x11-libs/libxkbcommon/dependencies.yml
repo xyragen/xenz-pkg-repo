@@ -1,5 +1,7 @@
 build_dependencies:
+  - dev-libs/libxml2
   - sys-devel/gcc
   - sys-devel/meson
   - sys-devel/ninja
-runtime_dependencies: []
+runtime_dependencies:
+  - dev-libs/libxml2

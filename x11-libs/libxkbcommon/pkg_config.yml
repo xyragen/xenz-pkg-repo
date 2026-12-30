@@ -17,7 +17,7 @@ build:
   env: {}
   workdir: .
   steps:
-    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Denable-x11=false -Denable-wayland=false -Denable-xkbregistry=false -Denable-docs=false
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Denable-x11=false -Denable-wayland=false -Denable-xkbregistry=true -Denable-docs=false
     - meson compile -C build
   install_steps:
     - meson install -C build
