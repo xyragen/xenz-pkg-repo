@@ -1,0 +1,26 @@
+name: binutils
+version: "2.45.1"
+release: "1"
+description: GNU binary utilities, assembler, and linker
+upstream:
+  url: https://sourceware.org/git/binutils-gdb.git
+  type: git
+  tag: binutils-2_45_1
+  commit: 48324fde1e284293dd3d570dba597cb644921c92
+  submodules: false
+overlay:
+  target_version: "2.45.1"
+  target_commit: 48324fde1e284293dd3d570dba597cb644921c92
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - mkdir -p build
+    - cd build && ../configure --prefix=/usr --libdir=/usr/lib --disable-nls --disable-werror --disable-gdb --disable-gdbserver --disable-gprofng --disable-sim --disable-libdecnumber --disable-readline --without-zstd
+    - make -C build
+  install_steps:
+    - make -C build DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
+    - rm -f "$DESTDIR"/usr/lib/*.la
