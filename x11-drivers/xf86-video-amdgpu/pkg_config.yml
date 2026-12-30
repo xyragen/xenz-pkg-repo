@@ -17,7 +17,7 @@ build:
   env: {}
   workdir: .
   steps:
-    - find src -name "*.[ch]" -exec sed -i "s/#ifdef USE_GLAMOR/#if USE_GLAMOR/" {} +
+    - find src -name "*.[ch]" -exec sed -i "s/#ifdef USE_GLAMOR/#if USE_GLAMOR/; s/#ifdef HAVE_DRI3_H/#if HAVE_DRI3_H/" {} +
     - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dmoduledir=xorg/modules/drivers -Dglamor=disabled
     - meson compile -C build
   install_steps:
