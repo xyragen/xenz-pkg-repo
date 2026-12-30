@@ -1,0 +1,23 @@
+name: hyprlang
+version: "0.6.8"
+release: "1"
+description: Language and configuration parser for Hyprland
+upstream:
+  url: https://github.com/hyprwm/hyprlang.git
+  type: git
+  tag: v0.6.8
+  commit: 3a1c1b25b059dae2c6bbc46991562ba1158d125c
+  submodules: false
+overlay:
+  target_version: "0.6.8"
+  target_commit: 3a1c1b25b059dae2c6bbc46991562ba1158d125c
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib
+    - cmake --build build
+  install_steps:
+    - cmake --install build
