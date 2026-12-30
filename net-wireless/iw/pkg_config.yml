@@ -1,0 +1,22 @@
+name: iw
+version: "6.17"
+release: "1"
+description: Wireless configuration tool
+upstream:
+  url: https://git.kernel.org/pub/scm/linux/kernel/git/jberg/iw.git
+  type: git
+  tag: v6.17
+  commit: a52bda09d7d314f4d4ed333a0c5da51bfbaeafaf
+  submodules: false
+overlay:
+  target_version: "6.17"
+  target_commit: a52bda09d7d314f4d4ed333a0c5da51bfbaeafaf
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make PREFIX=/usr
+  install_steps:
+    - make DESTDIR="$DESTDIR" PREFIX=/usr install
