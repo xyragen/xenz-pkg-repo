@@ -1,0 +1,24 @@
+name: btrfs-progs
+version: "7.3"
+release: "1"
+description: Btrfs filesystem utilities
+upstream:
+  url: https://github.com/kdave/btrfs-progs.git
+  type: git
+  tag: v7.3
+  commit: afdc3a65e33f4d42f768ad50dca20c32e5ee1496
+  submodules: false
+overlay:
+  target_version: "7.3"
+  target_commit: afdc3a65e33f4d42f768ad50dca20c32e5ee1496
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-documentation --disable-static --without-lzo2
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
