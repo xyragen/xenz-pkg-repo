@@ -1,0 +1,24 @@
+name: acpid
+version: "2.0.34"
+release: "1"
+description: ACPI event daemon
+upstream:
+  url: https://git.code.sf.net/p/acpid2/code
+  type: git
+  tag: master
+  commit: 4d90b735fa7ac929059db75b8c2848863960418a
+  submodules: false
+overlay:
+  target_version: "2.0.34"
+  target_commit: 4d90b735fa7ac929059db75b8c2848863960418a
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
