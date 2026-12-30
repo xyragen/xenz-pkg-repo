@@ -1,0 +1,23 @@
+name: hypridle
+version: "0.1.8"
+release: "1"
+description: Idle daemon for Hyprland
+upstream:
+  url: https://github.com/hyprwm/hypridle.git
+  type: git
+  tag: v0.1.8
+  commit: e5c01af0842bd66617f7004568df9406111d6e80
+  submodules: false
+overlay:
+  target_version: "0.1.8"
+  target_commit: e5c01af0842bd66617f7004568df9406111d6e80
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib
+    - cmake --build build
+  install_steps:
+    - cmake --install build

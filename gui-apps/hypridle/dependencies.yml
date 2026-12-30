@@ -1,0 +1,17 @@
+build_dependencies:
+  - dev-libs/sdbus-c++
+  - gui-libs/hyprland-protocols
+  - gui-libs/hyprlang
+  - gui-libs/hyprutils
+  - gui-libs/hyprwayland-scanner
+  - gui-libs/wayland
+  - gui-libs/wayland-protocols
+  - sys-devel/cmake
+  - sys-devel/gcc
+  - sys-devel/ninja
+runtime_dependencies:
+  - dev-libs/sdbus-c++
+  - gui-libs/hyprland-protocols
+  - gui-libs/hyprlang
+  - gui-libs/hyprutils
+  - gui-libs/wayland
