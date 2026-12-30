@@ -1,0 +1,23 @@
+name: spirv-llvm-translator
+version: "23.1.4"
+release: "1"
+description: LLVM/SPIR-V bi-directional translator library
+upstream:
+  url: https://github.com/KhronosGroup/SPIRV-LLVM-Translator.git
+  type: git
+  tag: v23.1.4
+  commit: 0a86eddc08bf94fd7336ec4cb486aa29d27ca54b
+  submodules: false
+overlay:
+  target_version: "23.1.4"
+  target_commit: 0a86eddc08bf94fd7336ec4cb486aa29d27ca54b
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - root=$(CDPATH= cd -- "$DESTDIR/../../../../../../.." && pwd -P); cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DLLVM_DIR="$root/usr/lib/cmake/llvm" -DLLVM_SPIRV_INCLUDE_TESTS=OFF -DLLVM_SPIRV_ENABLE_LIBSPIRV_DIS=OFF
+    - cmake --build build --parallel $(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - cmake --install build
