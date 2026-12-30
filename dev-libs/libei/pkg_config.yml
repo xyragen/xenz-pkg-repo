@@ -18,6 +18,6 @@ build:
   workdir: .
   steps:
     - PATH="/usr/bin:$PATH" meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dtests=disabled -Dsd-bus-provider=libelogind
-    - meson compile -C build
+    - PATH="/usr/bin:$PATH" meson compile -C build
   install_steps:
     - meson install -C build
