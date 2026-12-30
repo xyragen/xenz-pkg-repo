@@ -1,0 +1,24 @@
+name: libelf
+version: "0.197"
+release: "1"
+description: ELF object file access library from elfutils
+upstream:
+  url: https://sourceware.org/git/elfutils.git
+  type: git
+  tag: elfutils-0.197
+  commit: d1e04729ece4d4fa4097a83dbbad541edaf149f7
+  submodules: false
+overlay:
+  target_version: "0.197"
+  target_commit: d1e04729ece4d4fa4097a83dbbad541edaf149f7
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls --disable-debuginfod --disable-libdebuginfod --disable-demangler --without-valgrind --without-libarchive --without-bzlib --without-lzma --without-zstd
+    - make -j$(getconf _NPROCESSORS_ONLN) -C libelf
+  install_steps:
+    - make -C libelf DESTDIR="$DESTDIR" install

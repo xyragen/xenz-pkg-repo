@@ -1,0 +1,19 @@
+build_dependencies:
+  - sys-apps/coreutils
+  - sys-apps/diffutils
+  - sys-apps/findutils
+  - sys-apps/gawk
+  - sys-apps/grep
+  - sys-apps/sed
+  - sys-devel/autoconf
+  - sys-devel/automake
+  - sys-devel/binutils
+  - sys-devel/bison
+  - sys-devel/flex
+  - sys-devel/gcc
+  - sys-devel/gettext
+  - sys-devel/libtool
+  - sys-devel/m4
+  - sys-devel/make
+  - sys-libs/zlib
+runtime_dependencies: []
