@@ -1,0 +1,6 @@
+build_dependencies:
+  - sys-devel/binutils
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-kernel/linux-headers
+runtime_dependencies: []

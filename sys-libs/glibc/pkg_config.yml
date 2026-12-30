@@ -1,0 +1,25 @@
+name: glibc
+version: "2.44"
+release: "1"
+description: GNU C library
+upstream:
+  url: https://sourceware.org/git/glibc.git
+  type: git
+  tag: glibc-2.44
+  commit: c3a3a9808ad3ab4a3336836833f83288b672ccbf
+  submodules: false
+overlay:
+  target_version: "2.44"
+  target_commit: c3a3a9808ad3ab4a3336836833f83288b672ccbf
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - mkdir -p build
+    - case "$CFLAGS" in *-O[1-3sgz]*) ;; *) CFLAGS="$CFLAGS -O2" ;; esac; cd build && CFLAGS="$CFLAGS" libc_cv_slibdir=/usr/lib libc_cv_rtlddir=/usr/lib ../configure --prefix=/usr --libdir=/usr/lib --disable-nls --disable-werror --disable-crypt --enable-kernel=5.4
+    - make -C build
+  install_steps:
+    - make -C build DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
