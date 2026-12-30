@@ -1,0 +1,23 @@
+name: spirv-headers
+version: "1.4.370.0"
+release: "1"
+description: SPIR-V headers from the Khronos Group
+upstream:
+  url: https://github.com/KhronosGroup/SPIRV-Headers.git
+  type: git
+  tag: vulkan-sdk-1.4.370.0
+  commit: fb1379425b16e58dcbdda7be0f8604a7f5cdce78
+  submodules: false
+overlay:
+  target_version: "1.4.370.0"
+  target_commit: fb1379425b16e58dcbdda7be0f8604a7f5cdce78
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+    - cmake --build build --parallel $(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - cmake --install build
