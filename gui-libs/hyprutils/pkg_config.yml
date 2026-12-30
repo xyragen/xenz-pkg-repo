@@ -1,0 +1,23 @@
+name: hyprutils
+version: "0.14.5"
+release: "1"
+description: Utility library used across the Hypr ecosystem
+upstream:
+  url: https://github.com/hyprwm/hyprutils.git
+  type: git
+  tag: v0.14.5
+  commit: 464a0346f0bd421e0c0df68f1200f247dd6a9c0d
+  submodules: false
+overlay:
+  target_version: "0.14.5"
+  target_commit: 464a0346f0bd421e0c0df68f1200f247dd6a9c0d
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib
+    - cmake --build build
+  install_steps:
+    - cmake --install build
