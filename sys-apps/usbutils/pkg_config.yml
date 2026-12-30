@@ -1,0 +1,24 @@
+name: usbutils
+version: "020"
+release: "1"
+description: USB device utilities
+upstream:
+  url: https://github.com/gregkh/usbutils.git
+  type: git
+  tag: v020
+  commit: ed4a892fecd9991e71cfd92a2205336f8c02a73a
+  submodules: false
+overlay:
+  target_version: "020"
+  target_commit: ed4a892fecd9991e71cfd92a2205336f8c02a73a
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --datadir=/usr/share --disable-zlib
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
