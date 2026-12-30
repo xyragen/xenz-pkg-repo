@@ -1,0 +1,24 @@
+name: nftables
+version: "1.1.7"
+release: "1"
+description: nft packet filtering administration tool
+upstream:
+  url: https://git.netfilter.org/nftables.git
+  type: git
+  tag: v1.1.7
+  commit: 8c2f60661c9e8e85869f82db25961b45a8d07554
+  submodules: false
+overlay:
+  target_version: "1.1.7"
+  target_commit: 8c2f60661c9e8e85869f82db25961b45a8d07554
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --disable-man-doc
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install

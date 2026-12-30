@@ -1,0 +1,13 @@
+build_dependencies:
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-devel/autoconf
+  - sys-devel/automake
+  - sys-devel/libtool
+  - sys-devel/gettext
+  - sys-devel/pkgconf
+  - dev-libs/libmnl
+  - dev-libs/libnftnl
+runtime_dependencies:
+  - dev-libs/libmnl
+  - dev-libs/libnftnl
