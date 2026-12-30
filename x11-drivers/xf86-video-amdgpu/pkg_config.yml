@@ -1,0 +1,23 @@
+name: xf86-video-amdgpu
+version: "25.0.0"
+release: "1"
+description: X.Org AMDGPU video driver
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/driver/xf86-video-amdgpu.git
+  type: git
+  tag: xf86-video-amdgpu-25.0.0
+  commit: 69dbd66bce9bb681d7d178257ef93d50ba60ba4b
+  submodules: false
+overlay:
+  target_version: "25.0.0"
+  target_commit: 69dbd66bce9bb681d7d178257ef93d50ba60ba4b
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dsdkdir=/usr/include/xorg -Dxorg-module-dir=/usr/lib/xorg/modules/drivers
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

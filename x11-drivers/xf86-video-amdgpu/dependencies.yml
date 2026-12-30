@@ -1,0 +1,14 @@
+build_dependencies:
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - x11-base/xorg-server
+  - x11-proto/xorgproto
+  - x11-misc/util-macros
+  - sys-libs/libdrm
+  - x11-libs/libpciaccess
+runtime_dependencies:
+  - x11-base/xorg-server
+  - sys-libs/libdrm
+  - x11-libs/libpciaccess
