@@ -1,0 +1,29 @@
+name: gcc
+version: "16.1.0"
+release: "1"
+description: GNU Compiler Collection for C and C++
+upstream:
+  url: https://github.com/gcc-mirror/gcc.git
+  type: git
+  tag: releases/gcc-16.1.0
+  commit: 6afcc4f6da931eb93f3ab001a0dd9650ea71d1ea
+  submodules: false
+overlay:
+  target_version: "16.1.0"
+  target_commit: 6afcc4f6da931eb93f3ab001a0dd9650ea71d1ea
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - mkdir -p build
+    - cd build && ../configure --prefix=/usr --libdir=/usr/lib --enable-languages=c,c++ --disable-multilib --disable-nls --disable-werror --disable-bootstrap --enable-shared --enable-threads=posix --enable-default-pie --enable-default-ssp --with-gmp=/usr --with-mpfr=/usr --with-mpc=/usr --with-isl=/usr
+    - make -C build
+  install_steps:
+    - make -C build DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
+    - if [ -d "$DESTDIR/usr/lib64" ] && [ ! -L "$DESTDIR/usr/lib64" ]; then cp -a "$DESTDIR/usr/lib64/." "$DESTDIR/usr/lib/"; rm -rf "$DESTDIR/usr/lib64"; fi
+    - ln -sf gcc "$DESTDIR/usr/bin/cc"
+    - ln -sf g++ "$DESTDIR/usr/bin/c++"
+    - rm -f "$DESTDIR"/usr/lib/*.la
