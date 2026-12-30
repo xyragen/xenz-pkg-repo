@@ -1,0 +1,24 @@
+name: htop
+version: "3.5.3"
+release: "1"
+description: Interactive process viewer
+upstream:
+  url: https://github.com/htop-dev/htop.git
+  type: git
+  tag: 3.5.3
+  commit: 20882b8ef8271fb49ea0eb74bbfd484e9b0a11d8
+  submodules: false
+overlay:
+  target_version: "3.5.3"
+  target_commit: 20882b8ef8271fb49ea0eb74bbfd484e9b0a11d8
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
