@@ -1,0 +1,22 @@
+name: dmidecode
+version: "3.7"
+release: "1"
+description: DMI/SMBIOS hardware information tool
+upstream:
+  url: https://git.savannah.gnu.org/git/dmidecode.git
+  type: git
+  tag: dmidecode-3-7
+  commit: 21a2ee3ff73e71875d171ed1b9b851afa27aa90b
+  submodules: false
+overlay:
+  target_version: "3.7"
+  target_commit: 21a2ee3ff73e71875d171ed1b9b851afa27aa90b
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
