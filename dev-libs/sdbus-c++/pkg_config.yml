@@ -1,0 +1,23 @@
+name: sdbus-c++
+version: "2.4.0"
+release: "1"
+description: C++ bindings for the D-Bus IPC system
+upstream:
+  url: https://github.com/Kistler-Group/sdbus-cpp.git
+  type: git
+  tag: v2.4.0
+  commit: 83c6786e843795bef1667c178fd387cdafbc5d84
+  submodules: false
+overlay:
+  target_version: "2.4.0"
+  target_commit: 83c6786e843795bef1667c178fd387cdafbc5d84
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DSDBUSCPP_SDBUS_LIB=elogind -DSDBUSCPP_BUILD_DOCS=OFF -DSDBUSCPP_BUILD_CODEGEN=OFF -DSDBUSCPP_BUILD_EXAMPLES=OFF -DSDBUSCPP_BUILD_TESTS=OFF
+    - cmake --build build
+  install_steps:
+    - cmake --install build
