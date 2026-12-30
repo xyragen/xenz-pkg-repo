@@ -17,7 +17,7 @@ build:
   env: {}
   workdir: .
   steps:
-    - meson setup build --prefix=/usr --libdir=lib -Dxorg=true -Dxephyr=false -Dxnest=false -Dxvfb=true -Dxwin=false -Dxquartz=false -Dglamor=false -Dglx=false -Dglx_dri=false -Ddri1=false -Ddri2=false -Ddri3=false -Ddocs=false -Ddevel-docs=false -Ddocs-pdf=false -Dsystemd_notify=false -Dsystemd_logind=false -Dsha1=libcrypto
+    - meson setup build --prefix=/usr --libdir=lib -Dxorg=true -Dxephyr=false -Dxnest=false -Dxvfb=true -Dxwin=false -Dxquartz=false -Dglamor=true -Dglx=false -Dglx_dri=false -Ddri1=false -Ddri2=true -Ddri3=true -Ddocs=false -Ddevel-docs=false -Ddocs-pdf=false -Dsystemd_notify=false -Dsystemd_logind=false -Dsha1=libcrypto
     - meson compile -C build
   install_steps:
     - meson install -C build

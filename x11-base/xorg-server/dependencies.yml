@@ -1,5 +1,6 @@
 build_dependencies:
   - dev-libs/glib
+  - dev-libs/libepoxy
   - sys-apps/dbus
   - sys-apps/eudev
   - sys-devel/gcc
@@ -7,6 +8,7 @@ build_dependencies:
   - sys-devel/ninja
   - sys-devel/pkgconf
   - sys-libs/libdrm
+  - media-libs/mesa
   - sys-libs/openssl
   - x11-apps/xkbcomp
   - x11-libs/libfontenc
@@ -26,7 +28,9 @@ build_dependencies:
   - x11-misc/xkeyboard-config
   - x11-proto/xorgproto
 runtime_dependencies:
+  - dev-libs/libepoxy
   - media-libs/freetype
+  - media-libs/mesa
   - sys-apps/eudev
   - sys-libs/libdrm
   - sys-libs/openssl
