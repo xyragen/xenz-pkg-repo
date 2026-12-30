@@ -1,0 +1,23 @@
+name: gtkmm
+version: "3.24.11"
+release: "1"
+description: C++ bindings for GTK 3
+upstream:
+  url: https://gitlab.gnome.org/GNOME/gtkmm.git
+  type: git
+  tag: 3.24.11
+  commit: b27c9d6b77903035b336e3dfad041718de1ecf59
+  submodules: false
+overlay:
+  target_version: "3.24.11"
+  target_commit: b27c9d6b77903035b336e3dfad041718de1ecf59
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dmaintainer-mode=false -Dbuild-documentation=false -Dbuild-demos=false -Dbuild-tests=false -Dbuild-x11-api=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
