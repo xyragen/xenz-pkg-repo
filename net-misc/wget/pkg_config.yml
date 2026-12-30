@@ -1,0 +1,24 @@
+name: wget
+version: "1.24.5"
+release: "1"
+description: Network file downloader
+upstream:
+  url: https://github.com/mirror/wget.git
+  type: git
+  tag: v1.24.5
+  commit: dad28423c622b66994e871ea6bd17e8124a63962
+  submodules: false
+overlay:
+  target_version: "1.24.5"
+  target_commit: dad28423c622b66994e871ea6bd17e8124a63962
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls --with-ssl=openssl
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
