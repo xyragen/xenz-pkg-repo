@@ -1,0 +1,23 @@
+name: pangomm
+version: "2.46.4"
+release: "1"
+description: C++ bindings for Pango
+upstream:
+  url: https://gitlab.gnome.org/GNOME/pangomm.git
+  type: git
+  tag: 2.46.4
+  commit: 13629c78e2b3ed106bd3b3fbee3522e11bafd559
+  submodules: false
+overlay:
+  target_version: "2.46.4"
+  target_commit: 13629c78e2b3ed106bd3b3fbee3522e11bafd559
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dmaintainer-mode=false -Dbuild-documentation=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

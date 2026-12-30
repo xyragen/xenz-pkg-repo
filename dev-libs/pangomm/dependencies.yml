@@ -1,0 +1,14 @@
+build_dependencies:
+  - dev-libs/cairomm
+  - dev-libs/glibmm
+  - media-libs/cairo
+  - media-libs/pango
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+runtime_dependencies:
+  - dev-libs/cairomm
+  - dev-libs/glibmm
+  - media-libs/cairo
+  - media-libs/pango
