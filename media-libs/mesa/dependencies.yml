@@ -1,5 +1,6 @@
 build_dependencies:
   - dev-lang/python
+  - dev-libs/libelf
   - sys-libs/expat
   - sys-devel/llvm
   - gui-libs/wayland
@@ -12,6 +13,7 @@ build_dependencies:
   - sys-libs/zlib
   - sys-libs/zstd
 runtime_dependencies:
+  - dev-libs/libelf
   - sys-libs/expat
   - sys-devel/llvm
   - gui-libs/wayland
