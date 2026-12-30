@@ -1,0 +1,24 @@
+build_dependencies:
+  - dev-libs/libxml2
+  - gui-libs/hyprutils
+  - media-libs/cairo
+  - media-libs/libjpeg-turbo
+  - media-libs/libpng
+  - media-libs/libwebp
+  - media-libs/pango
+  - sys-apps/file
+  - sys-devel/cmake
+  - sys-devel/gcc
+  - sys-devel/ninja
+  - sys-libs/libdrm
+  - x11-libs/pixman
+runtime_dependencies:
+  - gui-libs/hyprutils
+  - media-libs/cairo
+  - media-libs/libjpeg-turbo
+  - media-libs/libpng
+  - media-libs/libwebp
+  - media-libs/pango
+  - sys-apps/file
+  - sys-libs/libdrm
+  - x11-libs/pixman

@@ -1,0 +1,25 @@
+name: hyprgraphics
+version: "0.9.0"
+release: "1"
+description: Graphics utilities for the Hypr ecosystem
+upstream:
+  url: https://github.com/hyprwm/hyprgraphics.git
+  type: git
+  tag: v0.9.0
+  commit: 675804ec7b4f7f72035b6fe67942e2c4334eeb65
+  submodules: false
+overlay:
+  target_version: "0.9.0"
+  target_commit: 675804ec7b4f7f72035b6fe67942e2c4334eeb65
+  patches:
+    - file: 0001-hyprgraphics-disable-svg-gif.patch
+      sha256: 9a23b915ff7b3d8c275560ece087935bda49dcdc0ca1229266e2080e3829cdbd
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib
+    - cmake --build build
+  install_steps:
+    - cmake --install build

@@ -1,0 +1,427 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 320864b..92d44ba 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -62,10 +62,8 @@ pkg_check_modules(
+   libwebp
+   libwebpdemux
+   libmagic
+-  libpng
+-  librsvg-2.0)
++  libpng)
+ 
+-find_package(GIF REQUIRED)
+ 
+ pkg_check_modules(
+   JXL
+@@ -97,7 +95,7 @@ endif()
+ # Build the pkg-config Requires.private list, only advertising optional deps
+ # that were actually found and linked, so downstream pkg-config resolution
+ # does not fail on systems where e.g. libheif / libjxl are absent.
+-set(HYPRGRAPHICS_PRIVATE_REQUIRES "libdrm pixman-1 libpng libjpeg libwebp libwebpdemux librsvg-2.0 libmagic")
++set(HYPRGRAPHICS_PRIVATE_REQUIRES "libdrm pixman-1 libpng libjpeg libwebp libwebpdemux libmagic")
+ if(JXL_FOUND)
+   string(APPEND HYPRGRAPHICS_PRIVATE_REQUIRES " libjxl libjxl_cms libjxl_threads")
+ endif()
+@@ -114,7 +112,7 @@ target_include_directories(
+   PRIVATE "./src")
+ set_target_properties(hyprgraphics PROPERTIES VERSION ${HYPRGRAPHICS_VERSION}
+                                               SOVERSION 8)
+-target_link_libraries(hyprgraphics PkgConfig::deps GIF::GIF)
++target_link_libraries(hyprgraphics PkgConfig::deps)
+ if(JXL_FOUND)
+   target_link_libraries(hyprgraphics PkgConfig::JXL)
+ endif()
+diff --git a/src/image/formats/Gif.cpp b/src/image/formats/Gif.cpp
+index cca0de8..4a2f0db 100644
+--- a/src/image/formats/Gif.cpp
++++ b/src/image/formats/Gif.cpp
+@@ -1,278 +1,33 @@
+ #include "Gif.hpp"
+ 
+-#include <algorithm>
+-#include <cstring>
+-#include <format>
+-#include <gif_lib.h>
+-
+ using namespace GIF;
+-using namespace std::chrono_literals;
+-
+-constexpr int MAX_DIMENSION = 32767; // cairo's limit
+-
+-struct SRect {
+-    size_t x0 = 0, y0 = 0, x1 = 0, y1 = 0;
+-};
+-
+-static std::string gifError(int code) {
+-    const char* str = GifErrorString(code);
+-    return str ? str : "unknown error";
+-}
+-
+-// the part of the frame that's on the canvas
+-static SRect visibleRect(const SFrameInfo& frame, size_t width, size_t height) {
+-    return {
+-        .x0 = std::min<size_t>(frame.x, width),
+-        .y0 = std::min<size_t>(frame.y, height),
+-        .x1 = std::min<size_t>(frame.x + frame.w, width),
+-        .y1 = std::min<size_t>(frame.y + frame.h, height),
+-    };
+-}
+-
+-static bool skipImageData(GifFileType* gif) {
+-    GifByteType* block = nullptr;
+-
+-    do {
+-        if (DGifGetCodeNext(gif, &block) != GIF_OK)
+-            return false;
+-    } while (block);
+-
+-    return true;
+-}
+-
+-// reads the extension, updating gcb and loops if it's one of theirs
+-static bool readExtension(GifFileType* gif, GraphicsControlBlock& gcb, size_t& loops) {
+-    int          code = 0;
+-    GifByteType* ext  = nullptr;
+-
+-    if (DGifGetExtension(gif, &code, &ext) != GIF_OK)
+-        return false;
+-
+-    if (code == GRAPHICS_EXT_FUNC_CODE && ext)
+-        DGifExtensionToGCB(ext[0], ext + 1, &gcb);
+-
+-    const bool NETSCAPE = code == APPLICATION_EXT_FUNC_CODE && ext && ext[0] == 11 && std::memcmp(ext + 1, "NETSCAPE2.0", 11) == 0;
+-
+-    while (ext) {
+-        if (DGifGetExtensionNext(gif, &ext) != GIF_OK)
+-            return false;
+-
+-        // the gif plays once, and then repeats this many times
+-        if (NETSCAPE && ext && ext[0] >= 3 && ext[1] == 1) {
+-            const size_t REPEATS = ext[2] | (ext[3] << 8);
+-            loops                = REPEATS == 0 ? 0 : REPEATS + 1;
+-        }
+-    }
+-
+-    return true;
+-}
+-
+-namespace GIF {
+-    int readGif(GifFileType* gif, uint8_t* dst, int len) {
+-        auto*      self = sc<CDecoder*>(gif->UserData);
+-        const auto N    = std::min<size_t>(std::max(len, 0), self->m_data.size() - self->m_pos);
+-
+-        std::memcpy(dst, self->m_data.data() + self->m_pos, N);
+-        self->m_pos += N;
+-
+-        return N;
+-    }
+-}
+ 
+ CDecoder::CDecoder(std::span<const uint8_t> data) : m_data(data) {
+     ;
+ }
+ 
+-CDecoder::~CDecoder() {
+-    if (m_gif)
+-        DGifCloseFile(m_gif, nullptr);
+-}
++CDecoder::~CDecoder() = default;
+ 
+ std::expected<UP<CDecoder>, std::string> CDecoder::create(std::span<const uint8_t> data) {
+-    auto decoder = UP<CDecoder>(new CDecoder(data));
+-    int  error   = 0;
+-
+-    decoder->m_gif = DGifOpen(decoder.get(), readGif, &error);
+-    if (!decoder->m_gif)
+-        return std::unexpected(std::format("loading gif: {}", gifError(error)));
+-
+-    if (decoder->m_gif->SWidth <= 0 || decoder->m_gif->SHeight <= 0 || decoder->m_gif->SWidth > MAX_DIMENSION || decoder->m_gif->SHeight > MAX_DIMENSION)
+-        return std::unexpected("loading gif: invalid canvas size");
+-
+-    decoder->m_width  = decoder->m_gif->SWidth;
+-    decoder->m_height = decoder->m_gif->SHeight;
+-
+-    decoder->index();
+-
+-    if (decoder->m_frames.empty())
+-        return std::unexpected(std::format("loading gif: no frames ({})", gifError(decoder->m_gif->Error)));
+-
+-    decoder->m_canvas.resize(decoder->m_width * decoder->m_height);
+-
+-    return decoder;
+-}
+-
+-void CDecoder::index() {
+-    const GraphicsControlBlock DEFAULT_GCB = {
+-        .DisposalMode     = DISPOSAL_UNSPECIFIED,
+-        .UserInputFlag    = false,
+-        .DelayTime        = 0,
+-        .TransparentColor = NO_TRANSPARENT_COLOR,
+-    };
+-
+-    GraphicsControlBlock gcb  = DEFAULT_GCB;
+-    GifRecordType        type = UNDEFINED_RECORD_TYPE;
+-
+-    // stop at the first error, truncated gifs are common and should still show what they have
+-    while (DGifGetRecordType(m_gif, &type) == GIF_OK && type != TERMINATE_RECORD_TYPE) {
+-        if (type == EXTENSION_RECORD_TYPE) {
+-            if (!readExtension(m_gif, gcb, m_loops))
+-                return;
+-
+-            continue;
+-        }
+-
+-        const size_t OFFSET = m_pos;
+-
+-        if (DGifGetImageHeader(m_gif) != GIF_OK || !skipImageData(m_gif))
+-            return;
+-
+-        if (!m_gif->Image.ColorMap && !m_gif->SColorMap)
+-            return;
+-
+-        m_frames.emplace_back(SFrameInfo{
+-            .offset = OFFSET,
+-            .x      = m_gif->Image.Left,
+-            .y      = m_gif->Image.Top,
+-            .w      = m_gif->Image.Width,
+-            .h      = m_gif->Image.Height,
+-            // browsers bump tiny delays to 100ms, and many gifs rely on that
+-            .duration    = gcb.DelayTime <= 1 ? 100ms : std::chrono::milliseconds{gcb.DelayTime * 10},
+-            .disposal    = gcb.DisposalMode,
+-            .transparent = gcb.TransparentColor,
+-        });
+-
+-        // a gcb only applies to the image right after it
+-        gcb = DEFAULT_GCB;
+-    }
+-}
+-
+-std::expected<void, std::string> CDecoder::draw(size_t frame) {
+-    const auto& FRAME = m_frames[frame];
+-
+-    m_pos = FRAME.offset;
+-    if (DGifGetImageHeader(m_gif) != GIF_OK)
+-        return std::unexpected(std::format("decoding gif: {}", gifError(m_gif->Error)));
+-
+-    const auto* MAP  = m_gif->Image.ColorMap ? m_gif->Image.ColorMap : m_gif->SColorMap;
+-    const auto  RECT = visibleRect(FRAME, m_width, m_height);
+-
+-    if (FRAME.disposal == DISPOSE_PREVIOUS) {
+-        m_backup.resize(m_canvas.size());
+-        std::copy(m_canvas.begin() + (RECT.y0 * m_width), m_canvas.begin() + (RECT.y1 * m_width), m_backup.begin() + (RECT.y0 * m_width));
+-    }
+-
+-    constexpr int             INTERLACED_START[] = {0, 4, 2, 1};
+-    constexpr int             INTERLACED_STEP[]  = {8, 8, 4, 2};
+-    const int                 PASSES             = m_gif->Image.Interlace ? 4 : 1;
+-
+-    std::vector<GifPixelType> line(FRAME.w);
+-
+-    for (int pass = 0; pass < PASSES; ++pass) {
+-        const int START = m_gif->Image.Interlace ? INTERLACED_START[pass] : 0;
+-        const int STEP  = m_gif->Image.Interlace ? INTERLACED_STEP[pass] : 1;
+-
+-        for (int row = START; row < FRAME.h; row += STEP) {
+-            if (DGifGetLine(m_gif, line.data(), FRAME.w) != GIF_OK)
+-                return std::unexpected(std::format("decoding gif: {}", gifError(m_gif->Error)));
+-
+-            const size_t Y = FRAME.y + row;
+-            if (Y >= RECT.y1)
+-                continue;
+-
+-            for (size_t x = RECT.x0; x < RECT.x1; ++x) {
+-                const int INDEX = line[x - FRAME.x];
+-
+-                if (INDEX == FRAME.transparent || INDEX >= MAP->ColorCount)
+-                    continue;
+-
+-                const auto& COLOR = MAP->Colors[INDEX];
+-
+-                // ARGB8888 on little endian, and these are opaque, so premultiplying is a no-op
+-                m_canvas[(Y * m_width) + x] = 0xFF000000 | (COLOR.Red << 16) | (COLOR.Green << 8) | COLOR.Blue;
+-            }
+-        }
+-    }
+-
+-    return {};
+-}
+-
+-void CDecoder::dispose(size_t frame) {
+-    const auto& FRAME = m_frames[frame];
+-
+-    if (FRAME.disposal != DISPOSE_BACKGROUND && FRAME.disposal != DISPOSE_PREVIOUS)
+-        return;
+-
+-    const auto RECT = visibleRect(FRAME, m_width, m_height);
+-
+-    for (size_t y = RECT.y0; y < RECT.y1; ++y) {
+-        const auto ROW = (y * m_width);
+-
+-        // like browsers, dispose to transparent rather than the background color
+-        if (FRAME.disposal == DISPOSE_BACKGROUND)
+-            std::fill(m_canvas.begin() + ROW + RECT.x0, m_canvas.begin() + ROW + RECT.x1, 0);
+-        else
+-            std::copy(m_backup.begin() + ROW + RECT.x0, m_backup.begin() + ROW + RECT.x1, m_canvas.begin() + ROW + RECT.x0);
+-    }
+-}
+-
+-void CDecoder::reset() {
+-    std::ranges::fill(m_canvas, 0);
+-    m_next = 0;
+-}
+-
+-std::expected<SP<Hyprgraphics::CPixelBuffer>, std::string> CDecoder::decode(size_t frame) {
+-    if (frame >= m_frames.size())
+-        return std::unexpected("decoding gif: frame out of range");
+-
+-    if (frame + 1 < m_next)
+-        reset();
+-
+-    while (m_next <= frame) {
+-        if (m_next > 0)
+-            dispose(m_next - 1);
+-
+-        if (const auto RET = draw(m_next); !RET) {
+-            reset();
+-            return std::unexpected(RET.error());
+-        }
+-
+-        ++m_next;
+-    }
+-
+-    std::vector<uint8_t> bytes(m_canvas.size() * sizeof(uint32_t));
+-    std::memcpy(bytes.data(), m_canvas.data(), bytes.size());
+-
+-    auto pixels = Hyprgraphics::CPixelBuffer::create(std::move(bytes), size(), Hyprgraphics::PIXEL_FORMAT_ARGB8888);
+-
+-    if (!pixels)
+-        return std::unexpected("decoding gif: " + pixels.error());
+-
+-    return pixels;
++    return std::unexpected("gif: GIF support is disabled in this build");
+ }
+ 
+ Hyprutils::Math::Vector2D CDecoder::size() const {
+-    return {sc<double>(m_width), sc<double>(m_height)};
++    return {};
+ }
+ 
+ size_t CDecoder::frameCount() const {
+-    return m_frames.size();
++    return 0;
+ }
+ 
+ size_t CDecoder::loopCount() const {
+-    return m_loops;
++    return 0;
+ }
+ 
+ std::chrono::milliseconds CDecoder::duration(size_t frame) const {
+-    return frame < m_frames.size() ? m_frames[frame].duration : 0ms;
++    return std::chrono::milliseconds{0};
++}
++
++std::expected<SP<Hyprgraphics::CPixelBuffer>, std::string> CDecoder::decode(size_t frame) {
++    return std::unexpected("gif: GIF support is disabled in this build");
+ }
+diff --git a/src/image/formats/Svg.cpp b/src/image/formats/Svg.cpp
+index f4da660..db364eb 100644
+--- a/src/image/formats/Svg.cpp
++++ b/src/image/formats/Svg.cpp
+@@ -1,9 +1,6 @@
+ #include "Svg.hpp"
+ #include "../../helpers/Memory.hpp"
+-#include <filesystem>
+-#include <fstream>
+-#include <librsvg/rsvg.h>
+-#include <hyprutils/utils/ScopeGuard.hpp>
++#include <hyprutils/math/Vector2D.hpp>
+ #include <hyprutils/string/String.hpp>
+ 
+ using namespace Hyprgraphics;
+@@ -11,82 +8,10 @@ using namespace Hyprutils::Utils;
+ using namespace Hyprutils::Math;
+ using namespace Hyprutils::String;
+ 
+-static std::optional<std::string> readFileAsString(const std::string& path) {
+-    std::error_code ec;
+-
+-    if (!std::filesystem::exists(path, ec) || ec)
+-        return std::nullopt;
+-
+-    std::ifstream file(path);
+-    if (!file.good())
+-        return std::nullopt;
+-
+-    return trim(std::string((std::istreambuf_iterator<char>(file)), (std::istreambuf_iterator<char>())));
+-}
+-
+-static bool applyStylesheet(RsvgHandle* handle, const std::optional<std::string>& stylesheet) {
+-    if (!stylesheet)
+-        return true;
+-
+-    GError*    error = nullptr;
+-    const bool OK    = rsvg_handle_set_stylesheet(handle, rc<const guint8*>(stylesheet->data()), stylesheet->size(), &error);
+-
+-    if (error)
+-        g_error_free(error);
+-
+-    return OK;
+-}
+-
+ std::expected<SP<CPixelBuffer>, std::string> SVG::decode(const std::string& path, const Vector2D& size, const std::optional<std::string>& stylesheet) {
+-    if (!std::filesystem::exists(path))
+-        return std::unexpected("loading svg: file doesn't exist");
+-
+-    const auto FILE = readFileAsString(path);
+-
+-    if (!FILE)
+-        return std::unexpected("loading svg: file doesn't exist / inaccessible");
+-
+-    return decode(std::span{rc<const uint8_t*>(FILE->data()), FILE->size()}, size, stylesheet);
++    return std::unexpected("loading svg: SVG support is disabled in this build");
+ }
+ 
+ std::expected<SP<CPixelBuffer>, std::string> SVG::decode(std::span<const uint8_t> data, const Vector2D& size, const std::optional<std::string>& stylesheet) {
+-    if (size.x < 1 || size.y < 1)
+-        return std::unexpected("loading svg: invalid size");
+-
+-    auto pixels = CPixelBuffer::create(size);
+-    if (!pixels)
+-        return std::unexpected("loading svg: " + pixels.error());
+-
+-    GError*     error  = nullptr;
+-    RsvgHandle* handle = rsvg_handle_new_from_data(data.data(), data.size(), &error);
+-
+-    if (!handle) {
+-        if (error)
+-            g_error_free(error);
+-
+-        return std::unexpected("loading svg: rsvg failed to read data");
+-    }
+-
+-    CScopeGuard x([handle] { g_object_unref(handle); });
+-
+-    if (!applyStylesheet(handle, stylesheet))
+-        return std::unexpected("loading svg: rsvg failed to parse the stylesheet");
+-
+-    // rsvg can only draw with cairo, have it draw into our pixels
+-    const auto          SURFACE = surfaceOf(*pixels);
+-    const auto          CAIRO   = cairo_create(SURFACE);
+-    const RsvgRectangle RECT    = {0, 0, size.x, size.y};
+-    const bool          OK      = rsvg_handle_render_document(handle, CAIRO, &RECT, &error);
+-
+-    cairo_destroy(CAIRO);
+-    cairo_surface_flush(SURFACE);
+-    cairo_surface_destroy(SURFACE);
+-
+-    if (error)
+-        g_error_free(error);
+-
+-    if (!OK)
+-        return std::unexpected("loading svg: rsvg failed to render");
+-
+-    return pixels;
++    return std::unexpected("loading svg: SVG support is disabled in this build");
+ }
