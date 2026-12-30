@@ -1,0 +1,24 @@
+name: libusb
+version: "1.0.30"
+release: "1"
+description: USB access library
+upstream:
+  url: https://github.com/libusb/libusb.git
+  type: git
+  tag: v1.0.30
+  commit: 87a55632db62c9bdc58cd31d3ccfa673f1bb017f
+  submodules: false
+overlay:
+  target_version: "1.0.30"
+  target_commit: 87a55632db62c9bdc58cd31d3ccfa673f1bb017f
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static --disable-udev
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
