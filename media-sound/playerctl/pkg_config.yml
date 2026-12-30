@@ -1,0 +1,23 @@
+name: playerctl
+version: "2.4.1"
+release: "1"
+description: Media player controller library and command line tool
+upstream:
+  url: https://github.com/altdesktop/playerctl.git
+  type: git
+  tag: v2.4.1
+  commit: e5304e9dc9a0c0c32b3689c3f141cf266d27f59c
+  submodules: false
+overlay:
+  target_version: "2.4.1"
+  target_commit: e5304e9dc9a0c0c32b3689c3f141cf266d27f59c
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dgtk-doc=false -Dintrospection=disabled -Dbash-completions=false -Dzsh-completions=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
