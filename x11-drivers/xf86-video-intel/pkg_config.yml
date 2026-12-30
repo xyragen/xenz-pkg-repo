@@ -1,0 +1,24 @@
+name: xf86-video-intel
+version: "2.99.917"
+release: "1"
+description: X.Org Intel video driver
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/driver/xf86-video-intel.git
+  type: git
+  tag: 2.99.917
+  commit: baec802b21387d04aebb10ac29e719a1800c5aa0
+  submodules: false
+overlay:
+  target_version: "2.99.917"
+  target_commit: baec802b21387d04aebb10ac29e719a1800c5aa0
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --with-xorg-module-dir=/usr/lib/xorg/modules/drivers
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
