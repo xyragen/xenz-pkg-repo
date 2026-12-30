@@ -1,0 +1,24 @@
+name: sysstat
+version: "12.8.1"
+release: "1"
+description: System performance reporting tools
+upstream:
+  url: https://github.com/sysstat/sysstat.git
+  type: git
+  tag: v12.8.1
+  commit: a0929c04249a015a924399e87a3fd06045d81846
+  submodules: false
+overlay:
+  target_version: "12.8.1"
+  target_commit: a0929c04249a015a924399e87a3fd06045d81846
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
