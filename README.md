@@ -399,3 +399,12 @@ package (`grub`); `x11-misc/util-macros`, `xkeyboard-config`; `x11-base/xorg-ser
 `libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`, `popt`,
 `glibc`, `gmp`, `isl`, `mpc`, `mpfr`, `readline`, `sqlite`, `xz`, `zlib`, and
 `zstd`).
+
+The native toolchain recipes are `sys-devel/binutils` 2.45.1, `sys-libs/glibc`
+2.44, and `sys-devel/gcc` 16.1.0. The stage-one bootstrap recipes are
+`sys-devel/binutils-bootstrap` 2.45.1 and `sys-devel/gcc-bootstrap` 16.1.0.
+The bootstrap recipes build with the seed compiler and install into the target
+root. `gcc-bootstrap` is a C-only stage-one compiler configured with
+`--without-headers` and `--with-newlib`, so it builds glibc against the target
+Linux headers. The final glibc, binutils, and gcc recipes then build with the
+target root's compiler using `xenz pkg --install --chroot`.
