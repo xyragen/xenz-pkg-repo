@@ -1,0 +1,24 @@
+name: libsigc++
+version: "2.10.8"
+release: "1"
+description: Typesafe callback system for C++
+upstream:
+  url: https://github.com/libsigcplusplus/libsigcplusplus.git
+  type: git
+  tag: 2.10.8
+  commit: 4bb3060056adeba0bf3be0ddf5e5c9f0d9d5b29a
+  submodules: false
+overlay:
+  target_version: "2.10.8"
+  target_commit: 4bb3060056adeba0bf3be0ddf5e5c9f0d9d5b29a
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ACLOCAL_PATH="$PKG_CONFIG_SYSROOT_DIR/usr/share/aclocal" ./autogen.sh --prefix=/usr --libdir=/usr/lib --disable-static
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR"/usr/lib/*.la
