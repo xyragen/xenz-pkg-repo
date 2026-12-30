@@ -17,7 +17,8 @@ build:
   env: {}
   workdir: .
   steps:
-    - ACLOCAL_PATH="$PKG_CONFIG_SYSROOT_DIR/usr/share/aclocal" autoreconf -fi
+    - mkdir -p m4 && cp "$PKG_CONFIG_SYSROOT_DIR/usr/share/aclocal/xorg-macros.m4" m4/
+    - autoreconf -fi
     - ./configure --prefix=/usr --libdir=/usr/lib --with-xorg-module-dir=/usr/lib/xorg/modules/drivers --enable-kms-only
     - make -j$(getconf _NPROCESSORS_ONLN)
   install_steps:
