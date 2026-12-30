@@ -1,0 +1,23 @@
+name: fmt
+version: "11.2.0"
+release: "1"
+description: Modern formatting library for C++
+upstream:
+  url: https://github.com/fmtlib/fmt.git
+  type: git
+  tag: 11.2.0
+  commit: 40626af88bd7df9a5fb80be7b25ac85b122d6c21
+  submodules: false
+overlay:
+  target_version: "11.2.0"
+  target_commit: 40626af88bd7df9a5fb80be7b25ac85b122d6c21
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DFMT_DOC=OFF -DFMT_TEST=OFF
+    - cmake --build build
+  install_steps:
+    - cmake --install build
