@@ -1,0 +1,10 @@
+build_dependencies:
+  - gui-libs/gtk-layer-shell
+  - gui-libs/gtk3
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+runtime_dependencies:
+  - gui-libs/gtk-layer-shell
+  - gui-libs/gtk3

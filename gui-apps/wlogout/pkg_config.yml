@@ -1,0 +1,23 @@
+name: wlogout
+version: "1.2.2"
+release: "1"
+description: Wayland logout menu
+upstream:
+  url: https://github.com/ArtsyMacaw/wlogout.git
+  type: git
+  tag: 1.2.2
+  commit: 2db390f3bb1f57e73b3172a7c24f4c1fe35c0c96
+  submodules: false
+overlay:
+  target_version: "1.2.2"
+  target_commit: 2db390f3bb1f57e73b3172a7c24f4c1fe35c0c96
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dman-pages=disabled -Dzsh-completions=false -Dbash-completions=false -Dfish-completions=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
