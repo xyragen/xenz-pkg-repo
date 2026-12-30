@@ -1,0 +1,23 @@
+name: wl-clipboard
+version: "2.3.0"
+release: "1"
+description: Command line copy and paste utilities for Wayland
+upstream:
+  url: https://github.com/bugaevc/wl-clipboard.git
+  type: git
+  tag: v2.3.0
+  commit: 67a7b937895bceec1ae5ccebb10216f63f70ca1b
+  submodules: false
+overlay:
+  target_version: "2.3.0"
+  target_commit: 67a7b937895bceec1ae5ccebb10216f63f70ca1b
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dprotocols=enabled -Dzshcompletiondir=no -Dfishcompletiondir=no
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
