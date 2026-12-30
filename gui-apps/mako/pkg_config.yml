@@ -1,0 +1,23 @@
+name: mako
+version: "1.11.0"
+release: "1"
+description: Lightweight notification daemon for Wayland
+upstream:
+  url: https://github.com/emersion/mako.git
+  type: git
+  tag: v1.11.0
+  commit: 91c6b799855762ad1eb8b4498967c270a339be0c
+  submodules: false
+overlay:
+  target_version: "1.11.0"
+  target_commit: 91c6b799855762ad1eb8b4498967c270a339be0c
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dsd-bus-provider=libelogind -Dicons=enabled -Dman-pages=disabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
