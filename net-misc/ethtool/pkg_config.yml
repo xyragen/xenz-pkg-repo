@@ -1,0 +1,24 @@
+name: ethtool
+version: "7.2"
+release: "1"
+description: Query and control Ethernet devices
+upstream:
+  url: https://git.kernel.org/pub/scm/network/ethtool/ethtool.git
+  type: git
+  tag: v7.2
+  commit: d54c8bd1d0da950280a34484026f3b3b7bdf9a19
+  submodules: false
+overlay:
+  target_version: "7.2"
+  target_commit: d54c8bd1d0da950280a34484026f3b3b7bdf9a19
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
