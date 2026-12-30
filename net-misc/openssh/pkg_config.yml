@@ -1,0 +1,24 @@
+name: openssh
+version: "10.7p2"
+release: "1"
+description: OpenSSH secure shell client and server
+upstream:
+  url: https://github.com/openssh/openssh-portable.git
+  type: git
+  tag: V_10_7_P2
+  commit: 5e40d7ea67ed844661e51539d169c20f6c8cfc07
+  submodules: false
+overlay:
+  target_version: "10.7p2"
+  target_commit: 5e40d7ea67ed844661e51539d169c20f6c8cfc07
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc/ssh --libexecdir=/usr/lib/ssh --with-privsep-path=/var/empty --with-pam
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
