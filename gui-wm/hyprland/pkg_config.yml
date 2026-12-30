@@ -18,6 +18,8 @@ overlay:
       sha256: 746cf3a0cb875f0b1fab7b7e0eccac927b7813cfa14cde0c7ec3b86bfc8acd5f
     - file: 0003-hyprland-replace-ranges-starts-with.patch
       sha256: edcd7e09d01309c7fc0d90414e77603e329a9b587dcdba512ce54f521a09f329
+    - file: 0004-hyprland-replace-string-subview.patch
+      sha256: 8a1f7c5950eaa7612f8629688179909ad37dc5d10495acbc81158f13c442d6f9
   strip_paths: []
 build:
   env: {}
