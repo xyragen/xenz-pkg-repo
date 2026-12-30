@@ -17,7 +17,7 @@ build:
   env: {}
   workdir: .
   steps:
-    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dpython=disabled -Ddocs=disabled -Dschematron=disabled -Dhttp=disabled -Dicu=disabled -Dzlib=enabled
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dpython=disabled -Ddocs=disabled -Dhttp=disabled -Dicu=disabled -Dzlib=enabled
     - meson compile -C build
   install_steps:
     - meson install -C build
