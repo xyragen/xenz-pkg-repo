@@ -1,0 +1,23 @@
+name: waybar
+version: "0.16.0"
+release: "1"
+description: Highly customizable Wayland layer bar
+upstream:
+  url: https://github.com/Alexays/Waybar.git
+  type: git
+  tag: 0.16.0
+  commit: 1b6b8026a20a1c12a0a97c3c017631c0324b9991
+  submodules: false
+overlay:
+  target_version: "0.16.0"
+  target_commit: 1b6b8026a20a1c12a0a97c3c017631c0324b9991
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dtests=disabled -Dman-pages=disabled -Ddbusmenu-gtk=disabled -Dupower_glib=disabled -Dmpd=disabled -Dpulseaudio=disabled -Djack=disabled -Dcava=disabled -Dgps=disabled -Dwwan=disabled -Dsndio=disabled -Dsystemd=disabled -Dlogind=disabled -Dmpris=enabled -Dpipewire=enabled -Dwireplumber=disabled -Dlibinput=enabled -Dlibnl=enabled -Dlibudev=enabled -Dlibevdev=enabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

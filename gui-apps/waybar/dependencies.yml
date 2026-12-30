@@ -1,0 +1,35 @@
+build_dependencies:
+  - dev-libs/fmt
+  - dev-libs/jsoncpp
+  - dev-libs/libevdev
+  - dev-libs/libinput
+  - dev-libs/libnl
+  - dev-libs/libsigc++
+  - dev-libs/spdlog
+  - gui-libs/gtk-layer-shell
+  - gui-libs/gtkmm
+  - gui-libs/wayland
+  - gui-libs/wayland-protocols
+  - media-sound/pipewire
+  - media-sound/playerctl
+  - sys-apps/eudev
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - x11-libs/libxkbcommon
+runtime_dependencies:
+  - dev-libs/fmt
+  - dev-libs/jsoncpp
+  - dev-libs/libevdev
+  - dev-libs/libinput
+  - dev-libs/libnl
+  - dev-libs/libsigc++
+  - dev-libs/spdlog
+  - gui-libs/gtk-layer-shell
+  - gui-libs/gtkmm
+  - gui-libs/wayland
+  - media-sound/pipewire
+  - media-sound/playerctl
+  - sys-apps/eudev
+  - x11-libs/libxkbcommon
