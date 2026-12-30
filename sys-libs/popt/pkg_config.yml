@@ -1,0 +1,24 @@
+name: popt
+version: "1.19"
+release: "1"
+description: Command line option parsing library
+upstream:
+  url: https://github.com/rpm-software-management/popt.git
+  type: git
+  tag: popt-1.19-release
+  commit: 916e61045d268f7e37ade5ec047eb77e8299e6ad
+  submodules: false
+overlay:
+  target_version: "1.19"
+  target_commit: 916e61045d268f7e37ade5ec047eb77e8299e6ad
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./autogen.sh
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls --disable-static
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
