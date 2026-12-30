@@ -1,0 +1,23 @@
+name: hyprland-protocols
+version: "0.8.0"
+release: "1"
+description: Wayland protocol extensions for Hyprland
+upstream:
+  url: https://github.com/hyprwm/hyprland-protocols.git
+  type: git
+  tag: v0.8.0
+  commit: 044a434ec371f985655389bcef09286b1af3d77c
+  submodules: false
+overlay:
+  target_version: "0.8.0"
+  target_commit: 044a434ec371f985655389bcef09286b1af3d77c
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib
+    - cmake --build build
+  install_steps:
+    - cmake --install build
