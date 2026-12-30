@@ -3,7 +3,7 @@ version: "1.14.5"
 release: "1"
 description: C++ bindings for Cairo
 upstream:
-  url: https://gitlab.gnome.org/GNOME/cairomm.git
+  url: https://gitlab.freedesktop.org/cairo/cairomm.git
   type: git
   tag: 1.14.5
   commit: 669e87a460bca3fa8d57cdaeac70bff183636354
