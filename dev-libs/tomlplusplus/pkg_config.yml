@@ -1,0 +1,23 @@
+name: tomlplusplus
+version: "3.5.3"
+release: "1"
+description: Header-only TOML parser and serializer for C++17
+upstream:
+  url: https://github.com/marzer/tomlplusplus.git
+  type: git
+  tag: v3.5.3
+  commit: e2d7b8950b9dc68600c9b4ff6ed0496ffd4d6abc
+  submodules: false
+overlay:
+  target_version: "3.5.3"
+  target_commit: e2d7b8950b9dc68600c9b4ff6ed0496ffd4d6abc
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dbuild_lib=true -Dbuild_examples=false -Dbuild_tests=false -Dbuild_tt=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
