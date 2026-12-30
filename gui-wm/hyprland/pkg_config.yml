@@ -1,0 +1,25 @@
+name: hyprland
+version: "0.57.2"
+release: "1"
+description: Dynamic tiling Wayland compositor
+upstream:
+  url: https://github.com/hyprwm/Hyprland.git
+  type: git
+  tag: v0.57.2
+  commit: 11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947
+  submodules: true
+overlay:
+  target_version: "0.57.2"
+  target_commit: 11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947
+  patches:
+    - file: 0001-hyprland-disable-libcanberra.patch
+      sha256: ced8d1af1e45cdfa3769eb42f82144122baeb7ed4dbe49a8125dabbb6d26ed55
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DNO_XWAYLAND=ON -DNO_SYSTEMD=ON -DNO_UWSM=ON
+    - cmake --build build
+  install_steps:
+    - cmake --install build
