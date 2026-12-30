@@ -5,11 +5,11 @@ description: Xenz package manager and system tool
 upstream:
   url: https://github.com/xyragen/xenz-util.git
   type: git
-  commit: 793cbf921407b899e27886a00a0b48ed9fe4955c
+  commit: eb45eab9a19b0122a2dd4c605ab0843a8da42065
   submodules: false
 overlay:
   target_version: "0.1"
-  target_commit: 793cbf921407b899e27886a00a0b48ed9fe4955c
+  target_commit: eb45eab9a19b0122a2dd4c605ab0843a8da42065
   patches: []
   strip_paths: []
 build:
