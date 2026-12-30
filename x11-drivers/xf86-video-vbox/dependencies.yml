@@ -1,0 +1,15 @@
+build_dependencies:
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-devel/autoconf
+  - sys-devel/automake
+  - sys-devel/libtool
+  - sys-devel/gettext
+  - sys-devel/pkgconf
+  - x11-base/xorg-server
+  - x11-proto/xorgproto
+  - x11-misc/util-macros
+  - x11-libs/libpciaccess
+runtime_dependencies:
+  - x11-base/xorg-server
+  - x11-libs/libpciaccess

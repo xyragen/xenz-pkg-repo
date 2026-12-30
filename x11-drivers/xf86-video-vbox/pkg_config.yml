@@ -1,0 +1,24 @@
+name: xf86-video-vbox
+version: "1.0.1"
+release: "1"
+description: X.Org VirtualBox video driver
+upstream:
+  url: https://gitlab.freedesktop.org/xorg/driver/xf86-video-vbox.git
+  type: git
+  tag: xf86-video-vboxvideo-1.0.1
+  commit: 208421df7cdb1a44d5a88c6d189caecae01f1cde
+  submodules: false
+overlay:
+  target_version: "1.0.1"
+  target_commit: 208421df7cdb1a44d5a88c6d189caecae01f1cde
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --with-xorg-module-dir=/usr/lib/xorg/modules/drivers
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
