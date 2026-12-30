@@ -1,0 +1,23 @@
+name: cairomm
+version: "1.14.5"
+release: "1"
+description: C++ bindings for Cairo
+upstream:
+  url: https://gitlab.gnome.org/GNOME/cairomm.git
+  type: git
+  tag: 1.14.5
+  commit: 669e87a460bca3fa8d57cdaeac70bff183636354
+  submodules: false
+overlay:
+  target_version: "1.14.5"
+  target_commit: 669e87a460bca3fa8d57cdaeac70bff183636354
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dmaintainer-mode=false -Dbuild-documentation=false -Dbuild-examples=false -Dbuild-tests=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
