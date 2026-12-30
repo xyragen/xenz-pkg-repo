@@ -19,11 +19,11 @@ build:
   steps:
     - make -j$(getconf _NPROCESSORS_ONLN) CC="$CC" CFLAGS="-O2 -Wall -fPIC -fno-stack-protector -fno-common -DLUA_USE_LINUX" MYLDFLAGS="-Wl,-E" MYLIBS="-ldl"
     - ${CC} -shared -Wl,-soname,liblua5.4.so.0 -o liblua5.4.so.0 -Wl,--whole-archive liblua.a -Wl,--no-whole-archive -lm -ldl
-    - "printf 'prefix=/usr\\nlibdir=${prefix}/lib\\nincludedir=${prefix}/include\\n\\nName: Lua\\nDescription: Lua scripting language\\nVersion: 5.4.9\\nLibs: -L${libdir} -llua5.4\\nCflags: -I${includedir}\\n' > lua.pc"
+    - "printf 'prefix=/usr\\nlibdir=${prefix}/lib\\nincludedir=${prefix}/include\\n\\nName: Lua\\nDescription: Lua scripting language\\nVersion: 5.4.9\\nLibs: -L${libdir} -llua5.4\\nCflags: -I${includedir}/lua5.4\\n' > lua.pc"
   install_steps:
     - install -Dm755 lua "$DESTDIR/usr/bin/lua"
-    - install -d "$DESTDIR/usr/include"
-    - install -m644 lua.h luaconf.h lualib.h lauxlib.h "$DESTDIR/usr/include"
+    - install -d "$DESTDIR/usr/include/lua5.4"
+    - install -m644 lua.h luaconf.h lualib.h lauxlib.h "$DESTDIR/usr/include/lua5.4"
     - install -Dm755 liblua5.4.so.0 "$DESTDIR/usr/lib/liblua5.4.so.0"
     - ln -sf liblua5.4.so.0 "$DESTDIR/usr/lib/liblua5.4.so"
     - ln -sf liblua5.4.so.0 "$DESTDIR/usr/lib/liblua.so"
