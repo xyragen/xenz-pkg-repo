@@ -1,0 +1,27 @@
+name: parted
+version: "3.8.14"
+release: "1"
+description: GNU partition editor
+upstream:
+  url: https://git.savannah.gnu.org/git/parted.git
+  type: git
+  tag: v3.8.14
+  commit: e81427046db5346806574a6a9af77f6e9ec1bc8e
+  submodules: false
+overlay:
+  target_version: "3.8.14"
+  target_commit: e81427046db5346806574a6a9af77f6e9ec1bc8e
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - git clone --depth 1 https://git.savannah.gnu.org/git/gnulib.git gnulib-src
+    - sed -i -e '/^gperf /d' -e '/^rsync /d' bootstrap.conf
+    - GNULIB_SRCDIR="$PWD/gnulib-src" ./bootstrap --no-git --skip-po
+    - ./configure --prefix=/usr --libdir=/usr/lib --sbindir=/usr/sbin --disable-nls --disable-device-mapper --disable-gcc-warnings --disable-mtrace --without-readline
+    - make
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
