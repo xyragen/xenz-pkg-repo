@@ -17,7 +17,7 @@ build:
   env: {}
   workdir: .
   steps:
-    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dmaintainer-mode=false -Dbuild-documentation=false -Dbuild-demos=false -Dbuild-tests=false -Dbuild-x11-api=false
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dmaintainer-mode=if-git-build -Dbuild-documentation=false -Dbuild-demos=false -Dbuild-tests=false -Dbuild-x11-api=false
     - meson compile -C build
   install_steps:
     - meson install -C build
