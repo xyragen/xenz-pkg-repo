@@ -1,0 +1,23 @@
+name: hyprwayland-scanner
+version: "0.4.6"
+release: "1"
+description: Wayland protocol scanner for C++
+upstream:
+  url: https://github.com/hyprwm/hyprwayland-scanner.git
+  type: git
+  tag: v0.4.6
+  commit: b8632713a6beaf28b56f2a7b0ab2fb7088dbb404
+  submodules: false
+overlay:
+  target_version: "0.4.6"
+  target_commit: b8632713a6beaf28b56f2a7b0ab2fb7088dbb404
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib
+    - cmake --build build
+  install_steps:
+    - cmake --install build
