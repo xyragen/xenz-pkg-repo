@@ -22,3 +22,7 @@ build:
     - make
   install_steps:
     - make DESTDIR="$DESTDIR" install
+    - ln -s mkfs.fat "$DESTDIR/usr/sbin/mkfs.vfat"
+    - ln -s mkfs.fat "$DESTDIR/usr/sbin/mkfs.msdos"
+    - ln -s fsck.fat "$DESTDIR/usr/sbin/fsck.vfat"
+    - ln -s fsck.fat "$DESTDIR/usr/sbin/fsck.msdos"
