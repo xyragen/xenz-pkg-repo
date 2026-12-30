@@ -1,0 +1,24 @@
+name: eselect
+version: "1.4.30"
+release: "1"
+description: Gentoo configuration management tool
+upstream:
+  url: https://gitweb.gentoo.org/proj/eselect.git
+  type: git
+  tag: eselect-1.4.30
+  commit: bc871be8e59c508d8ca413f99f3a84260550378d
+  submodules: false
+overlay:
+  target_version: "1.4.30"
+  target_commit: bc871be8e59c508d8ca413f99f3a84260550378d
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --with-eprefix=/usr
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
