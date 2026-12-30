@@ -1,0 +1,23 @@
+name: gtk3
+version: "3.24.52"
+release: "1"
+description: GIMP Toolkit version 3
+upstream:
+  url: https://gitlab.gnome.org/GNOME/gtk.git
+  type: git
+  tag: 3.24.52
+  commit: 6a0b360d473f7c546314738c0c8dd9829eb9d3c2
+  submodules: false
+overlay:
+  target_version: "3.24.52"
+  target_commit: 6a0b360d473f7c546314738c0c8dd9829eb9d3c2
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dx11_backend=false -Dwayland_backend=true -Dwin32_backend=false -Dquartz_backend=false -Dintrospection=false -Ddemos=false -Dexamples=false -Dtests=false -Dgtk_doc=false -Dman=false -Dcolord=no -Dprint_backends=file -Dcloudproviders=false -Dtracker3=false -Dxinerama=no
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
