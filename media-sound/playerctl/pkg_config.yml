@@ -17,7 +17,7 @@ build:
   env: {}
   workdir: .
   steps:
-    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dgtk-doc=false -Dintrospection=disabled -Dbash-completions=false -Dzsh-completions=false
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dgtk-doc=false -Dintrospection=false -Dbash-completions=false -Dzsh-completions=false
     - meson compile -C build
   install_steps:
     - meson install -C build
