@@ -1,0 +1,24 @@
+name: screen
+version: "5.0.4"
+release: "1"
+description: Full-screen terminal multiplexer
+upstream:
+  url: https://git.savannah.gnu.org/git/screen.git
+  type: git
+  tag: v.5.0.4
+  commit: 6a527d104aba9d379f9f8eaef5b649eb77533364
+  submodules: false
+overlay:
+  target_version: "5.0.4"
+  target_commit: 6a527d104aba9d379f9f8eaef5b649eb77533364
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --with-sys-screenrc=/etc/screenrc
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
