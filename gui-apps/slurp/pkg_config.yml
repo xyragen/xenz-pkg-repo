@@ -1,0 +1,23 @@
+name: slurp
+version: "1.5.0"
+release: "1"
+description: Select a region in a Wayland compositor
+upstream:
+  url: https://github.com/emersion/slurp.git
+  type: git
+  tag: v1.5.0
+  commit: fc921b603ee02afff42aba9eb073e82fab900048
+  submodules: false
+overlay:
+  target_version: "1.5.0"
+  target_commit: fc921b603ee02afff42aba9eb073e82fab900048
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dman-pages=disabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

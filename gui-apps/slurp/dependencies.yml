@@ -1,0 +1,13 @@
+build_dependencies:
+  - gui-libs/wayland
+  - gui-libs/wayland-protocols
+  - media-libs/cairo
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - x11-libs/libxkbcommon
+runtime_dependencies:
+  - gui-libs/wayland
+  - media-libs/cairo
+  - x11-libs/libxkbcommon
