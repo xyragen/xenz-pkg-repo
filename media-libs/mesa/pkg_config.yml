@@ -17,7 +17,7 @@ build:
   env: {}
   workdir: .
   steps:
-    - root=$(CDPATH= cd -- "$DESTDIR/../../../../../../.." && pwd -P); mkdir -p .xenz-tools; printf '#!/bin/sh\nexec "%s/usr/bin/llvm-config" "$@"\n' "$root" > .xenz-tools/llvm-config; chmod +x .xenz-tools/llvm-config
+    - root=$(CDPATH= cd -- "$DESTDIR/../../../../../../.." && pwd -P); mkdir -p .xenz-tools; printf '#!/bin/sh\nexec "%s/usr/bin/llvm-config" "$@"\n' "$root" > .xenz-tools/llvm-config; chmod +x .xenz-tools/llvm-config; printf '#!/bin/sh\nexec env -u LD_LIBRARY_PATH /usr/bin/glslangValidator "$@"\n' > .xenz-tools/glslangValidator; chmod +x .xenz-tools/glslangValidator
     - PATH="$PWD/.xenz-tools:/usr/bin:$PATH" meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dplatforms=wayland -Dgallium-drivers=llvmpipe,iris,crocus,radeonsi,svga,virgl -Dvulkan-drivers=intel,amd,swrast -Dglx=disabled -Dexpat=enabled -Dzstd=enabled -Dxmlconfig=disabled -Dhtml-docs=disabled -Dbuild-tests=false -Dmicrosoft-clc=disabled -Dgallium-rusticl=false -Dgallium-va=disabled -Dshared-llvm=disabled -Dcpp_rtti=false
     - PATH="/usr/bin:$PATH" meson compile -C build
   install_steps:
