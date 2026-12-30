@@ -1,0 +1,23 @@
+name: re2
+version: "2026-12-08"
+release: "1"
+description: Fast and safe regular expression library
+upstream:
+  url: https://github.com/google/re2.git
+  type: git
+  tag: 2026-12-08
+  commit: bacc11854a14cb9dc628f95a489c611a15268431
+  submodules: false
+overlay:
+  target_version: "2026-12-08"
+  target_commit: bacc11854a14cb9dc628f95a489c611a15268431
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DRE2_BUILD_TESTING=OFF -DRE2_INSTALL=ON
+    - cmake --build build
+  install_steps:
+    - cmake --install build

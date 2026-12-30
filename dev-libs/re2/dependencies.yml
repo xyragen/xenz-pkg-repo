@@ -1,0 +1,7 @@
+build_dependencies:
+  - dev-libs/abseil-cpp
+  - sys-devel/cmake
+  - sys-devel/gcc
+  - sys-devel/ninja
+runtime_dependencies:
+  - dev-libs/abseil-cpp
