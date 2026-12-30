@@ -17,6 +17,8 @@ build:
   env: {}
   workdir: .
   steps:
-    - make -j$(getconf _NPROCESSORS_ONLN) prefix=/usr sysconfdir=/etc NO_GETTEXT=YesPlease NO_TCLTK=YesPlease NO_PYTHON=YesPlease NO_OPENSSL=YesPlease NO_EXPAT=YesPlease NO_PERL_CPAN_FALLBACKS=YesPlease CURL_LDFLAGS=-lcurl CURL_CFLAGS="-I$PKG_CONFIG_SYSROOT_DIR/usr/include"
+    - make -j$(getconf _NPROCESSORS_ONLN) CC="$CC" prefix=/usr sysconfdir=/etc NO_GETTEXT=YesPlease NO_TCLTK=YesPlease NO_PYTHON=YesPlease NO_OPENSSL=YesPlease NO_EXPAT=YesPlease NO_PERL_CPAN_FALLBACKS=YesPlease CURL_LDFLAGS="-L$PKG_CONFIG_SYSROOT_DIR/usr/lib -lcurl -lssl -lcrypto -lz" CURL_CFLAGS="-I$PKG_CONFIG_SYSROOT_DIR/usr/include"
   install_steps:
-    - make prefix=/usr sysconfdir=/etc NO_GETTEXT=YesPlease NO_TCLTK=YesPlease NO_PYTHON=YesPlease NO_OPENSSL=YesPlease NO_EXPAT=YesPlease NO_PERL_CPAN_FALLBACKS=YesPlease CURL_LDFLAGS=-lcurl CURL_CFLAGS="-I$PKG_CONFIG_SYSROOT_DIR/usr/include" install DESTDIR="$DESTDIR"
+    - make CC="$CC" prefix=/usr sysconfdir=/etc NO_GETTEXT=YesPlease NO_TCLTK=YesPlease NO_PYTHON=YesPlease NO_OPENSSL=YesPlease NO_EXPAT=YesPlease NO_PERL_CPAN_FALLBACKS=YesPlease CURL_LDFLAGS="-L$PKG_CONFIG_SYSROOT_DIR/usr/lib -lcurl -lssl -lcrypto -lz" CURL_CFLAGS="-I$PKG_CONFIG_SYSROOT_DIR/usr/include" install DESTDIR="$DESTDIR"
+    - for f in "$DESTDIR"/usr/libexec/git-core/*; do if [ -f "$f" ] && [ ! -L "$f" ] && cmp -s "$f" "$DESTDIR/usr/bin/git"; then ln -sf ../../bin/git "$f"; fi; done
+    - for f in "$DESTDIR"/usr/bin/git-*; do if [ -f "$f" ] && [ ! -L "$f" ] && cmp -s "$f" "$DESTDIR/usr/bin/git"; then ln -sf git "$f"; fi; done
