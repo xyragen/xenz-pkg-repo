@@ -1,0 +1,15 @@
+build_dependencies:
+  - gui-libs/wayland
+  - gui-libs/wayland-protocols
+  - media-libs/libjpeg-turbo
+  - media-libs/libpng
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - x11-libs/pixman
+runtime_dependencies:
+  - gui-libs/wayland
+  - media-libs/libjpeg-turbo
+  - media-libs/libpng
+  - x11-libs/pixman

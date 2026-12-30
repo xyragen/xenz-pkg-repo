@@ -1,0 +1,23 @@
+name: grim
+version: "1.4.0"
+release: "1"
+description: Screenshot utility for Wayland compositors
+upstream:
+  url: https://github.com/emersion/grim.git
+  type: git
+  tag: v1.4.0
+  commit: e2cb2d12790fb4d5e91ddc20c3dbe896b00f70ee
+  submodules: false
+overlay:
+  target_version: "1.4.0"
+  target_commit: e2cb2d12790fb4d5e91ddc20c3dbe896b00f70ee
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Djpeg=enabled -Dman-pages=disabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
