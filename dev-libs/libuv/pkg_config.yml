@@ -1,0 +1,23 @@
+name: libuv
+version: "1.53.0"
+release: "1"
+description: Multi-platform asynchronous I/O library
+upstream:
+  url: https://github.com/libuv/libuv.git
+  type: git
+  tag: v1.53.0
+  commit: 840404ce8ba7cc0204be52389a6cfff9f2c90fb6
+  submodules: false
+overlay:
+  target_version: "1.53.0"
+  target_commit: 840404ce8ba7cc0204be52389a6cfff9f2c90fb6
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF
+    - cmake --build build --parallel $(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - cmake --install build

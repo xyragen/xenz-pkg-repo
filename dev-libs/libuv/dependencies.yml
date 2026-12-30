@@ -1,0 +1,7 @@
+build_dependencies:
+  - sys-devel/gcc
+  - sys-devel/cmake
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+runtime_dependencies:
+  []
