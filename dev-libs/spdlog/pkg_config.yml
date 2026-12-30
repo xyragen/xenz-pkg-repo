@@ -1,0 +1,23 @@
+name: spdlog
+version: "1.17.0"
+release: "1"
+description: Fast C++ logging library
+upstream:
+  url: https://github.com/gabime/spdlog.git
+  type: git
+  tag: v1.17.0
+  commit: 79524ddd08a4ec981b7fea76afd08ee05f83755d
+  submodules: false
+overlay:
+  target_version: "1.17.0"
+  target_commit: 79524ddd08a4ec981b7fea76afd08ee05f83755d
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DSPDLOG_BUILD_SHARED=ON -DSPDLOG_BUILD_EXAMPLE=OFF -DSPDLOG_BUILD_TESTS=OFF -DSPDLOG_BUILD_BENCH=OFF -DSPDLOG_INSTALL=ON
+    - cmake --build build
+  install_steps:
+    - cmake --install build
