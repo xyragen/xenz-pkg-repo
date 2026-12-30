@@ -20,6 +20,7 @@ build:
     - mkdir -p m4; printf 'AC_DEFUN([AX_CODE_COVERAGE],[])\n' > m4/ax_code_coverage.m4
     - ./bootstrap
     - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls --with-ssl=openssl
+    - sed -i "s/meth = SSLv3_client_method ();/meth = TLS_client_method ();/" src/openssl.c
     - make -j$(getconf _NPROCESSORS_ONLN)
   install_steps:
     - make DESTDIR="$DESTDIR" install
