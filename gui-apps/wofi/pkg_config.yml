@@ -1,0 +1,23 @@
+name: wofi
+version: "1.4.1"
+release: "1"
+description: Wayland launcher for running commands and applications
+upstream:
+  url: https://github.com/SimplyCEO/wofi.git
+  type: git
+  tag: v1.4.1
+  commit: fa72a9e6b9dcfad8f237d4990f48349ae0f99cf7
+  submodules: false
+overlay:
+  target_version: "1.4.1"
+  target_commit: fa72a9e6b9dcfad8f237d4990f48349ae0f99cf7
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release
+    - meson compile -C build
+  install_steps:
+    - meson install -C build

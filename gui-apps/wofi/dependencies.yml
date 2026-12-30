@@ -1,0 +1,12 @@
+build_dependencies:
+  - dev-libs/glib
+  - gui-libs/gtk3
+  - gui-libs/wayland
+  - sys-devel/gcc
+  - sys-devel/meson
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+runtime_dependencies:
+  - dev-libs/glib
+  - gui-libs/gtk3
+  - gui-libs/wayland
