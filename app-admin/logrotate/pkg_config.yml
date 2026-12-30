@@ -1,0 +1,24 @@
+name: logrotate
+version: "3.22.0"
+release: "1"
+description: Log file rotation utility
+upstream:
+  url: https://github.com/logrotate/logrotate.git
+  type: git
+  tag: 3.22.0
+  commit: 41efb71b765b08e53e2c411e0a2897d30f44eefc
+  submodules: false
+overlay:
+  target_version: "3.22.0"
+  target_commit: 41efb71b765b08e53e2c411e0a2897d30f44eefc
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
