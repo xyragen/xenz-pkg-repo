@@ -1,0 +1,6 @@
+build_dependencies:
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-apps/eudev
+runtime_dependencies:
+  - sys-apps/eudev

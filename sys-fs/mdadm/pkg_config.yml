@@ -1,0 +1,22 @@
+name: mdadm
+version: "4.6"
+release: "1"
+description: Manage Linux software RAID arrays
+upstream:
+  url: https://git.kernel.org/pub/scm/utils/mdadm/mdadm.git
+  type: git
+  tag: mdadm-4.6
+  commit: 8b414a0d4753693d67b9a5822994e5f0c91b0b0a
+  submodules: false
+overlay:
+  target_version: "4.6"
+  target_commit: 8b414a0d4753693d67b9a5822994e5f0c91b0b0a
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
