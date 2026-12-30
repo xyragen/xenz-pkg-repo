@@ -11,13 +11,15 @@ upstream:
 overlay:
   target_version: "2.42.4"
   target_commit: d76cbf8f13e65ff657344f7f6a90042cf755ba59
-  patches: []
+  patches:
+    - file: 0001-util-linux-libuuid.patch
+      sha256: 6c7b113d1f08cd378e3b89b6bcdada7e29dae119d4034fdb4132a3436edb7fe5
   strip_paths: []
 build:
   env: {}
   workdir: .
   steps:
-    - meson setup build --prefix=/usr --libdir=lib --buildtype=release --auto-features=auto -Dnls=disabled -Dsystemd=disabled -Dbuild-python=disabled -Dbuild-pylibmount=disabled -Dbuild-libuuid=disabled -Dbuild-liblastlog2=disabled -Dbuild-pam-lastlog2=disabled -Dbuild-bash-completion=disabled -Dprogram-tests=false -Dbuild-vipw=disabled -Dbuild-newgrp=disabled -Dbuild-chfn-chsh=disabled -Dbuild-login=disabled -Dbuild-su=disabled -Dbuild-nologin=disabled
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release --auto-features=auto -Dbuild-fdisks=enabled -Dnls=disabled -Dsystemd=disabled -Dbuild-python=disabled -Dbuild-pylibmount=disabled -Dbuild-libuuid=disabled -Dbuild-liblastlog2=disabled -Dbuild-pam-lastlog2=disabled -Dbuild-bash-completion=disabled -Dprogram-tests=false -Dbuild-vipw=disabled -Dbuild-newgrp=disabled -Dbuild-chfn-chsh=disabled -Dbuild-login=disabled -Dbuild-su=disabled -Dbuild-nologin=disabled
     - meson compile -C build
   install_steps:
     - meson install -C build

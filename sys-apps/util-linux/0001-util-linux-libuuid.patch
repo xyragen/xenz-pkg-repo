@@ -1,0 +1,14 @@
+diff --git a/libuuid/meson.build b/libuuid/meson.build
+index 17b759a..abe3e7d 100644
+--- a/libuuid/meson.build
++++ b/libuuid/meson.build
+@@ -45,8 +45,7 @@ lib_uuid = library(
+   link_depends : libuuid_link_depends,
+   version : libuuid_version,
+   link_args : libuuid_link_args,
+-  dependencies : [socket_libs, thread_libs,
+-                  build_libuuid ? [] : disabler()],
++  dependencies : [socket_libs, thread_libs],
+   install : build_libuuid)
+ uuid_dep = declare_dependency(link_with: lib_uuid, include_directories: dir_libuuid)
+ 
