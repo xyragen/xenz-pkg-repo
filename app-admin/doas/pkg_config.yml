@@ -1,0 +1,24 @@
+name: doas
+version: "6.8.2"
+release: "1"
+description: Portable alternative to sudo
+upstream:
+  url: https://github.com/Duncaen/OpenDoas.git
+  type: git
+  tag: v6.8.2
+  commit: 7f0205fe2f06221d76243342d299851f48c2b83c
+  submodules: false
+overlay:
+  target_version: "6.8.2"
+  target_commit: 7f0205fe2f06221d76243342d299851f48c2b83c
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --with-pam
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
