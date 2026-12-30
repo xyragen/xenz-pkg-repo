@@ -17,6 +17,7 @@ build:
   env: {}
   workdir: .
   steps:
+    - ./bootstrap
     - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls --with-ssl=openssl
     - make -j$(getconf _NPROCESSORS_ONLN)
   install_steps:
