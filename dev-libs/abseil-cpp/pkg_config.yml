@@ -1,0 +1,23 @@
+name: abseil-cpp
+version: "20260817.0"
+release: "1"
+description: Abseil C++ common libraries
+upstream:
+  url: https://github.com/abseil/abseil-cpp.git
+  type: git
+  tag: 20260817.0
+  commit: 2065f4ded0558c6f89fee67c8e5228feb4eb960e
+  submodules: false
+overlay:
+  target_version: "20260817.0"
+  target_commit: 2065f4ded0558c6f89fee67c8e5228feb4eb960e
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_CXX_STANDARD=17 -DABSL_PROPAGATE_CXX_STD=ON -DABSL_ENABLE_INSTALL=ON -DABSL_BUILD_TESTING=OFF -DBUILD_TESTING=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DBUILD_SHARED_LIBS=OFF
+    - cmake --build build
+  install_steps:
+    - cmake --install build
