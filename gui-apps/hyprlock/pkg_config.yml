@@ -1,0 +1,23 @@
+name: hyprlock
+version: "0.9.8"
+release: "1"
+description: GPU-accelerated screen locker for Hyprland
+upstream:
+  url: https://github.com/hyprwm/hyprlock.git
+  type: git
+  tag: v0.9.8
+  commit: 67fcb792c0ba89ded31d3b0685e4a5723cb7046f
+  submodules: false
+overlay:
+  target_version: "0.9.8"
+  target_commit: 67fcb792c0ba89ded31d3b0685e4a5723cb7046f
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib
+    - cmake --build build
+  install_steps:
+    - cmake --install build

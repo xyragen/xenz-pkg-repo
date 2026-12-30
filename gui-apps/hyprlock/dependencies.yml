@@ -1,0 +1,29 @@
+build_dependencies:
+  - dev-libs/sdbus-c++
+  - gui-libs/hyprgraphics
+  - gui-libs/hyprlang
+  - gui-libs/hyprutils
+  - gui-libs/hyprwayland-scanner
+  - gui-libs/wayland
+  - gui-libs/wayland-protocols
+  - media-libs/cairo
+  - media-libs/mesa
+  - media-libs/pango
+  - sys-devel/cmake
+  - sys-devel/gcc
+  - sys-devel/ninja
+  - sys-libs/libdrm
+  - sys-libs/pam
+  - x11-libs/libxkbcommon
+runtime_dependencies:
+  - dev-libs/sdbus-c++
+  - gui-libs/hyprgraphics
+  - gui-libs/hyprlang
+  - gui-libs/hyprutils
+  - gui-libs/wayland
+  - media-libs/cairo
+  - media-libs/mesa
+  - media-libs/pango
+  - sys-libs/libdrm
+  - sys-libs/pam
+  - x11-libs/libxkbcommon
