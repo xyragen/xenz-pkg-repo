@@ -1,0 +1,23 @@
+name: spirv-tools
+version: "1.4.370.0"
+release: "1"
+description: SPIR-V Tools library from the Khronos Group
+upstream:
+  url: https://github.com/KhronosGroup/SPIRV-Tools.git
+  type: git
+  tag: vulkan-sdk-1.4.370.0
+  commit: 340b4c41f92610d914abbf3754ba2354856a580f
+  submodules: false
+overlay:
+  target_version: "1.4.370.0"
+  target_commit: 340b4c41f92610d914abbf3754ba2354856a580f
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - root=$(CDPATH= cd -- "$DESTDIR/../../../../../../.." && pwd -P); cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DSPIRV-Headers_SOURCE_DIR="$root/usr" -DSPIRV_SKIP_TESTS=ON -DSPIRV_SKIP_EXECUTABLES=ON -DSPIRV_TOOLS_BUILD_STATIC=OFF -DBUILD_SHARED_LIBS=ON
+    - cmake --build build --parallel $(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - cmake --install build

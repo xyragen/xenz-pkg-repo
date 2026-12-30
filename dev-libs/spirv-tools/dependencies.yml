@@ -1,0 +1,14 @@
+build_dependencies:
+  - sys-apps/coreutils
+  - sys-apps/diffutils
+  - sys-apps/findutils
+  - sys-apps/gawk
+  - sys-apps/grep
+  - sys-apps/sed
+  - sys-devel/binutils
+  - sys-devel/cmake
+  - sys-devel/gcc
+  - sys-devel/ninja
+  - dev-libs/spirv-headers
+runtime_dependencies:
+  - dev-libs/spirv-headers
