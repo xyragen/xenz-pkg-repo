@@ -17,6 +17,6 @@ build:
   env: {}
   workdir: .
   steps:
-    - make prefix=/usr lib=lib GOLANG=no PAM_CAP=no USE_GPERF=no DYNAMIC=yes
+    - make CC="$CC" prefix=/usr lib=lib GOLANG=no PAM_CAP=no USE_GPERF=no DYNAMIC=yes
   install_steps:
-    - make DESTDIR="$DESTDIR" prefix=/usr lib=lib GOLANG=no PAM_CAP=no USE_GPERF=no DYNAMIC=yes install
+    - make CC="$CC" DESTDIR="$DESTDIR" prefix=/usr lib=lib GOLANG=no PAM_CAP=no USE_GPERF=no DYNAMIC=yes install
