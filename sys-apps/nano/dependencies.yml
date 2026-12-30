@@ -1,0 +1,14 @@
+build_dependencies:
+  - sys-devel/autoconf
+  - sys-devel/automake
+  - sys-devel/gettext
+  - sys-devel/gcc
+  - dev-vcs/git
+  - sys-devel/m4
+  - sys-devel/make
+  - sys-devel/texinfo
+  - sys-libs/glibc
+  - sys-libs/ncurses
+runtime_dependencies:
+  - sys-libs/glibc
+  - sys-libs/ncurses
