@@ -1,0 +1,22 @@
+name: lm-sensors
+version: "3.6.2"
+release: "1"
+description: Hardware monitoring sensors tools and library
+upstream:
+  url: https://github.com/lm-sensors/lm-sensors.git
+  type: git
+  tag: V3-6-2
+  commit: 5c3ba50f806dea27c3b1e368966191c735459111
+  submodules: false
+overlay:
+  target_version: "3.6.2"
+  target_commit: 5c3ba50f806dea27c3b1e368966191c735459111
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make -j$(getconf _NPROCESSORS_ONLN) PREFIX=/usr BUILD_STATIC_LIB=0
+  install_steps:
+    - make DESTDIR="$DESTDIR" PREFIX=/usr install
