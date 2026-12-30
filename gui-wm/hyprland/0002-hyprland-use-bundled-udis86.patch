@@ -1,5 +1,5 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index ee86401..7ec0533 100644
+index ee86401..51fc390 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -40,16 +40,11 @@ find_package(Python3 COMPONENTS Interpreter QUIET)
@@ -23,3 +23,25 @@ index ee86401..7ec0533 100644
  endif()
  
  find_library(librt rt)
+@@ -459,8 +454,6 @@ target_link_libraries(
+   hyprland_lib)
+ if(udis_dep_FOUND)
+   target_link_libraries(hyprland_lib PUBLIC PkgConfig::udis_dep)
+-elseif(NOT("${udis_nopc}" MATCHES "udis_nopc-NOTFOUND"))
+-  target_link_libraries(hyprland_lib PUBLIC ${udis_nopc})
+ else()
+   target_link_libraries(hyprland_lib PUBLIC libudis86)
+ endif()
+@@ -531,11 +524,7 @@ function(protocolWayland)
+   set(PROTOCOL_SOURCES "${PROTOCOL_SOURCES}" PARENT_SCOPE)
+ endfunction()
+ 
+-if(TARGET OpenGL::GL)
+-  target_link_libraries(hyprland_lib PUBLIC OpenGL::EGL OpenGL::GL glslang::glslang glslang::glslang-default-resource-limits glslang::SPIRV Threads::Threads)
+-else()
+-  target_link_libraries(hyprland_lib PUBLIC OpenGL::EGL OpenGL::GLES3 glslang::glslang glslang::glslang-default-resource-limits glslang::SPIRV Threads::Threads)
+-endif()
++target_link_libraries(hyprland_lib PUBLIC OpenGL::EGL OpenGL::GLES3 glslang::glslang glslang::glslang-default-resource-limits glslang::SPIRV Threads::Threads)
+ 
+ pkg_check_modules(hyprland_protocols_dep REQUIRED hyprland-protocols>=0.8.0)
+ pkg_get_variable(HYPRLAND_PROTOCOLS hyprland-protocols pkgdatadir)

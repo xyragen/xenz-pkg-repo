@@ -15,7 +15,7 @@ overlay:
     - file: 0001-hyprland-disable-libcanberra.patch
       sha256: ced8d1af1e45cdfa3769eb42f82144122baeb7ed4dbe49a8125dabbb6d26ed55
     - file: 0002-hyprland-use-bundled-udis86.patch
-      sha256: 746cf3a0cb875f0b1fab7b7e0eccac927b7813cfa14cde0c7ec3b86bfc8acd5f
+      sha256: 214cf383d425880b4ce52937255148a36fa4fb088f891a641b8deb103aab2f0c
     - file: 0003-hyprland-replace-ranges-starts-with.patch
       sha256: edcd7e09d01309c7fc0d90414e77603e329a9b587dcdba512ce54f521a09f329
     - file: 0004-hyprland-replace-string-subview.patch
