@@ -1,0 +1,23 @@
+name: glaze
+version: "9.1.0"
+release: "1"
+description: Extremely fast C++ JSON and reflection library
+upstream:
+  url: https://github.com/stephenberry/glaze.git
+  type: git
+  tag: v9.1.0
+  commit: 43b175e7446862b84ed07b2e5f5138433777680e
+  submodules: false
+overlay:
+  target_version: "9.1.0"
+  target_commit: 43b175e7446862b84ed07b2e5f5138433777680e
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -Dglaze_BUILD_EXAMPLES=OFF -Dglaze_INSTALL=ON
+    - cmake --build build
+  install_steps:
+    - cmake --install build
