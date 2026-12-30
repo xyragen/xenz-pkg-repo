@@ -193,9 +193,9 @@ installs the signed `regulatory.db` and `regulatory.db.p7s` files under
 
 `sys-apps/util-linux` pins 2.42.4 and builds with Meson against ncurses,
 readline, and zlib. It installs `mount`, `umount`, `blkid`, `lsblk`, `agetty`,
-`swapon`, `findmnt`, `hwclock`, and the supporting libraries. It leaves
-libuuid ownership to `sys-libs/libuuid` and login-tool ownership to
-`sys-apps/shadow`.
+`cfdisk`, `fdisk`, `swapon`, `findmnt`, `hwclock`, and the supporting
+libraries. It leaves libuuid ownership to `sys-libs/libuuid` and login-tool
+ownership to `sys-apps/shadow`.
 
 `sys-apps/shadow` pins 4.11.1, builds with PAM and libxcrypt support, disables
 NLS, auditing, SELinux, BtrFS, S/Key, TCB, nscd, and SSSD support, and installs
@@ -210,7 +210,17 @@ builds the system trust bundle at `/etc/ssl/certs/ca-certificates.crt`.
 `sys-apps/e2fsprogs` pins 1.47.4, links the system libuuid and libblkid
 libraries, and installs `mke2fs`, `e2fsck`, `resize2fs`, `tune2fs`, `dumpe2fs`,
 and `debugfs`. `sys-apps/dosfstools` pins 4.2 and installs the FAT filesystem
-utilities `mkfs.fat` and `fsck.fat`.
+utilities `mkfs.fat` and `fsck.fat` with `mkfs.vfat`, `mkfs.msdos`,
+`fsck.vfat`, and `fsck.msdos` symlinks.
+
+`sys-libs/popt` pins 1.19 and installs the popt option parsing library and
+headers. `sys-apps/gptfdisk` pins the current upstream commit (version 1.0.11)
+and builds `gdisk`, `sgdisk`, `cgdisk`, and `fixparts` against popt, libuuid,
+and ncurses. `sys-apps/parted` pins 3.8.14, runs the upstream bootstrap with
+gnulib over HTTPS, and installs the GNU partition editor and libparted without
+device-mapper support. `sys-apps/nano` pins 9.4, runs the upstream autogen
+script with gnulib over HTTPS, and installs the nano editor built against
+ncurses.
 
 `sys-apps/iproute2` pins 7.4.0 and installs the `ip`, `tc`, `ss`, and related
 network configuration tools and iproute2 libraries under `/usr`.
@@ -356,7 +366,7 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `findutils`,
 `gawk`,
 `grep`, `gzip`, `hwdata`, `dbus`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`,
-`kmod`, `less`, `openrc`, `procps`, `seatd`, `sed`, `shadow`, `tar`, `util-linux`,
+`kmod`, `less`, `nano`, `openrc`, `parted`, `procps`, `seatd`, `sed`, `shadow`, `tar`, `util-linux`, `gptfdisk`,
 `which`, `wpa_supplicant`, `xenz`, `zstd`; `sys-devel/autoconf`,
 `automake`, `bison`, `cmake`, `flex`, `gettext`, `libtool`, `llvm`, `m4`, `make`,
 `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`; `dev-lang/lua`, `dev-lang/perl`,
@@ -374,5 +384,5 @@ package (`grub`); `x11-misc/util-macros`, `xkeyboard-config`; `x11-base/xorg-ser
 `libxkbfile`, `libxcvt`, `libxshmfence`, `libXfont2`; `x11-apps/xkbcomp`; and the
 `sys-libs` library set (`acl`, `attr`, `bzip2`, `expat`, `gdbm`, `libcap`,
 `libdrm`,
-`libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`,
+`libffi`, `libuuid`, `libxcrypt`, `libyaml`, `ncurses`, `openssl`, `pam`, `popt`,
 `gmp`, `isl`, `mpc`, `mpfr`, `readline`, `sqlite`, `xz`, `zlib`, and `zstd`).
