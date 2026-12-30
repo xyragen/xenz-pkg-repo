@@ -1,0 +1,30 @@
+name: gcc-bootstrap
+version: "16.1.0"
+release: "1"
+description: GNU Compiler Collection stage-one bootstrap compiler without target libc headers
+upstream:
+  url: https://github.com/gcc-mirror/gcc.git
+  type: git
+  tag: releases/gcc-16.1.0
+  commit: 6afcc4f6da931eb93f3ab001a0dd9650ea71d1ea
+  submodules: false
+overlay:
+  target_version: "16.1.0"
+  target_commit: 6afcc4f6da931eb93f3ab001a0dd9650ea71d1ea
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - mkdir -p build
+    - cd build && ../configure --prefix=/usr --libdir=/usr/lib --enable-languages=c --disable-multilib --disable-nls --disable-werror --without-headers --with-newlib --disable-shared --disable-threads --disable-libatomic --disable-libgomp --disable-libquadmath --disable-libssp --disable-libvtv --disable-libstdcxx --disable-bootstrap --with-gmp=/usr --with-mpfr=/usr --with-mpc=/usr --with-isl=/usr
+    - make -C build all-gcc
+    - make -C build all-target-libgcc
+  install_steps:
+    - make -C build DESTDIR="$DESTDIR" install-gcc
+    - make -C build DESTDIR="$DESTDIR" install-target-libgcc
+    - rm -f "$DESTDIR/usr/share/info/dir"
+    - if [ -d "$DESTDIR/usr/lib64" ] && [ ! -L "$DESTDIR/usr/lib64" ]; then cp -a "$DESTDIR/usr/lib64/." "$DESTDIR/usr/lib/"; rm -rf "$DESTDIR/usr/lib64"; fi
+    - ln -sf gcc "$DESTDIR/usr/bin/cc"
+    - rm -f "$DESTDIR"/usr/lib/*.la
