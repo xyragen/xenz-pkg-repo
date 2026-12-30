@@ -1,0 +1,23 @@
+name: atk
+version: "2.54.0"
+release: "1"
+description: Accessibility toolkit library
+upstream:
+  url: https://gitlab.gnome.org/GNOME/at-spi2-core.git
+  type: git
+  tag: AT_SPI2_CORE_2_54_0
+  commit: 2b2085e3bb98c35cfeaf33a9b2852c610c3a9b7b
+  submodules: false
+overlay:
+  target_version: "2.54.0"
+  target_commit: 2b2085e3bb98c35cfeaf33a9b2852c610c3a9b7b
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Datk_only=true -Dx11=disabled -Dintrospection=disabled -Ddocs=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
