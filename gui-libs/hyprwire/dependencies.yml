@@ -1,0 +1,10 @@
+build_dependencies:
+  - gui-libs/hyprutils
+  - sys-devel/cmake
+  - sys-devel/gcc
+  - sys-devel/ninja
+  - sys-devel/pkgconf
+  - sys-libs/libffi
+runtime_dependencies:
+  - gui-libs/hyprutils
+  - sys-libs/libffi

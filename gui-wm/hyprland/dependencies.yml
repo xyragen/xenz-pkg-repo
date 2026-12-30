@@ -14,6 +14,7 @@ build_dependencies:
   - gui-libs/hyprland-protocols
   - gui-libs/hyprlang
   - gui-libs/hyprutils
+  - gui-libs/hyprwire
   - gui-libs/hyprwayland-scanner
   - gui-libs/wayland
   - gui-libs/wayland-protocols
@@ -45,6 +46,7 @@ runtime_dependencies:
   - gui-libs/hyprland-protocols
   - gui-libs/hyprlang
   - gui-libs/hyprutils
+  - gui-libs/hyprwire
   - gui-libs/wayland
   - gui-libs/wayland-protocols
   - media-libs/cairo
