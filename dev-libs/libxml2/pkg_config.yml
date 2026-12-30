@@ -1,0 +1,23 @@
+name: libxml2
+version: "2.15.4"
+release: "1"
+description: XML C parser and toolkit
+upstream:
+  url: https://gitlab.gnome.org/GNOME/libxml2.git
+  type: git
+  tag: v2.15.4
+  commit: 96498992efa48d52b0e8b83058bd88dbdaf153c1
+  submodules: false
+overlay:
+  target_version: "2.15.4"
+  target_commit: 96498992efa48d52b0e8b83058bd88dbdaf153c1
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dpython=disabled -Ddocs=disabled -Dschematron=disabled -Dhttp=disabled -Dicu=disabled -Dzlib=enabled
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
