@@ -1,0 +1,25 @@
+name: hyprcursor
+version: "0.1.14"
+release: "1"
+description: Cursor theme library for Hyprland
+upstream:
+  url: https://github.com/hyprwm/hyprcursor.git
+  type: git
+  tag: v0.1.14
+  commit: 9e6916077f3c6c20419e8e405c51952fc37aaa5b
+  submodules: false
+overlay:
+  target_version: "0.1.14"
+  target_commit: 9e6916077f3c6c20419e8e405c51952fc37aaa5b
+  patches:
+    - file: 0001-hyprcursor-disable-svg.patch
+      sha256: 99cc80fa73c1177405789ee8b51566c8d3134a17bf8bc6b1c9563baa16024194
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib
+    - cmake --build build
+  install_steps:
+    - cmake --install build

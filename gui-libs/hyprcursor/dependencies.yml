@@ -1,0 +1,15 @@
+build_dependencies:
+  - dev-libs/libzip
+  - dev-libs/tomlplusplus
+  - gui-libs/hyprlang
+  - gui-libs/hyprutils
+  - media-libs/cairo
+  - sys-devel/cmake
+  - sys-devel/gcc
+  - sys-devel/ninja
+runtime_dependencies:
+  - dev-libs/libzip
+  - dev-libs/tomlplusplus
+  - gui-libs/hyprlang
+  - gui-libs/hyprutils
+  - media-libs/cairo
