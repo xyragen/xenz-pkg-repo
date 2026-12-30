@@ -1,0 +1,13 @@
+diff --git a/src/helpers/MiscFunctions.cpp b/src/helpers/MiscFunctions.cpp
+index 299d219..5513d3d 100644
+--- a/src/helpers/MiscFunctions.cpp
++++ b/src/helpers/MiscFunctions.cpp
+@@ -474,7 +474,7 @@ bool truthy(const std::string& str) {
+     });
+ 
+     return [&](auto&&... prefixes) -> bool {
+-        return (... || std::ranges::starts_with(str_view, prefixes));
++        return (... || (prefixes.size() <= str.size() && std::ranges::equal(prefixes, str_view | std::views::take(prefixes.size()))));
+     }("true"sv, "yes"sv, "on"sv);
+     // clang-format on
+ }

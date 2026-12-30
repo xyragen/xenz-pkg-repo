@@ -16,6 +16,8 @@ overlay:
       sha256: ced8d1af1e45cdfa3769eb42f82144122baeb7ed4dbe49a8125dabbb6d26ed55
     - file: 0002-hyprland-use-bundled-udis86.patch
       sha256: 746cf3a0cb875f0b1fab7b7e0eccac927b7813cfa14cde0c7ec3b86bfc8acd5f
+    - file: 0003-hyprland-replace-ranges-starts-with.patch
+      sha256: edcd7e09d01309c7fc0d90414e77603e329a9b587dcdba512ce54f521a09f329
   strip_paths: []
 build:
   env: {}
