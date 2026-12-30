@@ -1,0 +1,22 @@
+name: iotop
+version: "1.33"
+release: "1"
+description: Top-like I/O monitor
+upstream:
+  url: https://github.com/Tomas-M/iotop.git
+  type: git
+  tag: v1.33
+  commit: ef5088a660f0b112369fff7643b844fb1e98c2ea
+  submodules: false
+overlay:
+  target_version: "1.33"
+  target_commit: ef5088a660f0b112369fff7643b844fb1e98c2ea
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install

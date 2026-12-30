@@ -1,0 +1,6 @@
+build_dependencies:
+  - sys-devel/gcc
+  - sys-devel/make
+  - sys-libs/ncurses
+runtime_dependencies:
+  - sys-libs/ncurses
