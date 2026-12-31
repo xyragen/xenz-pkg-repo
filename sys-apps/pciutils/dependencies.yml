@@ -1,4 +1,8 @@
 build_dependencies:
+  - sys-apps/eudev
+  - sys-apps/kmod
   - sys-devel/gcc
   - sys-devel/make
-runtime_dependencies: []
+runtime_dependencies:
+  - sys-apps/eudev
+  - sys-apps/kmod
