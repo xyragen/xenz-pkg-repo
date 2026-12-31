@@ -9,6 +9,8 @@ build_dependencies:
   - sys-devel/make
   - sys-devel/patch
   - sys-libs/glibc
+  - sys-libs/ncurses
 runtime_dependencies:
   - dev-lang/perl
   - sys-libs/glibc
+  - sys-libs/ncurses
