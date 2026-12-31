@@ -10,8 +10,12 @@ build_dependencies:
   - dev-libs/json-c
   - sys-libs/openssl
   - sys-fs/lvm2
+  - sys-apps/util-linux
+  - sys-libs/libuuid
 runtime_dependencies:
   - sys-libs/popt
   - dev-libs/json-c
   - sys-libs/openssl
   - sys-fs/lvm2
+  - sys-apps/util-linux
+  - sys-libs/libuuid
