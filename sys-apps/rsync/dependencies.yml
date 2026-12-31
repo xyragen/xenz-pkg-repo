@@ -6,5 +6,12 @@ build_dependencies:
   - sys-devel/libtool
   - sys-devel/gettext
   - sys-devel/pkgconf
+  - sys-libs/acl
+  - sys-libs/openssl
+  - sys-libs/popt
+  - sys-libs/zstd
 runtime_dependencies:
-  []
+  - sys-libs/acl
+  - sys-libs/openssl
+  - sys-libs/popt
+  - sys-libs/zstd
