@@ -9,9 +9,13 @@ build_dependencies:
   - x11-base/xorg-server
   - x11-proto/xorgproto
   - x11-misc/util-macros
+  - sys-apps/eudev
   - sys-libs/libdrm
   - x11-libs/libpciaccess
+  - x11-libs/pixman
 runtime_dependencies:
   - x11-base/xorg-server
+  - sys-apps/eudev
   - sys-libs/libdrm
   - x11-libs/libpciaccess
+  - x11-libs/pixman

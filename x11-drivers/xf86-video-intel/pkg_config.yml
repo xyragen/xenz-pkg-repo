@@ -5,12 +5,11 @@ description: X.Org Intel video driver
 upstream:
   url: https://gitlab.freedesktop.org/xorg/driver/xf86-video-intel.git
   type: git
-  tag: 2.99.917
-  commit: baec802b21387d04aebb10ac29e719a1800c5aa0
+  commit: 4a64400ec6a7d8c0aba0e6a39b16a5e86d0af843
   submodules: false
 overlay:
   target_version: "2.99.917"
-  target_commit: baec802b21387d04aebb10ac29e719a1800c5aa0
+  target_commit: 4a64400ec6a7d8c0aba0e6a39b16a5e86d0af843
   patches: []
   strip_paths: []
 build:
