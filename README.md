@@ -371,6 +371,22 @@ the modprobe blacklist disabled. `sys-apps/seatd` builds seatd 0.9.3 with the
 libseat elogind and seatd backends and the seatd server, without examples or
 man pages.
 
+Additional system and administration recipes include `app-admin/ccache` 4.14.4,
+`doas` 6.8.2, `eselect` 1.4.30; `dev-libs/glibmm` 2.66.10, `libevent` 2.1.13,
+`libmnl` 1.0.5, `libnftnl` 1.3.2, `libpipeline` 1.5.8, `libuv` 1.53.0, `spdlog`
+1.17.0, `liburcu` 0.15.7, `inih` r63; `net-dns/bind-tools` 9.20.32,
+`net-firewall/nftables` 1.1.7, `net-misc/bridge-utils` 1.7.1, `ethtool` 7.2,
+`iperf3` 3.22.2, `openssh` 10.7p2, `net-wireless/iw` 6.17, `rfkill` 1.0;
+`sys-apps/acpid` 2.0.34, `chrony` 4.9, `dmidecode` 3.7, `lshw` 02.20,
+`man-db` 2.13.3, `man-pages` 6.21.1, `screen` 5.0.4, `smartmontools` 7.5,
+`tmux` 3.8b; `sys-fs/btrfs-progs` 7.3, `cryptsetup` 2.8.9, `lvm2` 2.03.44,
+`mdadm` 4.6, `xfsprogs` 7.3.0; and `sys-process/htop` 3.5.3, `iotop` 1.33,
+`lsof` 4.99.7, `strace` 7.4, `sysstat` 12.8.1. These recipes were built against
+the current target root and declare the shared-library runtime dependencies
+reported by their staged ELF files. The `x11-drivers/xf86-video-intel` recipe
+remains unbuilt because upstream 2.99.917 and its 2019 master branch do not
+compile against the current `x11-base/xorg-server` 26.1 headers.
+
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `dash`, `diffutils`, `dosfstools`, `dracut`, `e2fsprogs`, `elogind`, `file`,
