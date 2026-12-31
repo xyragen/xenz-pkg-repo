@@ -3,6 +3,7 @@ build:
     AUTOPOINT: /usr/bin/autopoint
   install_steps:
     - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/share/info/dir"
   steps:
     - ./bootstrap
     - ./configure --prefix=/usr
