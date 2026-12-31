@@ -5,12 +5,12 @@ description: ACPI event daemon
 upstream:
   url: https://git.code.sf.net/p/acpid2/code
   type: git
-  tag: master
-  commit: 4d90b735fa7ac929059db75b8c2848863960418a
+  tag: 2.0.34
+  commit: 63751fa206bb92d056f0952f879d2f7f55a10d55
   submodules: false
 overlay:
   target_version: "2.0.34"
-  target_commit: 4d90b735fa7ac929059db75b8c2848863960418a
+  target_commit: 63751fa206bb92d056f0952f879d2f7f55a10d55
   patches: []
   strip_paths: []
 build:
