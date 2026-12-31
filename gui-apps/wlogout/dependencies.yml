@@ -1,4 +1,5 @@
 build_dependencies:
+  - dev-libs/glib
   - gui-libs/gtk-layer-shell
   - gui-libs/gtk3
   - sys-devel/gcc
@@ -6,5 +7,6 @@ build_dependencies:
   - sys-devel/ninja
   - sys-devel/pkgconf
 runtime_dependencies:
+  - dev-libs/glib
   - gui-libs/gtk-layer-shell
   - gui-libs/gtk3
