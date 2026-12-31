@@ -1,5 +1,6 @@
 build_dependencies:
   - gui-libs/wayland
+  - dev-libs/glib
   - gui-libs/wayland-protocols
   - media-libs/cairo
   - media-libs/gdk-pixbuf
@@ -8,6 +9,7 @@ build_dependencies:
   - sys-devel/ninja
   - sys-devel/pkgconf
 runtime_dependencies:
+  - dev-libs/glib
   - gui-libs/wayland
   - media-libs/cairo
   - media-libs/gdk-pixbuf
