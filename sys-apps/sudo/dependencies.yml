@@ -7,5 +7,7 @@ build_dependencies:
   - sys-devel/gettext
   - sys-devel/pkgconf
   - sys-libs/pam
+  - sys-libs/zlib
 runtime_dependencies:
   - sys-libs/pam
+  - sys-libs/zlib
