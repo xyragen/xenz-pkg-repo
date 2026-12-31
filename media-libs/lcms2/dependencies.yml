@@ -1,4 +1,6 @@
 build_dependencies:
+  - media-libs/libjpeg-turbo
   - sys-devel/gcc
   - sys-devel/make
-runtime_dependencies: []
+runtime_dependencies:
+  - media-libs/libjpeg-turbo
