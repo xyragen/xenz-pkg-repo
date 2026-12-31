@@ -5,10 +5,13 @@ build_dependencies:
   - gui-libs/hyprutils
   - gui-libs/hyprwayland-scanner
   - gui-libs/wayland
+  - dev-libs/glib
   - gui-libs/wayland-protocols
   - media-libs/cairo
+  - media-libs/harfbuzz
   - media-libs/mesa
   - media-libs/pango
+  - sys-apps/elogind
   - sys-devel/cmake
   - sys-devel/gcc
   - sys-devel/ninja
@@ -21,9 +24,12 @@ runtime_dependencies:
   - gui-libs/hyprlang
   - gui-libs/hyprutils
   - gui-libs/wayland
+  - dev-libs/glib
   - media-libs/cairo
+  - media-libs/harfbuzz
   - media-libs/mesa
   - media-libs/pango
+  - sys-apps/elogind
   - sys-libs/libdrm
   - sys-libs/pam
   - x11-libs/libxkbcommon
