@@ -17,6 +17,6 @@ build:
   env: {}
   workdir: .
   steps:
-    - sh -c true
+    - make -R nothing
   install_steps:
-    - make DESTDIR="$DESTDIR" prefix=/usr install
+    - make -R DESTDIR="$DESTDIR" prefix=/usr install
