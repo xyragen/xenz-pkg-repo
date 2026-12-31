@@ -1,0 +1,11 @@
+build_dependencies:
+  - dev-vcs/git
+  - sys-devel/autoconf
+  - sys-devel/automake
+  - sys-devel/binutils
+  - sys-devel/gcc
+  - sys-devel/m4
+  - sys-devel/make
+  - sys-libs/glibc
+runtime_dependencies:
+  - sys-libs/glibc

@@ -1,0 +1,26 @@
+name: gperf
+version: "3.3"
+release: "1"
+description: GNU perfect hash function generator
+upstream:
+  url: https://git.savannah.gnu.org/git/gperf.git
+  type: git
+  tag: v3.3
+  commit: d2aeec9b9c1fd04dbf747afe4ada8e772d315ccd
+  submodules: false
+overlay:
+  target_version: "3.3"
+  target_commit: d2aeec9b9c1fd04dbf747afe4ada8e772d315ccd
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./autopull.sh --one-time
+    - ./autogen.sh
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static
+    - make -C lib
+    - make -C src
+  install_steps:
+    - make -C src DESTDIR="$DESTDIR" install
