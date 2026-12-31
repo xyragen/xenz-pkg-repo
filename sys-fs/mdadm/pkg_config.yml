@@ -17,6 +17,6 @@ build:
   env: {}
   workdir: .
   steps:
-    - make -j$(getconf _NPROCESSORS_ONLN)
+    - make -j$(getconf _NPROCESSORS_ONLN) CXFLAGS="$CFLAGS" BINDIR=/usr/sbin UDEVDIR=/usr/lib/udev
   install_steps:
-    - make DESTDIR="$DESTDIR" install
+    - make DESTDIR="$DESTDIR" BINDIR=/usr/sbin UDEVDIR=/usr/lib/udev install
