@@ -10,5 +10,6 @@ build_dependencies:
   - sys-libs/zlib
 runtime_dependencies:
   - dev-libs/pcre2
+  - sys-apps/util-linux
   - sys-libs/libffi
   - sys-libs/zlib
