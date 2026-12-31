@@ -1,7 +1,9 @@
 build_dependencies:
   - dev-libs/atkmm
   - dev-libs/cairomm
+  - dev-libs/glib
   - dev-libs/glibmm
+  - dev-libs/libsigc++
   - dev-libs/pangomm
   - gui-libs/gtk3
   - media-libs/gdk-pixbuf
@@ -12,7 +14,9 @@ build_dependencies:
 runtime_dependencies:
   - dev-libs/atkmm
   - dev-libs/cairomm
+  - dev-libs/glib
   - dev-libs/glibmm
+  - dev-libs/libsigc++
   - dev-libs/pangomm
   - gui-libs/gtk3
   - media-libs/gdk-pixbuf
