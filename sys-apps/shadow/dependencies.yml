@@ -8,10 +8,14 @@ build_dependencies:
   - sys-devel/m4
   - sys-devel/make
   - sys-devel/pkgconf
+  - sys-libs/acl
+  - sys-libs/attr
   - sys-libs/glibc
   - sys-libs/libxcrypt
   - sys-libs/pam
 runtime_dependencies:
+  - sys-libs/acl
+  - sys-libs/attr
   - sys-libs/glibc
   - sys-libs/libxcrypt
   - sys-libs/pam
