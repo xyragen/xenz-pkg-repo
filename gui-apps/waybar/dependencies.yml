@@ -3,6 +3,7 @@ build_dependencies:
   - dev-libs/cairomm
   - dev-libs/fmt
   - dev-libs/glib
+  - dev-libs/glibmm
   - dev-libs/jsoncpp
   - dev-libs/libevdev
   - dev-libs/libinput
@@ -30,6 +31,7 @@ runtime_dependencies:
   - dev-libs/cairomm
   - dev-libs/fmt
   - dev-libs/glib
+  - dev-libs/glibmm
   - dev-libs/jsoncpp
   - dev-libs/libevdev
   - dev-libs/libinput
