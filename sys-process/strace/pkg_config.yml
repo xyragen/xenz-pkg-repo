@@ -17,8 +17,8 @@ build:
   env: {}
   workdir: .
   steps:
-    - autoreconf -fi
-    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls --enable-mpers=no
+    - ./bootstrap
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-nls --enable-mpers=no --disable-gcc-Werror
     - make -j$(getconf _NPROCESSORS_ONLN)
   install_steps:
     - make DESTDIR="$DESTDIR" install
