@@ -8,6 +8,8 @@ build_dependencies:
   - sys-devel/pkgconf
   - sys-apps/util-linux
   - sys-libs/zlib
+  - dev-libs/inih
 runtime_dependencies:
   - sys-apps/util-linux
   - sys-libs/zlib
+  - dev-libs/inih

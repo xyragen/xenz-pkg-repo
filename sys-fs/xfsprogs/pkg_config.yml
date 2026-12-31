@@ -18,7 +18,8 @@ build:
   workdir: .
   steps:
     - autoreconf -fi
-    - ./configure --prefix=/usr --libdir=/usr/lib --libdir=/usr/lib --disable-static --disable-readline
+    - cp include/install-sh install-sh
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static --disable-readline --disable-lib64
     - make -j$(getconf _NPROCESSORS_ONLN)
   install_steps:
-    - make DESTDIR="$DESTDIR" install
+    - DIST_ROOT="$DESTDIR" make DESTDIR="$DESTDIR" install
