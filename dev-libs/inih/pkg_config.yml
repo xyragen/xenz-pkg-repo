@@ -1,0 +1,23 @@
+name: inih
+version: "r63"
+release: "1"
+description: Simple .INI file parser
+upstream:
+  url: https://github.com/benhoyt/inih.git
+  type: git
+  tag: r63
+  commit: 611ab51f8dd7ec583543815b0de693495045fbf8
+  submodules: false
+overlay:
+  target_version: "r63"
+  target_commit: 611ab51f8dd7ec583543815b0de693495045fbf8
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - meson setup build --prefix=/usr --libdir=lib -Ddistro_install=true -Dwith_INIReader=false
+    - meson compile -C build
+  install_steps:
+    - meson install -C build
