@@ -9,7 +9,17 @@ build_dependencies:
   - sys-libs/openssl
   - dev-libs/libuv
   - dev-libs/liburcu
+  - sys-libs/libcap
+  - sys-libs/readline
+  - dev-libs/libxml2
+  - dev-libs/json-c
+  - sys-libs/zlib
 runtime_dependencies:
   - sys-libs/openssl
   - dev-libs/libuv
   - dev-libs/liburcu
+  - sys-libs/libcap
+  - sys-libs/readline
+  - dev-libs/libxml2
+  - dev-libs/json-c
+  - sys-libs/zlib
