@@ -7,7 +7,9 @@ build_dependencies:
   - sys-devel/gettext
   - sys-devel/pkgconf
   - dev-libs/libpipeline
+  - sys-libs/gdbm
   - sys-libs/zlib
 runtime_dependencies:
   - dev-libs/libpipeline
+  - sys-libs/gdbm
   - sys-libs/zlib
