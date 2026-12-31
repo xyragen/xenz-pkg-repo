@@ -7,8 +7,8 @@ build_dependencies:
   - sys-libs/ncurses
   - sys-libs/popt
 runtime_dependencies:
+  - sys-devel/gcc
   - sys-libs/glibc
-  - sys-libs/libstdc++
   - sys-libs/libuuid
   - sys-libs/ncurses
   - sys-libs/popt
