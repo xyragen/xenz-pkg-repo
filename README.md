@@ -305,7 +305,9 @@ documentation, examples, and tests disabled.
 `dev-libs/pcre2` builds PCRE2 10.50 with the 8-bit, 16-bit, and 32-bit
 libraries, JIT compilation, and Unicode support, and with static libraries
 disabled. `dev-lang/lua` builds Lua 5.4.9 with the interpreter, shared
-`liblua5.4.so.0` library, headers, and pkg-config files.
+`liblua5.4.so.0` library, headers, and pkg-config files. `dev-lang/lua55`
+builds Lua 5.5.1 as `lua5.5` with `liblua5.5.so.0`; WirePlumber uses Lua 5.4
+while Hyprland requires Lua 5.5.
 
 `dev-libs/glib` builds GLib 2.90.3 with libmount support and without
 introspection, documentation, man pages, NLS, SELinux, xattr, libelf, sysprof,
@@ -384,8 +386,14 @@ Additional system and administration recipes include `app-admin/ccache` 4.14.4,
 `lsof` 4.99.7, `strace` 7.4, `sysstat` 12.8.1. These recipes were built against
 the current target root and declare the shared-library runtime dependencies
 reported by their staged ELF files. The `x11-drivers/xf86-video-intel` recipe
-remains unbuilt because upstream 2.99.917 and its 2019 master branch do not
-compile against the current `x11-base/xorg-server` 26.1 headers.
+builds the 2025 upstream master commit against `x11-base/xorg-server` 26.1 and
+installs `intel_drv.so`.
+
+Core system recipes include `sys-libs/tzdata` 2026f, which installs the IANA
+zoneinfo database and time tools; `sys-apps/debianutils` 5.25, which installs
+`run-parts`, `installkernel`, `tempfile`, and `savelog`; and
+`sys-fs/squashfs-tools` 4.7.5, which builds `mksquashfs` and `unsquashfs` with
+gzip, xz, and zstd support.
 
 System recipes are being added before desktop and application packages. The
 repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
@@ -394,10 +402,11 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `gawk`,
 `grep`, `gzip`, `hwdata`, `dbus`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`,
 `kmod`, `less`, `nano`, `openrc`, `parted`, `procps`, `seatd`, `sed`, `shadow`, `tar`, `util-linux`, `gptfdisk`,
-`which`, `wpa_supplicant`, `xenz`, `zstd`; `sys-devel/autoconf`,
+`which`, `wpa_supplicant`, `xenz`, `zstd`; `sys-apps/debianutils`,
+`sys-fs/squashfs-tools`, `sys-libs/tzdata`; `sys-devel/autoconf`,
 `automake`, `binutils`, `bison`, `cmake`, `flex`, `gcc`, `gettext`, `gperf`, `libtool`,
 `llvm`, `m4`, `make`, `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`;
-`dev-lang/lua`, `dev-lang/perl`,
+`dev-lang/lua`, `dev-lang/lua55`, `dev-lang/perl`,
 `dev-lang/python`; `dev-libs/glib`, `json-c`, `libdisplay-info`, `libevdev`, `libinput`,
 `libnl`, `pcre2`, `tllist`, `utf8proc`; `gui-apps/swaybg`; `gui-terminals/foot`; `gui-wm/sway`; `x11-drivers/xf86-input-libinput`;
 `dev-vcs/git`;
