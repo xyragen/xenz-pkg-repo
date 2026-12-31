@@ -21,6 +21,8 @@ build:
     - meson compile -C build
   install_steps:
     - meson install -C build
+    - mkdir -p "$DESTDIR/usr/include/json-c"
+    - cp -a "$DESTDIR/usr/include/"*.h "$DESTDIR/usr/include/json-c/"
     - install -d "$DESTDIR/usr/lib/pkgconfig"
     - sed -e 's|@prefix@|/usr|g' -e 's|@exec_prefix@|/usr|g' -e 's|@libdir@|/usr/lib|g' -e 's|@includedir@|/usr/include|g' -e 's|@VERSION@|0.19|g' -e 's|@LIBS@||g' json-c.pc.in > "$DESTDIR/usr/lib/pkgconfig/json-c.pc"
     - install -m 644 json_patch.h json_pointer.h "$DESTDIR/usr/include/"
