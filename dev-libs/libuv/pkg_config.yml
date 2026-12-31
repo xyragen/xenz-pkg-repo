@@ -17,7 +17,7 @@ build:
   env: {}
   workdir: .
   steps:
-    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF
+    - cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_TESTING=OFF
     - cmake --build build --parallel $(getconf _NPROCESSORS_ONLN)
   install_steps:
     - cmake --install build
