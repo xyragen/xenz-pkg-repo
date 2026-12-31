@@ -9,6 +9,8 @@ build_dependencies:
   - sys-devel/pkgconf
 runtime_dependencies:
   - dev-libs/cairomm
+  - dev-libs/glib
   - dev-libs/glibmm
+  - dev-libs/libsigc++
   - media-libs/cairo
   - media-libs/pango
