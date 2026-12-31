@@ -8,6 +8,7 @@ build_dependencies:
   - gui-libs/wayland-protocols
   - sys-devel/cmake
   - sys-devel/gcc
+  - sys-apps/elogind
   - sys-devel/ninja
 runtime_dependencies:
   - dev-libs/sdbus-c++
@@ -15,3 +16,4 @@ runtime_dependencies:
   - gui-libs/hyprlang
   - gui-libs/hyprutils
   - gui-libs/wayland
+  - sys-apps/elogind
