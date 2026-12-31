@@ -4,7 +4,9 @@ build_dependencies:
   - sys-devel/ninja
   - sys-devel/pkgconf
   - dev-libs/libusb
+  - sys-apps/eudev
   - sys-apps/hwdata
 runtime_dependencies:
   - dev-libs/libusb
+  - sys-apps/eudev
   - sys-apps/hwdata
