@@ -4,5 +4,7 @@ build_dependencies:
   - sys-devel/make
   - sys-devel/patch
   - sys-libs/glibc
+  - sys-libs/readline
 runtime_dependencies:
   - sys-libs/glibc
+  - sys-libs/readline
