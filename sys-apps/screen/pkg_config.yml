@@ -15,7 +15,7 @@ overlay:
   strip_paths: []
 build:
   env: {}
-  workdir: .
+  workdir: src
   steps:
     - autoreconf -fi
     - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --with-sys-screenrc=/etc/screenrc
