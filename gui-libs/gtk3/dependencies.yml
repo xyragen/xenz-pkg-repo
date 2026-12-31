@@ -5,7 +5,10 @@ build_dependencies:
   - gui-libs/wayland
   - gui-libs/wayland-protocols
   - media-libs/cairo
+  - media-libs/fontconfig
+  - media-libs/fribidi
   - media-libs/gdk-pixbuf
+  - media-libs/harfbuzz
   - media-libs/pango
   - sys-devel/gcc
   - sys-devel/meson
@@ -18,6 +21,9 @@ runtime_dependencies:
   - gui-libs/atk
   - gui-libs/wayland
   - media-libs/cairo
+  - media-libs/fontconfig
+  - media-libs/fribidi
   - media-libs/gdk-pixbuf
+  - media-libs/harfbuzz
   - media-libs/pango
   - x11-libs/libxkbcommon
