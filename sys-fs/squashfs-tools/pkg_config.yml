@@ -1,0 +1,22 @@
+name: squashfs-tools
+version: "4.7.5"
+release: "1"
+description: Squashfs tools mksquashfs and unsquashfs
+upstream:
+  url: https://github.com/plougher/squashfs-tools.git
+  type: git
+  tag: "4.7.5"
+  commit: 708c59ae80853b0845017c33b42e56061cc546cd
+  submodules: false
+overlay:
+  target_version: "4.7.5"
+  target_commit: 708c59ae80853b0845017c33b42e56061cc546cd
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make -C squashfs-tools -j$(getconf _NPROCESSORS_ONLN) mksquashfs unsquashfs LZ4_SUPPORT=0 LZO_SUPPORT=0
+  install_steps:
+    - make -C squashfs-tools LZ4_SUPPORT=0 LZO_SUPPORT=0 INSTALL_DIR="$DESTDIR/usr/bin" INSTALL_MANPAGES_DIR="$DESTDIR/usr/share/man/man1" install
