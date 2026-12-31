@@ -1,7 +1,9 @@
 build_dependencies:
+  - dev-libs/glib
   - dev-libs/libxml2
   - gui-libs/hyprutils
   - media-libs/cairo
+  - media-libs/harfbuzz
   - media-libs/libjpeg-turbo
   - media-libs/libpng
   - media-libs/libwebp
@@ -13,8 +15,10 @@ build_dependencies:
   - sys-libs/libdrm
   - x11-libs/pixman
 runtime_dependencies:
+  - dev-libs/glib
   - gui-libs/hyprutils
   - media-libs/cairo
+  - media-libs/harfbuzz
   - media-libs/libjpeg-turbo
   - media-libs/libpng
   - media-libs/libwebp
