@@ -6,6 +6,8 @@ build_dependencies:
   - sys-devel/gettext
   - sys-devel/make
   - sys-devel/texinfo
+  - sys-libs/attr
   - sys-libs/glibc
 runtime_dependencies:
+  - sys-libs/attr
   - sys-libs/glibc
