@@ -1,4 +1,5 @@
 build_dependencies:
+  - dev-libs/pugixml
   - gui-libs/hyprutils
   - sys-devel/cmake
   - sys-devel/gcc
@@ -6,5 +7,6 @@ build_dependencies:
   - sys-devel/pkgconf
   - sys-libs/libffi
 runtime_dependencies:
+  - dev-libs/pugixml
   - gui-libs/hyprutils
   - sys-libs/libffi
