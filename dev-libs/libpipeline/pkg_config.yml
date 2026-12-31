@@ -1,23 +1,25 @@
 name: libpipeline
-version: "2.5.7"
+version: "1.5.8"
 release: "1"
 description: Pipeline manipulation library
 upstream:
-  url: https://git.savannah.gnu.org/git/libpipeline.git
+  url: https://gitlab.com/libpipeline/libpipeline.git
   type: git
-  tag: 2.5.7
-  commit: 1f3c4d9cc4be7e3a844fe285d17471da83191b7e
+  tag: 1.5.8
+  commit: dd37cf76496b4b999509bd133657c1fc021e3a5f
   submodules: false
 overlay:
-  target_version: "2.5.7"
-  target_commit: 1f3c4d9cc4be7e3a844fe285d17471da83191b7e
+  target_version: "1.5.8"
+  target_commit: dd37cf76496b4b999509bd133657c1fc021e3a5f
   patches: []
   strip_paths: []
 build:
-  env: {}
+  env:
+    ACLOCAL_PATH: /usr/share/aclocal
+    AUTOPOINT: /usr/bin/autopoint
   workdir: .
   steps:
-    - autoreconf -fi
+    - ./bootstrap --skip-po
     - ./configure --prefix=/usr --libdir=/usr/lib --disable-static --disable-nls
     - make -j$(getconf _NPROCESSORS_ONLN)
   install_steps:
