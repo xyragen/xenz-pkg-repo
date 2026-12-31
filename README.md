@@ -379,7 +379,7 @@ repository currently contains `sys-apps/bash`, `ca-certificates`, `coreutils`,
 `grep`, `gzip`, `hwdata`, `dbus`, `dhcpcd`, `eudev`, `iproute2`, `iputils`, `kbd`,
 `kmod`, `less`, `nano`, `openrc`, `parted`, `procps`, `seatd`, `sed`, `shadow`, `tar`, `util-linux`, `gptfdisk`,
 `which`, `wpa_supplicant`, `xenz`, `zstd`; `sys-devel/autoconf`,
-`automake`, `binutils`, `bison`, `cmake`, `flex`, `gcc`, `gettext`, `libtool`,
+`automake`, `binutils`, `bison`, `cmake`, `flex`, `gcc`, `gettext`, `gperf`, `libtool`,
 `llvm`, `m4`, `make`, `meson`, `ninja`, `patch`, `pkgconf`, `texinfo`;
 `dev-lang/lua`, `dev-lang/perl`,
 `dev-lang/python`; `dev-libs/glib`, `json-c`, `libdisplay-info`, `libevdev`, `libinput`,
