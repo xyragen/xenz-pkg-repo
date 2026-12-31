@@ -21,3 +21,4 @@ build:
     - meson compile -C build
   install_steps:
     - meson install -C build
+    - rm -f "$DESTDIR/usr/bin/uuidgen"
