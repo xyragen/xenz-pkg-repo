@@ -1,0 +1,24 @@
+name: liburcu
+version: "0.15.7"
+release: "1"
+description: Userspace RCU library
+upstream:
+  url: https://github.com/urcu/userspace-rcu.git
+  type: git
+  tag: v0.15.7
+  commit: bbc6bc94901aebe6380e4e798858b995a8d3fd5d
+  submodules: false
+overlay:
+  target_version: "0.15.7"
+  target_commit: bbc6bc94901aebe6380e4e798858b995a8d3fd5d
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - ./bootstrap
+    - ./configure --prefix=/usr --libdir=/usr/lib --disable-static --disable-examples
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
