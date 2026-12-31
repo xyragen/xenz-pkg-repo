@@ -8,6 +8,8 @@ build_dependencies:
   - sys-devel/pkgconf
   - sys-libs/openssl
   - dev-libs/libuv
+  - dev-libs/liburcu
 runtime_dependencies:
   - sys-libs/openssl
   - dev-libs/libuv
+  - dev-libs/liburcu
