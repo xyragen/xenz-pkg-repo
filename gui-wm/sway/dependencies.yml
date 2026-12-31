@@ -1,4 +1,5 @@
 build_dependencies:
+  - dev-libs/glib
   - dev-libs/json-c
   - dev-libs/libevdev
   - dev-libs/libinput
@@ -18,6 +19,7 @@ build_dependencies:
   - x11-libs/libxkbcommon
   - x11-libs/pixman
 runtime_dependencies:
+  - dev-libs/glib
   - dev-libs/json-c
   - dev-libs/libevdev
   - dev-libs/libinput
