@@ -6,6 +6,8 @@ build_dependencies:
   - sys-devel/libtool
   - sys-devel/gettext
   - sys-devel/pkgconf
+  - sys-libs/acl
   - sys-libs/popt
 runtime_dependencies:
+  - sys-libs/acl
   - sys-libs/popt
