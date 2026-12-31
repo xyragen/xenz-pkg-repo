@@ -22,4 +22,4 @@ build:
     - ./configure --prefix=/usr --libdir=/usr/lib --disable-static --disable-readline --disable-lib64
     - make -j$(getconf _NPROCESSORS_ONLN)
   install_steps:
-    - DIST_ROOT="$DESTDIR" make DESTDIR="$DESTDIR" install
+    - DIST_ROOT="$DESTDIR" make DESTDIR="$DESTDIR" UDEV_RULE_DIR=/usr/lib/udev/rules.d install
