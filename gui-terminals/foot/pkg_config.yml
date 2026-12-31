@@ -3,11 +3,11 @@ version: "1.29.0"
 release: "1"
 description: Fast Wayland terminal emulator
 upstream:
-  url: https://codeberg.org/dnkl/foot.git
-  type: git
-  tag: 1.29.0
+  url: https://codeberg.org/dnkl/foot/archive/da1a14a4ebe8154ef3609ef5faf69bad4888fba9.tar.gz
+  type: archive
   commit: da1a14a4ebe8154ef3609ef5faf69bad4888fba9
   submodules: false
+  sha256: 52020beae63a66e747d8712e07d5dbf36c2133b04b7153dc53e1366f085a4e38
 overlay:
   target_version: "1.29.0"
   target_commit: da1a14a4ebe8154ef3609ef5faf69bad4888fba9
