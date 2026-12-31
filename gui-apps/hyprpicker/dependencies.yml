@@ -2,8 +2,10 @@ build_dependencies:
   - gui-libs/hyprutils
   - gui-libs/hyprwayland-scanner
   - gui-libs/wayland
+  - dev-libs/glib
   - gui-libs/wayland-protocols
   - media-libs/cairo
+  - media-libs/harfbuzz
   - media-libs/libjpeg-turbo
   - media-libs/pango
   - sys-devel/cmake
@@ -12,8 +14,10 @@ build_dependencies:
   - x11-libs/libxkbcommon
 runtime_dependencies:
   - gui-libs/hyprutils
+  - dev-libs/glib
   - gui-libs/wayland
   - media-libs/cairo
+  - media-libs/harfbuzz
   - media-libs/libjpeg-turbo
   - media-libs/pango
   - x11-libs/libxkbcommon
