@@ -17,8 +17,9 @@ build:
   env: {}
   workdir: .
   steps:
-    - autoreconf -fi
     - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --disable-scfilter --without-nettle --without-gnutls --without-libtomcrypt
     - make -j$(getconf _NPROCESSORS_ONLN)
   install_steps:
-    - make DESTDIR="$DESTDIR" install
+    - install -Dm755 chronyd "$DESTDIR/usr/sbin/chronyd"
+    - install -Dm755 chronyc "$DESTDIR/usr/bin/chronyc"
+    - mkdir -p "$DESTDIR/var/lib/chrony"
