@@ -1,4 +1,5 @@
 build_dependencies:
+  - dev-libs/pcre2
   - sys-devel/gcc
   - sys-devel/make
   - sys-devel/autoconf
@@ -6,8 +7,11 @@ build_dependencies:
   - sys-devel/libtool
   - sys-devel/gettext
   - sys-devel/pkgconf
+  - sys-libs/libuuid
   - sys-libs/openssl
   - sys-libs/zlib
 runtime_dependencies:
+  - dev-libs/pcre2
+  - sys-libs/libuuid
   - sys-libs/openssl
   - sys-libs/zlib
