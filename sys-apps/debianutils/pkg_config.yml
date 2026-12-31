@@ -1,0 +1,24 @@
+name: debianutils
+version: "5.25"
+release: "1"
+description: Debian utilities including run-parts, installkernel, tempfile, and savelog
+upstream:
+  url: https://salsa.debian.org/debian/debianutils.git
+  type: git
+  tag: "debian/5.25"
+  commit: a592bf6b39b5aedae6b9212dce4b4df36b49e18f
+  submodules: false
+overlay:
+  target_version: "5.25"
+  target_commit: a592bf6b39b5aedae6b9212dce4b4df36b49e18f
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - autoreconf -fi
+    - ./configure --prefix=/usr --bindir=/usr/bin --sbindir=/usr/sbin
+    - make -j$(getconf _NPROCESSORS_ONLN)
+  install_steps:
+    - make DESTDIR="$DESTDIR" install
