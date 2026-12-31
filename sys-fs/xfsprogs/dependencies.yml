@@ -9,7 +9,13 @@ build_dependencies:
   - sys-apps/util-linux
   - sys-libs/zlib
   - dev-libs/inih
+  - dev-libs/liburcu
+  - sys-libs/libuuid
+  - sys-fs/lvm2
 runtime_dependencies:
   - sys-apps/util-linux
   - sys-libs/zlib
   - dev-libs/inih
+  - dev-libs/liburcu
+  - sys-libs/libuuid
+  - sys-fs/lvm2
