@@ -9,7 +9,9 @@ build_dependencies:
   - sys-libs/popt
   - dev-libs/json-c
   - sys-libs/openssl
+  - sys-fs/lvm2
 runtime_dependencies:
   - sys-libs/popt
   - dev-libs/json-c
   - sys-libs/openssl
+  - sys-fs/lvm2
