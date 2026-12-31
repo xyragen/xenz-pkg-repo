@@ -1,5 +1,6 @@
 build_dependencies:
   - dev-lang/python
+  - sys-apps/file
   - sys-devel/binutils
   - sys-devel/bison
   - sys-devel/flex
@@ -8,12 +9,17 @@ build_dependencies:
   - sys-devel/ninja
   - sys-devel/pkgconf
   - sys-libs/glibc
+  - sys-libs/libxcrypt
   - sys-libs/ncurses
+  - sys-libs/pam
   - sys-libs/readline
   - sys-libs/zlib
 runtime_dependencies:
+  - sys-apps/file
   - sys-libs/glibc
   - sys-libs/libuuid
+  - sys-libs/libxcrypt
   - sys-libs/ncurses
+  - sys-libs/pam
   - sys-libs/readline
   - sys-libs/zlib
