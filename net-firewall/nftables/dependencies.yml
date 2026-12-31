@@ -8,6 +8,8 @@ build_dependencies:
   - sys-devel/pkgconf
   - dev-libs/libmnl
   - dev-libs/libnftnl
+  - sys-libs/readline
 runtime_dependencies:
   - dev-libs/libmnl
   - dev-libs/libnftnl
+  - sys-libs/readline
