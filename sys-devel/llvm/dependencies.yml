@@ -6,5 +6,5 @@ build_dependencies:
   - sys-devel/ninja
   - sys-libs/glibc
 runtime_dependencies:
+  - sys-devel/gcc
   - sys-libs/glibc
-  - sys-libs/libstdc++
