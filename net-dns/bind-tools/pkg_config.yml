@@ -18,7 +18,7 @@ build:
   workdir: .
   steps:
     - autoreconf -fi
-    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-linux-caps --disable-doh --without-lmdb --without-gssapi --without-libjson --without-dlopen
+    - ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-linux-caps --disable-doh --disable-dnsrps --without-lmdb --without-gssapi --without-libjson
     - make -j$(getconf _NPROCESSORS_ONLN)
   install_steps:
     - make DESTDIR="$DESTDIR" install
