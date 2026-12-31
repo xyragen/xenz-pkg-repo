@@ -1,5 +1,6 @@
 build_dependencies:
   - sys-devel/gcc
   - sys-devel/make
+  - dev-libs/libnl
 runtime_dependencies:
-  []
+  - dev-libs/libnl
