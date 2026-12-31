@@ -1,8 +1,12 @@
 build_dependencies:
+  - media-libs/libjpeg-turbo
+  - media-libs/libpng
   - sys-devel/autoconf
   - sys-devel/automake
   - sys-devel/gcc
   - sys-devel/libtool
   - sys-devel/make
   - sys-devel/pkgconf
-runtime_dependencies: []
+runtime_dependencies:
+  - media-libs/libjpeg-turbo
+  - media-libs/libpng
