@@ -7,9 +7,11 @@ build_dependencies:
   - sys-devel/meson
   - sys-devel/ninja
   - sys-devel/pkgconf
+  - sys-libs/ncurses
   - sys-libs/readline
 runtime_dependencies:
   - media-sound/alsa-lib
   - sys-apps/dbus
   - sys-apps/eudev
+  - sys-libs/ncurses
   - sys-libs/readline
