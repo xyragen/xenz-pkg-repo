@@ -19,4 +19,4 @@ build:
   steps:
     - make -j$(getconf _NPROCESSORS_ONLN)
   install_steps:
-    - make DESTDIR="$DESTDIR" install
+    - make DESTDIR="$DESTDIR" compdir=/usr/share/bash-completion/completions install
