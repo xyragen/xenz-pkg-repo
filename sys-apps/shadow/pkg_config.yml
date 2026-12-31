@@ -22,3 +22,4 @@ build:
     - make
   install_steps:
     - make DESTDIR="$DESTDIR" install
+    - rm -f "$DESTDIR/usr/bin/groups"
