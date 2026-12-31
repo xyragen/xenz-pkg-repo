@@ -1,0 +1,23 @@
+name: tzdata
+version: "2026f"
+release: "1"
+description: IANA time zone database and zoneinfo files
+upstream:
+  url: https://github.com/eggert/tz.git
+  type: git
+  tag: "2026f"
+  commit: a6cb1a1cebcc96269a02b25323c1a9424e3349a8
+  submodules: false
+overlay:
+  target_version: "2026f"
+  target_commit: a6cb1a1cebcc96269a02b25323c1a9424e3349a8
+  patches: []
+  strip_paths: []
+build:
+  env: {}
+  workdir: .
+  steps:
+    - make -j$(getconf _NPROCESSORS_ONLN) CC="$CC"
+  install_steps:
+    - make DESTDIR="$DESTDIR" CC="$CC" install
+    - rm -f "$DESTDIR/usr/share/man/man5/tzfile.5" "$DESTDIR/usr/share/man/man8/tzselect.8" "$DESTDIR/usr/share/man/man8/zdump.8" "$DESTDIR/usr/share/man/man8/zic.8"
