@@ -8,6 +8,7 @@ build_dependencies:
   - dev-libs/libinput
   - dev-libs/muparser
   - dev-libs/re2
+  - dev-libs/tomlplusplus
   - gui-libs/aquamarine
   - gui-libs/hyprcursor
   - gui-libs/hyprgraphics
@@ -42,6 +43,7 @@ runtime_dependencies:
   - dev-libs/libinput
   - dev-libs/muparser
   - dev-libs/re2
+  - dev-libs/tomlplusplus
   - gui-libs/aquamarine
   - gui-libs/hyprcursor
   - gui-libs/hyprgraphics
