@@ -16,4 +16,5 @@ build_dependencies:
   - sys-devel/m4
   - sys-devel/make
   - sys-libs/zlib
-runtime_dependencies: []
+runtime_dependencies:
+  - sys-libs/zlib
