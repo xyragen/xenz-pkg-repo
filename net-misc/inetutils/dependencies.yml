@@ -6,5 +6,6 @@ build_dependencies:
   - sys-devel/libtool
   - sys-devel/gettext
   - sys-devel/pkgconf
+  - sys-libs/readline
 runtime_dependencies:
-  []
+  - sys-libs/readline
