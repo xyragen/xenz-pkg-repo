@@ -9,7 +9,9 @@ build_dependencies:
   - dev-libs/libmnl
   - dev-libs/libnftnl
   - sys-libs/readline
+  - sys-libs/gmp
 runtime_dependencies:
   - dev-libs/libmnl
   - dev-libs/libnftnl
   - sys-libs/readline
+  - sys-libs/gmp
