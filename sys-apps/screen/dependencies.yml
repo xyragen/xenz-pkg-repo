@@ -7,5 +7,9 @@ build_dependencies:
   - sys-devel/gettext
   - sys-devel/pkgconf
   - sys-libs/ncurses
+  - sys-libs/pam
+  - sys-libs/libxcrypt
 runtime_dependencies:
   - sys-libs/ncurses
+  - sys-libs/pam
+  - sys-libs/libxcrypt
