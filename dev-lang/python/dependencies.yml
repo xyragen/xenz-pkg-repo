@@ -3,9 +3,11 @@ build_dependencies:
   - sys-devel/gcc
   - sys-devel/make
   - sys-libs/bzip2
+  - sys-libs/gdbm
   - sys-libs/glibc
   - sys-libs/libffi
   - sys-libs/libuuid
+  - sys-libs/ncurses
   - sys-libs/openssl
   - sys-libs/readline
   - sys-libs/sqlite
@@ -13,9 +15,11 @@ build_dependencies:
   - sys-libs/zlib
 runtime_dependencies:
   - sys-libs/bzip2
+  - sys-libs/gdbm
   - sys-libs/glibc
   - sys-libs/libffi
   - sys-libs/libuuid
+  - sys-libs/ncurses
   - sys-libs/openssl
   - sys-libs/readline
   - sys-libs/sqlite
