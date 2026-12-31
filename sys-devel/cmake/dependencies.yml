@@ -3,6 +3,8 @@ build_dependencies:
   - sys-devel/gcc
   - sys-devel/make
   - sys-libs/glibc
+  - sys-libs/openssl
 runtime_dependencies:
+  - sys-devel/gcc
   - sys-libs/glibc
-  - sys-libs/libstdc++
+  - sys-libs/openssl
